@@ -117,7 +117,8 @@ for (const page of PAGES) {
     await expect(p.locator(".site-nav a").first(), "menu folded below desktop").toBeHidden();
     await toggle.click();
     await expect(p.locator(".site-nav a").first()).toBeVisible();
-    if (page.nav !== false) await expect(p.locator(".site-nav [aria-current=page]").first(), "current page marked").toHaveCount(1);
+    // The nav is About, Work, Contact (hub sections, 2026-12-02); only Home is marked, on the house icon.
+    if (page.id === "home") await expect(p.locator(".site-header .brand[aria-current=page]"), "home marked on the house icon").toHaveCount(1);
     await ctx.close();
     // Desktop: the links sit in a row and the toggle is gone.
     const dctx = await browser.newContext(contextFor(dev("desktop")));

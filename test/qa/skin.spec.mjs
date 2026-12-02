@@ -67,7 +67,8 @@ for (const d of DEVICES) {
       await open(p, pg.path);
       seen[pg.id] = await p.evaluate(() => {
         const box = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.width)},${Math.round(r.height)}`; };
-        return { header: box(".site-header-in"), brand: box(".brand"), cta: box(".header-cta"), toggle: getComputedStyle(document.querySelector(".nav-toggle")).display };
+        return { header: box(".site-header-in"), brand: box(".brand"), nav: box(".site-nav"), // the About, Work, Contact nav replaced the About me link (2026-12-02)
+           toggle: getComputedStyle(document.querySelector(".nav-toggle")).display };
       });
       await ctx.close();
     }

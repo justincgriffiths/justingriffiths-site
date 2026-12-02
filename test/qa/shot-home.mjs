@@ -12,7 +12,7 @@ for (const [n, opts] of cases) {
   await p.goto("http://127.0.0.1:4173/", { waitUntil: "load" });
   await p.screenshot({ path: `${out}/home-${n}-top.png` });
   await p.screenshot({ path: `${out}/home-${n}-full.png`, fullPage: true });
-  console.log(n, await p.evaluate(() => ({ w: innerWidth, sw: document.documentElement.scrollWidth, book: (document.body.innerText.match(/Book a call/g) || []).length, cta: document.querySelector(".header-cta")?.textContent, brand: document.querySelector(".brand")?.textContent, bg: getComputedStyle(document.querySelector(".header-cta")).backgroundColor })));
+  console.log(n, await p.evaluate(() => ({ w: innerWidth, sw: document.documentElement.scrollWidth, book: (document.body.innerText.match(/Book a call/g) || []).length, nav: document.querySelector(".site-nav")?.innerText, brand: document.querySelector(".brand")?.textContent, bg: getComputedStyle(document.querySelector(".brand")).backgroundColor })));
   await ctx.close();
 }
 await b.close();

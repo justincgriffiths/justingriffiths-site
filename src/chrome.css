@@ -83,10 +83,10 @@ a:hover { color: var(--site-link-hover); text-decoration-thickness: 2px; }
 .nav-toggle[aria-expanded="true"] .icon-close { display: block; }
 
 /* Nav links: ghost buttons on the ground */
-.nav-list { list-style: none; }
+.nav-list { list-style: none; margin: 0; padding: 0; } /* a page that loads Tabler (qwen dashboard) must not add list margins */
 .nav-item > a, .nav-group-toggle {
   display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap); padding-inline: var(--space-3);
-  font: inherit; font-weight: var(--weight-medium); color: var(--site-text-soft); text-decoration: none;
+  font: inherit; font-size: var(--text-body); font-weight: var(--weight-medium); color: var(--site-text-soft); text-decoration: none;
   background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer;
   transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
 }
