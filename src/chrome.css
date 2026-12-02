@@ -69,6 +69,9 @@ a:hover { color: var(--site-link-hover); text-decoration-thickness: 2px; }
   letter-spacing: var(--tracking-snug); color: var(--site-text); text-decoration: none; white-space: nowrap;
 }
 .brand:hover { color: var(--site-text); }
+/* The brand is a house icon (Home), not the name: a square tap target */
+.brand { justify-content: center; min-width: var(--tap); border-radius: var(--radius-sm); }
+.brand:hover { background: var(--site-hover); }
 .header-actions { display: flex; align-items: center; gap: var(--space-2); }
 .nav-toggle {
   display: none; align-items: center; justify-content: center; width: var(--tap); height: var(--tap);
@@ -149,7 +152,6 @@ a:hover { color: var(--site-link-hover); text-decoration-thickness: 2px; }
 /* The smallest phones: the name gives way before the action does */
 @media (max-width: 359.98px) {
   .brand { font-size: var(--text-body); }
-  .header-cta { padding-inline: var(--space-1); }
 }
 
 /* ---- Site footer (shared by the pages that are not the hub) ---- */

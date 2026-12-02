@@ -1,5 +1,5 @@
-// site#51: every page carries the same header: the site nav (Home, Lab: Qwen/Fleet/Flows/Design systems, Pedal Design,
-// Marketing 101, Archive) and one quiet action, About me (a text link to /#about, site#67). Every nav link must resolve through the Worker.
+// site#51: every page carries the same header: a house icon for Home, then About, Work, Contact (hub sections,
+// 2026-12-02). Every nav link must resolve through the Worker.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -32,27 +32,28 @@ test("every page stylesheet reads tokens only: no hex outside src/tokens.css and
   assert.doesNotMatch(readFileSync(new URL("build-qwen.mjs", root), "utf8"), /#[0-9a-fA-F]{6}\b/);
 });
 const header = (html) => html.slice(html.indexOf('<header class="site-header"'), html.indexOf("</header>"));
-const EXPECTED = ["/", "/qwen/", "/fleet/", "/fleet/game/", "/fleet/flows/", "/design-systems/", "/resume/", "/pedal-design/", "/marketing-101/", "/archive/"];
+const EXPECTED = ["/", "/#about", "/#work", "/#contact"];
 
-test("the nav is Home, Lab (Qwen, Fleet, Flows, Design systems), Resume, Pedal Design, Marketing 101, Archive", () => {
-  assert.deepEqual(NAV.map((n) => n.label), ["Home", "Lab", "Resume", "Pedal Design", "Marketing 101", "Archive"]);
-  assert.deepEqual(NAV[1].items.map((n) => n.label), ["Qwen", "Fleet", "Game", "Flows", "Design systems"]);
+test("the nav is About, Work, Contact, each a hub section", () => {
+  assert.deepEqual(NAV.map((n) => n.label), ["About", "Work", "Contact"]);
+  const hub = readFileSync(dist("index.html"), "utf8");
+  for (const id of ["about", "work", "contact"]) assert.match(hub, new RegExp(`<section[^>]* id="${id}"`), `hub has no #${id}`);
 });
 
 for (const [file, current] of PAGES) {
-  test(`${file}: site header with every nav link, a quiet About me link, and the current page marked`, () => {
+  test(`${file}: site header with every nav link and a house icon for Home`, () => {
     const html = readFileSync(dist(file), "utf8");
     const h = header(html);
     assert.ok(h.length > 0, "no site header");
     const hrefs = [...h.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     for (const e of EXPECTED) assert.ok(hrefs.includes(e), `${file} header is missing ${e}`);
-    assert.match(h, /<a class="quiet-cta header-cta" href="\/#about">About me<\/a>/);
+    assert.match(h, /<a class="brand" href="\/"[^>]*><svg[^>]*>.*<\/svg><span class="sr-only">Home: Justin Griffiths<\/span><\/a>/s);
+    assert.doesNotMatch(h, /header-cta|nav-group/);
     assert.doesNotMatch(h, /Book a call|btn-primary/);
     assert.doesNotMatch(html, /class="btn[ "]/, `${file} has a filled button`);
     const book = html.match(/>Book a call</g) ?? [];
     assert.ok(book.length <= 2, `${file}: Book a call appears ${book.length} times`);
-    const item = NAV.flatMap((n) => [n, ...(n.items ?? [])]).find((n) => n.key === current);
-    assert.match(h, new RegExp(`href="${item.href}"[^>]*aria-current="page"`), `${file} does not mark ${item.href}`);
+    if (current === "home") assert.match(h, /<a class="brand" href="\/" aria-current="page">/);
     // Personal pages read Shallan (/site.css); /pedal-design/ reads the Pedal DS (site#60)
     const sheet = current === "pedal-design" ? "/pedal-design/site.css" : "/site.css";
     assert.match(html, new RegExp(`<link rel="stylesheet" href="${sheet.replace(/[./]/g, "\\$&")}">`));

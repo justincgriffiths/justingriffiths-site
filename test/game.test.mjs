@@ -7,7 +7,6 @@ import { join } from "node:path";
 import worker from "../src/worker.js";
 import { resetKeyCache } from "../src/access.js";
 import { page, kit } from "../build-fleet-game.mjs";
-import { NAV } from "../src/chrome.mjs";
 
 const fixture = JSON.parse(readFileSync("fleet/game-fixture.json", "utf8"));
 
@@ -73,13 +72,11 @@ test("page: ledger text is escaped, evidence that is not a web link is text", ()
   assert.doesNotMatch(out, /<script>x|<img src|href="javascript/);
   assert.match(out, /&lt;script&gt;x&lt;\/script&gt;/);
 });
-test("page: noindex, no real-data hosts, in-page refresh reads the gated feed, nav lists Game under Lab", () => {
+test("page: noindex, no real-data hosts, in-page refresh reads the gated feed, carries the site header", () => {
   const html = page(fixture);
   assert.match(html, /name="robots" content="noindex,nofollow"/);
   assert.match(html, /fetch\("\/fleet\/game\/state\.json"/);
-  const lab = NAV.find((n) => n.key === "lab");
-  assert.ok(lab.items.some((i) => i.key === "game" && i.href === "/fleet/game/"));
-  assert.match(html, /<a href="\/fleet\/game\/" aria-current="page"><span class="nav-sub-title">Game</);
+  assert.match(html, /<header class="site-header"/);
 });
 test("fixture: fake only (demo agents, example.com links, masked flag)", () => {
   assert.equal(fixture.masked, true);

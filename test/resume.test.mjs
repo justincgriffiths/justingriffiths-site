@@ -52,7 +52,8 @@ test("the homepage links to /resume/ below the Positions facts", () => {
   assert.match(html, /<a class="cover-more" href="\/resume\/">Full resume/);
 });
 
-test("the nav lists Resume and marks it current on /resume/", () => {
+test("/resume/ carries the site header (About, Work, Contact; Resume is not a tab since 2026-12-02)", () => {
   const html = readFileSync(dist("resume/index.html"), "utf8");
-  assert.match(html, /<a href="\/resume\/" aria-current="page">Resume<\/a>/);
+  assert.match(html, /<header class="site-header"/);
+  assert.match(html, /<a href="\/#work">Work<\/a>/);
 });

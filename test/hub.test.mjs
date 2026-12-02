@@ -55,5 +55,7 @@ test("the hero has no JG logo, no filled button and no Book a call (#67)", () =>
   const hero = html.slice(html.indexOf('<section class="cover"'), html.indexOf('<nav class="index'));
   assert.doesNotMatch(hero, /class="mark|JG monogram|visual-card|class="btn/);
   assert.doesNotMatch(hero, /Book a call/);
-  assert.doesNotMatch(html, /class="brand"[^>]*>\s*<svg|class="mark/);
+  // The brand is a house icon for Home (2026-12-02), never a JG logo or monogram
+  assert.doesNotMatch(html, /class="mark/);
+  assert.doesNotMatch(html.slice(html.indexOf('class="brand"'), html.indexOf("</a>", html.indexOf('class="brand"'))), />JG<|monogram/i);
 });
