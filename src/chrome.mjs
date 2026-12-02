@@ -1,5 +1,5 @@
-// The site chrome every page shares (site#51): the <head> links, the sticky header with the site nav and
-// the one quiet action (About me, a text link to /#about; site#67), and the small script that drives the menu.
+// The site chrome every page shares (site#51): the <head> links, the sticky header (a house icon for Home, then
+// About, Work, Contact), and the small script that drives the menu.
 // Pattern from pedal-performance.com (pearmill/pedal-agency index.html + css/styles.css §4): links, then the
 // action on the right; below 1024px the links fold into a menu button. Booking is a plain text link in the
 // About section and the footer (bookLink), never a filled button.
@@ -10,24 +10,13 @@ import { quietCta } from "./quiet-cta.mjs";
 
 export const BOOK_URL = "https://cal.com/justin-griffiths";
 
-// key: what a page passes as `current`. Lab is a group; its key marks the group when a child is current.
+// key: what a page passes as `current`. Three tabs, each a hub section (2026-12-02: About, Work, Contact only).
+// The house icon on the left is Home. Lab pages, Resume, Pedal Design, Marketing 101 and Archive are reached from
+// the hub's sections and footer, not the header. A group (`items`) still renders as a dropdown if one comes back.
 export const NAV = [
-  { key: "home", href: "/", label: "Home" },
-  {
-    key: "lab",
-    label: "Lab",
-    items: [
-      { key: "qwen", href: "/qwen/", label: "Qwen", note: "Moving chores onto a local model" },
-      { key: "fleet", href: "/fleet/", label: "Fleet", note: "The agent fleet, live. Sign-in required" },
-      { key: "game", href: "/fleet/game/", label: "Game", note: "The Qwen cost game, round by round. Sign-in required" },
-      { key: "flows", href: "/fleet/flows/", label: "Flows", note: "How work moves through it. Sign-in required" },
-      { key: "design-systems", href: "/design-systems/", label: "Design systems", note: "Ten systems on one sample screen" },
-    ],
-  },
-  { key: "resume", href: "/resume/", label: "Resume" },
-  { key: "pedal-design", href: "/pedal-design/", label: "Pedal Design" },
-  { key: "marketing-101", href: "/marketing-101/", label: "Marketing 101" },
-  { key: "archive", href: "/archive/", label: "Archive" },
+  { key: "about", href: "/#about", label: "About" },
+  { key: "work", href: "/#work", label: "Work" },
+  { key: "contact", href: "/#contact", label: "Contact" },
 ];
 
 const esc = (s) =>
@@ -38,6 +27,7 @@ const ICON = {
   chevron: `<svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   menu: `<svg class="icon icon-menu" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
   close: `<svg class="icon icon-close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  home: `<svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   arrow: `<svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 };
 export { ICON };
@@ -74,14 +64,13 @@ export function siteHeader(current = "") {
   }).join("\n        ");
   return `<header class="site-header">
     <div class="site-header-in">
-      <a class="brand" href="/"${current === "home" ? ' aria-current="page"' : ""}>Justin Griffiths</a>
+      <a class="brand" href="/"${current === "home" ? ' aria-current="page"' : ""}>${ICON.home}<span class="sr-only">Home: Justin Griffiths</span></a>
       <nav class="site-nav" id="site-nav" aria-label="Site">
         <ul class="nav-list">
         ${items}
         </ul>
       </nav>
       <div class="header-actions">
-        ${quietCta("/#about", "About me", { cls: "header-cta" })}
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Menu</span>${ICON.menu}${ICON.close}</button>
       </div>
     </div>
