@@ -13,3 +13,4 @@ playwright-report/
 test-results/
 qa/*/.contact-*.html
 qa/*/remote/
+bin/*.log.out
