@@ -200,6 +200,13 @@ export default {
       return out;
     }
 
+    // A root-level file (portrait.webp, og.jpg, the next image) is the hub's own when the build put it in dist/;
+    // only a miss belongs to the old site.
+    if (!HUB_PATHS.has(url.pathname) && /^\/[^/]+\.[a-z0-9]+$/i.test(url.pathname)) {
+      const res = await env.ASSETS.fetch(request);
+      if (res.status !== 404) return res;
+    }
+
     if (!HUB_PATHS.has(url.pathname)) {
       return Response.redirect(`${url.origin}${ARCHIVE_PREFIX}${url.pathname}${url.search}`, 301);
     }
