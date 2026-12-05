@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept D1: Trail signs (elegant functionality)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sans:"Google Sans","Google Sans Flex","Product Sans",system-ui,sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+  --ink:#111; --ink-2:#444; --ink-3:#777; --line:#ddd; --wash:#f3f3f3; --paper:#fff;
+  --tab-h:60px; --head-h:48px;
+  --sky:url(../assets/lines/black-night-3246-valley-glow.jpg); --sky2:url(../assets/lines/black-nz-queenstown-pano.jpg);
+  --snow:url(../assets/lines/white-co-vail-pond-couple.jpg); --snow2:url(../assets/lines/white-nz-1125.jpg);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);color:var(--ink);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sans{font-family:var(--sans)}
+
+/* ---- design notes ---- */
+.notes{background:#111;color:#eee;font-family:var(--sans);font-size:13px}
+.notes summary{padding:10px 20px;cursor:pointer;letter-spacing:.04em}
+.notes .body{max-width:900px;padding:4px 20px 28px;line-height:1.6}
+.notes h3{font-size:13px;margin:18px 0 6px;color:#fff;letter-spacing:.06em;text-transform:uppercase}
+.notes p,.notes li{color:#ccc}
+.notes ul{padding-left:18px}
+.notes code{background:#333;padding:0 4px;border-radius:2px}
+
+/* ---- header: one line, small type ---- */
+header.top{position:sticky;top:0;z-index:20;background:var(--sky2) 0 100%/2400px 2px repeat-x,rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+header.top .wrap{height:var(--head-h);display:flex;align-items:center;justify-content:space-between}
+.me{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--sans);font-size:14px;font-weight:500}
+.portrait{border-radius:50%;border:2px solid transparent;background:linear-gradient(#bbb,#bbb) padding-box,url(../assets/night-3262-milkyway-pines.jpg) center/cover border-box;color:#555;display:grid;place-items:center;font-family:var(--sans);flex:none}
+.portrait.sm{width:26px;height:26px;font-size:0}
+.portrait.lg{width:120px;height:120px;font-size:12px}
+nav.links{display:flex;align-items:center;gap:28px;font-family:var(--sans);font-size:13px;letter-spacing:.02em}
+nav.links a{text-decoration:none;color:var(--ink-2);padding:14px 0}
+nav.links a[aria-current]{color:var(--ink);background:var(--sky) 0 100%/2400px 2px repeat-x}
+nav.links .login{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--sky) 0 0/2400px 24px border-box;padding:5px 12px;border-radius:2px;color:var(--ink)}
+nav.links .sep{width:1px;height:20px;background:var(--sky) 50% 50%/2400px 24px}
+
+/* mobile: login stays top right, doors move to a thumb bar */
+.tabbar{display:none}
+@media (max-width:720px){
+  nav.links a:not(.login), nav.links .sep{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;
+    height:calc(var(--tab-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+    background:var(--sky2) 0 0/2400px 1px repeat-x,#fff;font-family:var(--sans)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;font-size:12px;color:var(--ink-3)}
+  .tabbar a small{font-size:9px;letter-spacing:.08em}
+  .tabbar a[aria-current]{color:var(--ink);background:var(--sky) 0 0/2400px 3px repeat-x}
+  body{padding-bottom:calc(var(--tab-h) + 16px)}
+}
+
+/* ---- pages ---- */
+.page[hidden]{display:none}
+.crumb{font-family:var(--sans);font-size:12px;color:var(--ink-3);padding:18px 0 0;letter-spacing:.02em}
+.crumb a{text-decoration:none;color:var(--ink-2)}
+.crumb a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--sans);font-weight:500;letter-spacing:-.01em;line-height:1.15}
+
+/* home */
+.intro{padding:40px 0 24px;display:grid;gap:12px}
+.intro h1{font-size:clamp(26px,4.2vw,44px);max-width:16ch}
+.intro p{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:46ch}
+.fresh{font-family:var(--sans);font-size:12px;color:var(--ink-3);display:flex;gap:8px;align-items:center}
+.fresh i{width:7px;height:7px;background:var(--ink);display:inline-block}
+.fresh a{color:var(--ink)}
+
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:url(../assets/night-3246-valley-glow.jpg) center/cover}
+.door{position:relative;aspect-ratio:1/1;overflow:hidden;background:#222;color:#fff;text-decoration:none;display:block;border-radius:2px}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.88);transition:transform .6s ease}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 62%),linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,0) 22%)}
+.door:hover img,.door:focus-visible img{transform:scale(1.035)}
+.door .t{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(10px,1.6vw,22px)}
+.door .row{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--sans);font-size:clamp(10px,1vw,12px);letter-spacing:.06em}
+.door .arrow{font-size:clamp(14px,1.6vw,20px);line-height:1}
+.door .word{font-family:var(--sans);font-size:clamp(26px,5vw,60px);font-weight:500;letter-spacing:-.02em;line-height:1}
+.door .line{font-size:clamp(12px,1.25vw,16px);line-height:1.35;margin-top:6px;max-width:30ch;opacity:.92}
+.door .meta{font-family:var(--sans);font-size:clamp(9px,.9vw,11px);letter-spacing:.06em;margin-top:8px;opacity:.75;text-transform:uppercase}
+.door.ph{background:#9a9a9a}
+.door.night img{filter:grayscale(1) contrast(1.15) brightness(.95)}
+.gate-photo{width:100%;aspect-ratio:3/1;object-fit:cover;object-position:50% 35%;display:block;filter:grayscale(1) contrast(1.1);border-radius:2px}
+.door.ph .phlabel{position:absolute;left:0;right:0;top:22%;padding:0 14%;text-align:center;font-family:var(--sans);font-size:11px;color:#eee;letter-spacing:.04em}
+@media (max-width:720px){ .door .line{display:none} .door .meta{display:block} .door.ph .phlabel{font-size:9px;top:24%;padding:0 10px} }
+
+.quick{margin:28px 0 8px;background:var(--sky) 0 0/2400px 2px repeat-x}
+.quick h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:16px 0 4px}
+.quick a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;background:var(--snow) 0 100%/2400px 1px repeat-x;text-decoration:none;font-family:var(--sans);font-size:15px}
+.quick a span:last-child{color:var(--ink-3);font-size:13px;white-space:nowrap}
+.quick a:hover span:first-child{text-decoration:underline}
+footer.wrap{padding-top:36px;padding-bottom:48px;font-family:var(--sans);font-size:13px;color:var(--ink-3);display:flex;gap:20px;flex-wrap:wrap}
+footer a{color:var(--ink-2)}
+
+/* play index */
+.head{padding:28px 0 18px;display:grid;gap:10px}
+.head h1{font-size:clamp(30px,4vw,44px)}
+.head p{color:var(--ink-2);max-width:52ch;font-size:18px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 16px;scrollbar-width:none;font-family:var(--sans)}
+.chips button{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--snow) 0 0/2400px 24px border-box;border-radius:2px;padding:8px 14px;font-size:13px;white-space:nowrap;min-height:40px}
+.chips button[aria-pressed=true]{background:linear-gradient(#111,#111) padding-box,var(--sky) 0 0/2400px 24px border-box;color:#fff}
+.items{list-style:none;padding:0;background:var(--sky) 0 0/2400px 2px repeat-x}
+.item a{display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center;padding:20px 0;background:var(--snow) 0 100%/2400px 1px repeat-x;text-decoration:none}
+.item .kind{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.item h3{font-size:19px;line-height:1.3}
+.item p{color:var(--ink-2);font-size:15px;margin-top:4px}
+.item .when{font-family:var(--sans);font-size:12px;color:var(--ink-3);text-align:right;white-space:nowrap}
+.item a:hover h3{text-decoration:underline}
+.item.featured a{grid-template-columns:120px 1fr 220px}
+.item.featured h3{font-size:24px}
+.spark{width:220px;height:56px;display:block}
+.live{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.live i{width:7px;height:7px;background:var(--ink)}
+@media (max-width:720px){
+  .item a,.item.featured a{grid-template-columns:1fr;gap:6px}
+  .item .when{text-align:left}
+  .spark{width:100%}
+}
+
+/* data story */
+.story h1{font-size:clamp(26px,3.6vw,40px);max-width:24ch}
+.story .dek{font-size:19px;color:var(--ink-2);max-width:56ch}
+.chartcard{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--snow) 0 0/2400px 24px border-box;border-radius:2px;padding:18px;margin:22px 0}
+.chartbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:13px}
+.chartbar h2{font-size:16px}
+.seg{display:inline-flex;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--sky) 0 0/2400px 24px border-box;border-radius:2px;overflow:hidden}
+.seg button{padding:7px 12px;font-size:12px;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.legend{display:flex;gap:16px;font-family:var(--sans);font-size:12px;color:var(--ink-2);margin:12px 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.chartwrap{position:relative}
+#chart{width:100%;height:300px;display:block;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:#111;color:#fff;font-family:var(--sans);font-size:12px;padding:8px 10px;border-radius:2px;line-height:1.5;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
+.sample{font-family:var(--sans);font-size:11px;color:var(--ink-3);letter-spacing:.04em;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 28px}
+.stat{background:var(--wash);padding:16px;border-radius:2px}
+.stat small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.stat b{display:block;font-family:var(--sans);font-weight:500;font-size:clamp(24px,3vw,36px);margin:6px 0 2px}
+.stat span{font-size:14px;color:var(--ink-2)}
+.prose{max-width:62ch;display:grid;gap:12px;padding-bottom:12px}
+.prose h2{font-size:18px;margin-top:20px}
+.prose p{font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14px;padding:11px 18px;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--sky) 0 0/2400px 24px border-box;border-radius:2px;text-decoration:none;min-height:44px}
+.btn.solid{background:linear-gradient(#111,#111) padding-box,var(--sky) 0 0/2400px 24px border-box;color:#fff}
+.next{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+@media (max-width:720px){ .stats{grid-template-columns:1fr} #chart{height:240px} }
+
+/* login */
+.gate{max-width:440px;margin:40px auto 24px;display:grid;gap:16px}
+.gate h1{font-size:32px}
+.clip{-webkit-background-clip:text;background-clip:text;color:transparent;background-size:cover}
+.gate p{color:var(--ink-2);font-size:18px}
+.gate ul{list-style:none;padding:0;background:var(--sky) 0 0/2400px 2px repeat-x}
+.gate li{display:flex;justify-content:space-between;padding:12px 0;background:var(--snow) 0 100%/2400px 1px repeat-x;font-family:var(--sans);font-size:14px}
+.gate li span:last-child{color:var(--ink-3)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;background:var(--ink);color:#fff;font-family:var(--sans);font-size:15px;border-radius:2px}
+.gbtn b{width:20px;height:20px;background:#fff;color:#111;display:grid;place-items:center;font-size:13px;border-radius:2px}
+.return{font-family:var(--sans);font-size:12px;color:var(--ink-3);text-align:center}
+.demo{font-family:var(--sans);font-size:13px;background:var(--wash);padding:12px;border-radius:2px;display:none}
+.alt{font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center}
+</style>
+</head>
+<body>
+
+<details class="notes">
+<summary>Design notes: Concept D1, Trail signs (elegant functionality). Click to open.</summary>
+<div class="body">
+<h3>The idea</h3>
+<p>The site works like good trail signage: you always know where you are, the next turn is in reach of your thumb, and every sign tells you how far and what's there before you walk.</p>
+<h3>What drove it</h3>
+<ul>
+<li>"navigation: fonts feel big and crowded on mobile and desktop. i need/want a login." (justin-verbatim.md line 5). Nav is one 13px line; on phones the four doors drop to a bottom thumb bar and only Login stays up top.</li>
+<li>"i want multiple pages. i want to embed data and visualize it, dynamically. i love dataisbeautiful.com" (line 4). The data story has a working chart: counts or cost, 7/30/all, hover or tap or arrow keys for the day, and a real CSV download.</li>
+<li>"balanced squares. i think a 4 box grid can work ok mobile and desktop" (line 24) and "i like the modularity and the balance between the font sizes within each box" (line 27). Four equal squares, each with the bento type ladder: tiny number and label top left, arrow top right, big word, small line.</li>
+<li>Reference for the tab bar and signage: the US National Park Service app (one-thumb tabs) and NPS trail-sign practice of naming the destination and distance on every sign. Each door says what's inside ("4 pieces, newest today") before you tap.</li>
+</ul>
+<h3>Photo plan</h3>
+<ul>
+<li><b>01 About = nz-lake-mackenzie</b> (New Zealand, real). Mirror lake under snow peaks, the strongest skyline. <code>object-position: 62% 30%</code> keeps the snowy ridge and its reflection, drops most of the shrubs in the lower right, which sit under the scrim anyway.</li>
+<li><b>02 Work = co-vail-gore-range</b> (Colorado, real). Vertical frame: big sky over the snowy Gore Range. <code>object-position: 50% 40%</code> drops the road and boulders; the range lands just above the scrim, the empty sky carries the number and arrow.</li>
+<li><b>03 Play = nz-limestone-hill</b>, captioned "stand-in for upstate NY". Layered rock ledges on a green hill read like the Shawangunk Ridge above New Paltz. <code>object-position: 50% 30%</code> keeps the ledges and sky, drops the meadow.</li>
+<li><b>04 Studio = night-3246-valley-glow</b> (Colorado, Nov 2022, 30s tripod exposure). The private side is "after dark": the only night frame on the public page, so the locked door reads as different without an icon. <code>object-position: 45% 30%</code> keeps the V of the valley and the star field; the black slopes carry the white type with almost no scrim. The same frame tops the Login page at 3:1, so the door and the room behind it match. Why this one: strongest skyline of the night set, and its V echoes the mountain doors.</li>
+<li><b>Treatment:</b> <code>grayscale(1) contrast(1.1) brightness(.88)</code>; a bottom scrim (black 78% to 0 at 62% height) for the big word and a thin top scrim for the number. White type only sits on the scrim, never on raw sky.</li>
+<li><b>Motion:</b> hover/focus = 1.035 zoom over 0.6s. No auto-expanding tiles: speed and stillness win in this concept.</li>
+<li><b>Shot list:</b> the real Gunks: Shawangunk Ridge cliffs from the carriage roads (Mohonk or Minnewaska), ledge line against open sky; Park City: Wasatch ridge in daylight (it no longer needs a slot here, but Justin wanted one per place; it can rotate into About); optional second Colorado frame (Guanella Pass) with the peaks in the top third so it survives a bottom scrim. All with the subject centered and no people in the bottom 40% of the frame.</li>
+</ul>
+<h3>Lines made of photos</h3>
+<p>Justin, relayed 2026-12-05: "make all the lines out of photos that are almost all black or white rather than using a white pixel." Every rule here is a slice of a photo from <code>assets/lines/</code>: the header rule and section tops are 2px of the Queenstown and valley-glow night strips (remapped to 0-70); row dividers and chart gridlines are 1px of the Vail pond snow strip (190-255), which reads as a light gray hairline with grain; buttons, chips and the chart card get their 1px border from a strip via a <code>padding-box</code>/<code>border-box</code> background pair; the active nav and tab underline are a 2-3px black strip; the 8px gutters between the four doors reveal night-3246 underneath; the portrait ring is the Milky Way pines frame; chart axes, gridlines and the sparkline are SVG pattern strokes. Two headlines (Play, Login) are clipped to night photos, the strongest effect, used only where a page has one big word. Data bars stay solid: they are data, not lines.</p>
+<h3>What it trades away</h3>
+<p>Atmosphere. Photos are signs here, not the show: small scrims, utilitarian lists, a tab bar that looks like an app. The portfolio feeling is weakest of the three concepts. The bottom tab bar is also non-standard for a personal site and costs 60px of screen on phones.</p>
+<h3>Pages in this file</h3>
+<p>Home, Play index (working filters), Data story (Qwen rollout, working chart), Login (with return-to).</p>
+</div>
+</details>
+
+<header class="top">
+  <div class="wrap">
+    <a class="me" href="#home"><span class="portrait sm" aria-hidden="true">portrait</span>Justin Griffiths</a>
+    <nav class="links" aria-label="Main">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#play" data-nav="play">Play</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="login" href="#login" data-nav="login">Login</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Doors">
+  <a href="#about" data-nav="about"><small>01</small>About</a>
+  <a href="#work" data-nav="work"><small>02</small>Work</a>
+  <a href="#play" data-nav="play"><small>03</small>Play</a>
+  <a href="#login" data-nav="login"><small>04</small>Studio</a>
+</nav>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="page" id="p-home">
+  <div class="wrap">
+    <div class="intro">
+      <h1>I build agent systems for marketing teams.</h1>
+      <p>GM at Pedal, AI at Pearmill, based in New Paltz, NY. Some of this site is work. Most of it is play.</p>
+      <div class="fresh"><i aria-hidden="true"></i><span>Newest in Play: <a href="#story">Qwen rollout</a>, updated 5 min ago (sample)</span></div>
+    </div>
+
+    <div class="doors">
+      <a class="door" href="#about" aria-label="01 About: who I am">
+        <img src="../assets/nz-lake-mackenzie.jpg" alt="" style="object-position:62% 30%">
+        <div class="t">
+          <div class="row"><span>01 &nbsp;About</span><span class="arrow">&#8599;</span></div>
+          <div><div class="word">About</div><div class="line">Every lesson becomes a rule, and every rule gets a check.</div><div class="meta">2 pages &middot; New Zealand</div></div>
+        </div>
+      </a>
+      <a class="door" href="#work" aria-label="02 Work: what I do">
+        <img src="../assets/co-vail-gore-range.jpg" alt="" style="object-position:50% 40%">
+        <div class="t">
+          <div class="row"><span>02 &nbsp;Work</span><span class="arrow">&#8599;</span></div>
+          <div><div class="word">Work</div><div class="line">GM at Pedal, AI at Pearmill, and every role before that.</div><div class="meta">Resume &middot; Colorado</div></div>
+        </div>
+      </a>
+      <a class="door" href="#play" aria-label="03 Play: live data, experiments and write-ups">
+        <img src="../assets/nz-limestone-hill.jpg" alt="" style="object-position:50% 30%">
+        <div class="t">
+          <div class="row"><span>03 &nbsp;Play</span><span class="arrow">&#8599;</span></div>
+          <div><div class="word">Play</div><div class="line">Live data, experiments and write-ups. Newest: Qwen rollout.</div><div class="meta">4 pieces &middot; stand-in for upstate NY</div></div>
+        </div>
+      </a>
+      <a class="door night" href="#login" aria-label="04 Studio: private, login required">
+        <img src="../assets/night-3246-valley-glow.jpg" alt="" style="object-position:45% 30%">
+        <div class="t">
+          <div class="row"><span>04 &nbsp;Studio</span><span class="arrow">&#8599;</span></div>
+          <div><div class="word">Studio</div><div class="line">My private design space, the cookbook and the fleet.</div><div class="meta">Login required &middot; Colorado, after dark</div></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="quick">
+      <h2>Most people come for</h2>
+      <a href="#story"><span>Qwen rollout: chores moved to a free model</span><span>Data story</span></a>
+      <a href="#work"><span>Resume</span><span>Work</span></a>
+      <a href="#home"><span>Book a call</span><span>cal.com &#8599;</span></a>
+    </div>
+  </div>
+  <footer class="wrap"><span>Want to talk shop?</span><a href="#home">Book a call</a><a href="#home">GitHub</a><a href="#home">LinkedIn</a></footer>
+</section>
+
+<!-- ================= PLAY INDEX ================= -->
+<section class="page" id="p-play" hidden>
+  <div class="wrap">
+    <div class="crumb"><a href="#home">Home</a> / Play</div>
+    <div class="head">
+      <h1 class="clip" style="background-image:url(../assets/night-3270-lit-pines-milkyway.jpg);background-position:50% 40%;font-size:clamp(56px,9vw,120px);line-height:.95">Play</h1>
+      <p>Live data from the systems I run, drawn so you can poke at it. Aggregates only, never a client, message or person.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Show me">
+      <button aria-pressed="true" data-f="all">All 4</button>
+      <button aria-pressed="false" data-f="data">Data stories 1</button>
+      <button aria-pressed="false" data-f="write">Write-ups 1</button>
+      <button aria-pressed="false" data-f="lesson">Lessons 1</button>
+      <button aria-pressed="false" data-f="exp">Experiments 1</button>
+    </div>
+    <ul class="items">
+      <li class="item featured" data-k="data"><a href="#story">
+        <span class="kind">Data story<br><span class="live"><i aria-hidden="true"></i>Live</span></span>
+        <span><h3>Coding with agents is expensive, so I moved the boring parts to a free model.</h3><p>Chores moved from paid Claude calls to qwen3-coder:30b. Refreshes every 5 minutes.</p></span>
+        <svg class="spark" id="spark" viewBox="0 0 220 56" preserveAspectRatio="none" aria-label="Sparkline: chores on Qwen per day, sample data"></svg>
+      </a></li>
+      <li class="item" data-k="write"><a href="#play">
+        <span class="kind">Write-up</span>
+        <span><h3>Inbox triage: Qwen and Haiku on the same messages</h3><p>How a free local model did against a paid one on the same inbox.</p></span>
+        <span class="when">8 min read</span>
+      </a></li>
+      <li class="item" data-k="exp"><a href="#play">
+        <span class="kind">Experiment</span>
+        <span><h3>Ten design systems, side by side</h3><p>Pedal's baseline, six public references and three of my own directions.</p></span>
+        <span class="when">Compare them &#8594;</span>
+      </a></li>
+      <li class="item" data-k="lesson"><a href="#play">
+        <span class="kind">Lesson</span>
+        <span><h3>Marketing 101: marketing, read as an economist</h3><p>Ten sessions, with diagrams.</p></span>
+        <span class="when">Start session one &#8594;</span>
+      </a></li>
+    </ul>
+  </div>
+  <footer class="wrap"><a href="#home">Back home</a><a href="#home">Book a call</a></footer>
+</section>
+
+<!-- ================= DATA STORY ================= -->
+<section class="page story" id="p-story" hidden>
+  <div class="wrap">
+    <div class="crumb"><a href="#home">Home</a> / <a href="#play">Play</a> / Data story</div>
+    <div class="head">
+      <span class="live"><i aria-hidden="true"></i>Live, updated every 5 minutes (sample data in this concept)</span>
+      <h1>Coding with agents is expensive, so I moved the boring parts to a free model.</h1>
+      <p class="dek">Two chores, sorting my inboxes and labeling GitHub issues, now run on qwen3-coder:30b on my own machine.</p>
+    </div>
+
+    <div class="chartcard">
+      <div class="chartbar">
+        <h2>Chores per day, by model</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="seg" role="group" aria-label="Measure"><button aria-pressed="true" data-m="count">Counts</button><button aria-pressed="false" data-m="cost">Cost</button></div>
+          <div class="seg" role="group" aria-label="Range"><button aria-pressed="false" data-r="7">7 days</button><button aria-pressed="true" data-r="30">30 days</button><button aria-pressed="false" data-r="all">All</button></div>
+        </div>
+      </div>
+      <div class="legend"><span><i style="background:#111"></i>Qwen, local (free)</span><span><i style="background:#b4b4b4"></i>Claude Haiku (paid)</span></div>
+      <div class="chartwrap">
+        <svg id="chart" tabindex="0" role="img" aria-label="Stacked bar chart of chores per day by model. Use left and right arrow keys to read each day."></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="sample">SAMPLE DATA: 30 invented daily rows shaped like the run log. Hover, tap, or use arrow keys.</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><small>Chores run on Qwen</small><b id="s1">0</b><span>since the switch on Nov 14</span></div>
+      <div class="stat"><small>Not spent on Claude</small><b id="s2">$0</b><span>at $0.011 a chore (sample rate)</span></div>
+      <div class="stat"><small>Median per chore</small><b>4.2 s</b><span>on a Mac mini (sample)</span></div>
+    </div>
+
+    <div class="prose">
+      <h2>Background</h2>
+      <p>I hit session limits and spend caps, and I switch models, accounts and credit cards to keep working. A lot of what I spend on isn't client-facing. It's cleanup, QA, reminders and documentation.</p>
+      <h2>Where the numbers come from</h2>
+      <p>Counts, dollars and milliseconds from the run log. Never a message, sender or issue.</p>
+      <div><button class="btn" id="csv">Download the data as CSV</button></div>
+      <h2>What I'm still watching</h2>
+      <p>Whether Qwen's labels hold up against ground truth as the volume grows.</p>
+    </div>
+    <div class="next"><a class="btn solid" href="#play">Everything in Play</a><a class="btn" href="#play">Read the full write-up</a></div>
+  </div>
+  <footer class="wrap"><a href="#home">Back home</a></footer>
+</section>
+
+<!-- ================= LOGIN ================= -->
+<section class="page" id="p-login" hidden>
+  <div class="wrap">
+    <div class="crumb"><a href="#home">Home</a> / Login</div>
+    <div class="gate">
+      <img class="gate-photo" src="../assets/night-3246-valley-glow.jpg" alt="Colorado valley at night, stars over a glowing horizon">
+      <h1 class="clip" style="background-image:url(../assets/night-3246-valley-glow.jpg);background-position:50% 88%">The Studio is private.</h1>
+      <p>It's where I keep the family cookbook, the live fleet views and my design practice.</p>
+      <ul>
+        <li><span>Sketchbook</span><span>this week's design experiment</span></li>
+        <li><span>Fleet</span><span>what the agents are doing now</span></li>
+        <li><span>Cookbook</span><span>family recipes</span></li>
+      </ul>
+      <button class="gbtn" id="gbtn"><b aria-hidden="true">G</b>Continue with Google</button>
+      <div class="return" id="ret">After you sign in, you come back to: Home</div>
+      <div class="demo" id="demo">In the real site this opens Google sign-in, then drops you on the Studio, or back where you were if you aren't on the list.</div>
+      <div class="alt">Not on the list? Everything in <a href="#play">Play</a> is open.</div>
+    </div>
+  </div>
+</section>
+
+<!-- About / Work exist in the IA but are not drawn in this concept -->
+<section class="page" id="p-about" hidden><div class="wrap"><div class="crumb"><a href="#home">Home</a> / About</div><div class="head"><h1>Every lesson becomes a rule, and every rule gets a check.</h1><p>About is drawn in concept D2. This concept spends its pages on Play, the data story and Login.</p></div><a class="btn" href="#home">Back home</a></div></section>
+<section class="page" id="p-work" hidden><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Work</div><div class="head"><h1>GM at Pedal. AI at Pearmill.</h1><p>Work is drawn in concept D2. This concept spends its pages on Play, the data story and Login.</p></div><a class="btn" href="#home">Back home</a></div></section>
+</main>
+
+<script>
+/* ---------- sample rows: date, qwen, claude, qwen_inbox, qwen_github ---------- */
+const ROWS=[["2026-11-05",0,37,0,0],["2026-11-06",0,38,0,0],["2026-11-07",0,42,0,0],["2026-11-08",0,45,0,0],["2026-11-09",0,40,0,0],["2026-11-10",0,39,0,0],["2026-11-11",0,44,0,0],["2026-11-12",0,39,0,0],["2026-11-13",0,34,0,0],["2026-11-14",6,27,3,3],["2026-11-15",13,21,8,5],["2026-11-16",18,12,11,7],["2026-11-17",27,7,16,11],["2026-11-18",27,6,16,11],["2026-11-19",31,3,19,12],["2026-11-20",33,6,20,13],["2026-11-21",33,6,20,13],["2026-11-22",40,4,24,16],["2026-11-23",38,2,23,15],["2026-11-24",35,5,21,14],["2026-11-25",40,3,24,16],["2026-11-26",34,2,21,13],["2026-11-27",36,3,22,14],["2026-11-28",27,5,16,11],["2026-11-29",29,2,17,12],["2026-11-30",31,5,19,12],["2026-12-01",29,3,17,12],["2026-12-02",30,2,18,12],["2026-12-03",31,2,19,12],["2026-12-04",35,2,21,14]];
+const RATE=0.011; // sample $ per Haiku chore
+
+/* ---------- router ---------- */
+let from='Home';
+function route(){
+  const id=(location.hash||'#home').slice(1)||'home';
+  const pg=document.getElementById('p-'+id)?id:'home';
+  document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='p-'+pg);
+  const navKey=pg==='story'?'play':pg;
+  document.querySelectorAll('[data-nav]').forEach(a=>{a.dataset.nav===navKey?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(pg==='login') document.getElementById('ret').textContent='After you sign in, you come back to: '+from;
+  else from={home:'Home',play:'Play',story:'Play / Qwen rollout',about:'About',work:'Work'}[pg];
+  if(pg==='story') draw();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---------- play filters ---------- */
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.item').forEach(li=>li.hidden=!(b.dataset.f==='all'||li.dataset.k===b.dataset.f));
+});
+
+/* ---------- sparkline ---------- */
+(function(){
+  const s=document.getElementById('spark'),max=45;
+  const pts=ROWS.map((r,i)=>`${(i/(ROWS.length-1)*216+2).toFixed(1)},${(52-r[1]/max*46).toFixed(1)}`).join(' ');
+  s.innerHTML=`<defs><pattern id="spsky" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="../assets/lines/black-night-3246-valley-glow.jpg" width="2400" height="24"/></pattern></defs><polyline points="${pts}" fill="none" stroke="url(#spsky)" stroke-width="2.2"/><text x="2" y="10" font-size="9" fill="#777" font-family="sans-serif">Qwen chores/day, sample</text>`;
+})();
+
+/* ---------- chart ---------- */
+let measure='count',range='30',idx=-1;
+const svg=document.getElementById('chart'),tip=document.getElementById('tip');
+function data(){const n=range==='7'?7:range==='30'?30:ROWS.length;return ROWS.slice(-n)}
+function fmt(d){return new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+function draw(){
+  const rows=data(),W=svg.clientWidth||800,H=svg.clientHeight||300,m={l:40,r:8,t:10,b:26};
+  const val=r=>measure==='count'?[r[1],r[2]]:[r[1]*RATE,r[2]*RATE]; // cost: what each would cost on Claude
+  const max=Math.max(...rows.map(r=>val(r)[0]+val(r)[1]))*1.1;
+  const iw=W-m.l-m.r,ih=H-m.t-m.b,bw=iw/rows.length,gap=Math.min(4,bw*.25);
+  const y=v=>m.t+ih-v/max*ih;
+  let g=`<defs><pattern id="c1sky" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="../assets/lines/black-night-3246-valley-glow.jpg" width="2400" height="24"/></pattern><pattern id="c1snow" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="../assets/lines/white-co-vail-pond-couple.jpg" width="2400" height="24"/></pattern></defs><g font-family="Google Sans,system-ui,sans-serif" font-size="11" fill="#777">`;
+  for(let k=0;k<=4;k++){const v=max/4*k;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${k?'url(#c1snow)':'url(#c1sky)'}" stroke-width="${k?1:2}"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${measure==='count'?Math.round(v):'$'+v.toFixed(2)}</text>`}
+  rows.forEach((r,i)=>{const [q,c]=val(r),x=m.l+i*bw+gap/2,w=bw-gap;
+    g+=`<rect x="${x}" y="${y(q)}" width="${w}" height="${y(0)-y(q)}" fill="${i===idx?'#000':'#111'}"/>`;
+    g+=`<rect x="${x}" y="${y(q+c)}" width="${w}" height="${y(q)-y(q+c)}" fill="${i===idx?'#888':'#b4b4b4'}"/>`;
+    const every=rows.length>10?7:1; if(i%every===0||(i===rows.length-1&&i%every>2)) g+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle">${fmt(r[0])}</text>`;
+  });
+  const sw=rows.findIndex(r=>r[0]==='2026-11-14');
+  if(sw>=0){const x=m.l+sw*bw;g+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${y(0)}" stroke="url(#c1sky)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${x+6}" y="${m.t+12}" fill="#111">Switch to Qwen</text>`}
+  if(idx>=0){const x=m.l+idx*bw+bw/2;g+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${y(0)}" stroke="url(#c1sky)" stroke-width="1"/>`}
+  svg.innerHTML=g+'</g>';
+  svg._geo={m,bw,rows,y,val};
+}
+function showTip(i){
+  const {m,bw,rows,y,val}=svg._geo; idx=Math.max(0,Math.min(rows.length-1,i)); draw();
+  const r=rows[idx],[q,c]=val(r);
+  tip.innerHTML=`<b>${fmt(r[0])}</b><br>Qwen ${r[1]} chores &middot; Claude ${r[2]}<br>Saved $${(r[1]*RATE).toFixed(2)} (sample)`;
+  tip.style.left=Math.min(Math.max(m.l+idx*bw+bw/2,90),svg.clientWidth-90)+'px'; tip.style.top=y(q+c)+'px'; tip.style.opacity=1;
+}
+svg.addEventListener('pointermove',e=>{const {m,bw}=svg._geo;showTip(Math.floor((e.clientX-svg.getBoundingClientRect().left-m.l)/bw))});
+svg.addEventListener('pointerleave',()=>{idx=-1;tip.style.opacity=0;draw()});
+svg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showTip((idx<0?svg._geo.rows.length-1:idx)+(e.key==='ArrowRight'?1:-1))}});
+svg.addEventListener('blur',()=>{idx=-1;tip.style.opacity=0;draw()});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{measure=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{range=b.dataset.r;idx=-1;document.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+addEventListener('resize',()=>{if(!document.getElementById('p-story').hidden)draw()});
+
+/* stats (count up once) */
+const tq=ROWS.reduce((a,r)=>a+r[1],0);
+document.getElementById('s1').textContent=tq.toLocaleString();
+document.getElementById('s2').textContent='$'+(tq*RATE).toFixed(2);
+
+/* CSV */
+document.getElementById('csv').onclick=()=>{
+  const csv='date,qwen_chores,claude_chores,qwen_inbox,qwen_github,sample\n'+ROWS.map(r=>r.join(',')+',true').join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='qwen-rollout-sample.csv';a.click();
+};
+
+/* login demo */
+document.getElementById('gbtn').onclick=()=>{document.getElementById('demo').style.display='block'};
+
+route();
+</script>
+</body>
+</html>

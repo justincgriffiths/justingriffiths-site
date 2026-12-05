@@ -1,0 +1,62 @@
+{
+  "title": "Template: Home, four-tile grid",
+  "goal": "Say who Justin is in two lines and send each visitor through one of four balanced photo tiles",
+  "audience": "First-time visitors from LinkedIn, GitHub, a Pedal signature or a shared chart",
+  "entry": "A link to justingriffiths.com",
+  "action": "Pick a tile: About, Work, Play, or Studio",
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home  /  (2x2 grid of equal squares on desktop and mobile; each tile = a grayscale mountain photo with type set inside it)",
+      "sections": [
+        {
+          "job": "nav",
+          "question": "Where can I go?",
+          "headline": "Justin Griffiths",
+          "body": "Small type, one line: About   Work   Play   Login. Portrait in a circle beside the name."
+        },
+        {
+          "job": "hook",
+          "question": "Who is this?",
+          "headline": "I build agent systems for marketing teams.",
+          "body": "GM at Pedal, AI at Pearmill, based in New Paltz, NY. Some of this site is work. Most of it is play."
+        },
+        {
+          "job": "tile 01, top left",
+          "question": "Who is he?",
+          "headline": "About",
+          "body": "01. Every lesson becomes a rule, and every rule gets a check. Photo: New Zealand.",
+          "ctas": [{"label": "Who I am", "to": "home"}]
+        },
+        {
+          "job": "tile 02, top right",
+          "question": "Can he help me?",
+          "headline": "Work",
+          "body": "02. GM at Pedal, AI at Pearmill, and every role before that. Photo: Colorado.",
+          "ctas": [{"label": "What I do", "to": "home"}]
+        },
+        {
+          "job": "tile 03, bottom left",
+          "question": "What's he building for fun?",
+          "headline": "Play",
+          "body": "03. Live data, experiments and write-ups. Newest: Qwen rollout. Photo: upstate New York.",
+          "ctas": [{"label": "Go play", "to": "home"}]
+        },
+        {
+          "job": "tile 04, bottom right",
+          "question": "What's behind the login?",
+          "headline": "Studio",
+          "body": "04. My private design space, the cookbook and the fleet. Photo: Park City.",
+          "ctas": [{"label": "Login", "to": "home"}]
+        },
+        {
+          "job": "footer",
+          "question": "How do I reach him?",
+          "headline": "Want to talk shop?",
+          "body": "Book a call, or find me on GitHub and LinkedIn.",
+          "ctas": [{"label": "Book a call", "to": "home"}]
+        }
+      ]
+    }
+  ]
+}

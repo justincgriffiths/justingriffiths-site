@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template: Write-up (Qwen rollout shown) (gray-box copyframe)</title><style>body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#fff;color:#222}
+.screen{max-width:720px;margin:0 auto;padding:32px 24px;border-bottom:2px dashed #bbb}
+.bar{font:12px ui-monospace,monospace;color:#777;margin-bottom:16px}
+section{border:1px solid #ccc;padding:20px;margin:0 0 16px}
+.job{font:11px ui-monospace,monospace;text-transform:uppercase;color:#888}
+h1,h2{margin:.2em 0}.q{font-size:13px;color:#888;font-style:italic}
+a.cta,button.cta{display:inline-block;border:2px solid #222;padding:8px 16px;margin:8px 8px 0 0;
+color:#222;text-decoration:none;background:#eee;font:inherit;cursor:pointer}
+.end{font:12px ui-monospace,monospace;color:#777}</style></head><body>
+<div class="screen" id="writeup">
+<div class="bar">SCREEN: Write-up  /play/qwen-rollout/</div>
+<section><div class="job">nav</div>
+<div class="q">Reader asks: Where am I?</div>
+<h1>Justin Griffiths</h1>
+<p>About   Work   Play (current)   Login.  Breadcrumb: Play / Write-ups / Qwen rollout.  Thin night-sky line under the nav.</p>
+</section>
+<section><div class="job">title</div>
+<div class="q">Reader asks: What is this piece?</div>
+<h2>Coding with agents is expensive, so I moved the boring parts to a free model.</h2>
+<p>The full write-up: why I did it, how the two chores moved, and what a free model could and could not do. Dek, one line under the title. Photo: a wide black and white landscape, one image at the top, no caption.</p>
+</section>
+<section><div class="job">meta</div>
+<div class="q">Reader asks: How long is this, and how fresh?</div>
+<h2>9 minute read, published Nov 8, updated Dec 5</h2>
+<p>Sample reading time. Written by me. Aggregates only: counts, dollars and milliseconds, never a message, sender or issue. The live version of the chart is on the data story.</p>
+</section>
+<section><div class="job">problem</div>
+<div class="q">Reader asks: What was going wrong?</div>
+<h2>Coding with agents is expensive.</h2>
+<p>At Pedal, we use Claude for almost everything, and it has been a constant challenge to manage cost without interrupting my work. I hit session token limits. I hit weekly and monthly spend caps. I switch models, accounts and credit cards to make sure I don&#x27;t run out while I&#x27;m working on something important.</p>
+</section>
+<section><div class="job">finding</div>
+<div class="q">Reader asks: What did he find when he looked?</div>
+<h2>A lot of what I spend on isn&#x27;t client facing.</h2>
+<p>I did an analysis and found that much of my budget goes to work that is barely even coding: cleanup, QA, reminders and documentation. Almost all of it is rote, repeated and, to be frank, quite mundane.</p>
+</section>
+<section><div class="job">turn</div>
+<div class="q">Reader asks: So what did he do?</div>
+<h2>So, I designed a game for my agents to play.</h2>
+<p>The game rewards agents for using free, open source models instead of relying only on cheaper Anthropic models. One section, short paragraphs: how the game scores a chore, and where it falls back to Haiku when the free model can&#x27;t do the job.</p>
+</section>
+<section><div class="job">what moved</div>
+<div class="q">Reader asks: What actually changed?</div>
+<h2>Two chores moved to qwen3-coder:30b</h2>
+<p>Sorting my inboxes and labeling GitHub issues now run on a free model on my own machine. Table: chore, model before, model after, chores per day (sample), median seconds per chore (sample), dollars not spent on Claude (sample).</p>
+</section>
+<section><div class="job">chart</div>
+<div class="q">Reader asks: Show me.</div>
+<h2>Chores per day, by model</h2>
+<p>Pulled chart, full width, drawn from the same rows as the data story. Counts or cost toggle. Caption: sample data until the run log is connected. Photo: a thin snow line above and below the chart, nothing else.</p>
+</section>
+<section><div class="job">comparison</div>
+<div class="q">Reader asks: Did the free model hold up?</div>
+<h2>Inbox triage: Qwen and Haiku on the same messages</h2>
+<p>I ran both models on the same inbox and scored each against what I would have done. Side by side table: agreement rate (sample), misses, wrong labels, seconds per message. Counts only, no message text.</p>
+</section>
+<section><div class="job">hindsight</div>
+<div class="q">Reader asks: What would he change?</div>
+<h2>What I&#x27;d do differently</h2>
+<p>Three short items, first person, no spin. Sample items: I would have scored against ground truth from day one, I would have kept a paid fallback running longer, and I would have logged dollars from the first chore, not the tenth.</p>
+</section>
+<section><div class="job">open questions</div>
+<div class="q">Reader asks: What doesn&#x27;t he know yet?</div>
+<h2>What I&#x27;m still watching</h2>
+<p>Whether Qwen&#x27;s labels hold up against ground truth as the volume grows.</p>
+</section>
+<section><div class="job">related</div>
+<div class="q">Reader asks: What else is there?</div>
+<h2>More from Play</h2>
+<p>Three related items as small cards: the data story, the design systems experiment, Marketing 101.</p>
+</section>
+<section><div class="job">next</div>
+<div class="q">Reader asks: Where do I go from here?</div>
+<h2>Keep reading</h2>
+<a class="cta" href="#writeup">See the live chart</a>
+<a class="cta" href="#writeup">Everything in Play</a>
+</section>
+</div>
+</body></html>

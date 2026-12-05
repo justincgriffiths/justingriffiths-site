@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line lab: lines made of photos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --title: "Google Sans", "Google Sans Flex", "Product Sans", system-ui, sans-serif;
+    --body: "Newsreader", Georgia, serif;
+    /* near-black strips: night sky with stars */
+    --sky: url(assets/lines/black-night-3258-milkyway-treeline.jpg);
+    --sky2: url(assets/lines/black-night-3246-valley-glow.jpg);
+    --sky3: url(assets/lines/black-nz-queenstown-pano.jpg);
+    /* near-white strips: snow and blown sky */
+    --snow: url(assets/lines/white-co-vail-pond-couple.jpg);
+    --snow2: url(assets/lines/white-nz-1125.jpg);
+    --snow3: url(assets/lines/white-night-3296-snow-ridge-glow.jpg);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--body); background: #0b0b0b; color: #eee; line-height: 1.5; }
+  section { padding: 56px 6vw; }
+  .light { background: #f4f4f2; color: #111; }
+  h1, h2, .lab { font-family: var(--title); font-weight: 500; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(28px, 4vw, 44px); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; opacity: .7; }
+  p.lede { max-width: 60ch; font-size: 18px; margin: 10px 0 0; opacity: .85; }
+  .lab { font-size: 12px; opacity: .6; margin: 18px 0 6px; }
+
+  /* 1. photo rules: a 2400x24 strip shown at its true scale, sliced to the line height */
+  .rule { height: var(--h, 3px); background: var(--img) center / 2400px 24px repeat-x; }
+  .rule.pixel { background: #fff; }
+  .light .rule.pixel { background: #000; }
+
+  /* 2. bento grid whose gutters are windows onto a photo */
+  .bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 6px;
+           background: url(assets/night-3258-milkyway-treeline.jpg) center / cover; max-width: 760px; }
+  .bento.day { background-image: url(assets/night-3296-snow-ridge-glow.jpg); filter: invert(0); }
+  .tile { aspect-ratio: 1; background: #0b0b0b; padding: 18px; position: relative;
+          display: flex; flex-direction: column; justify-content: space-between; }
+  .day .tile { background: #f4f4f2; color: #111; }
+  .tile small { font-family: var(--title); font-size: 11px; letter-spacing: .1em; opacity: .7; }
+  .tile b { font-family: var(--title); font-weight: 500; font-size: clamp(28px, 5vw, 52px); line-height: 1; }
+  .tile span { font-size: 14px; opacity: .8; }
+  .tile i { position: absolute; top: 16px; right: 18px; font-style: normal; font-family: var(--title); }
+
+  /* 3. nav with photo underline on the active link */
+  nav { display: flex; gap: 22px; align-items: center; font-family: var(--title); font-size: 14px; }
+  nav a { color: inherit; text-decoration: none; padding-bottom: 6px; }
+  nav a.on { background: var(--snow2) center bottom / 2400px 24px no-repeat; background-size: 2400px 24px;
+             background-position: center calc(100% + 21px); }
+  nav .ring { width: 34px; height: 34px; border-radius: 50%; padding: 3px; margin-right: auto;
+              background: url(assets/night-3262-milkyway-pines.jpg) center / cover; }
+  nav .ring div { width: 100%; height: 100%; border-radius: 50%; background: #666; }
+
+  /* 5. type made of photo */
+  .knock { font-family: var(--title); font-weight: 700; font-size: clamp(64px, 14vw, 180px); line-height: .9;
+           background: url(assets/night-3258-milkyway-treeline.jpg) center 30% / cover;
+           -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .light .knock { background-image: url(assets/co-vail-gore-range.jpg); background-position: center 70%; }
+
+  /* 6. framed photo with photo mat */
+  .frame { max-width: 760px; padding: 10px; background: var(--snow3) center / 2400px 24px repeat; }
+  .frame img { display: block; width: 100%; }
+
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: start; }
+  code { font-size: 12px; opacity: .6; }
+</style>
+</head>
+<body>
+
+<section>
+  <h1>Lines made of photos</h1>
+  <p class="lede">Every rule, gutter, underline and axis below is a thin slice of one of Justin's photos: night sky for the dark lines, snow and blown-out sky for the light ones. From across the room they read as black and white. Up close they have stars in them.</p>
+</section>
+
+<section>
+  <h2>1 · Rules</h2>
+  <div class="row">
+    <div>
+      <p class="lab">Plain white pixel, 1px (today)</p><div class="rule pixel" style="--h:1px"></div>
+      <p class="lab">Snow strip, 2px (Vail pond sky)</p><div class="rule" style="--img:var(--snow);--h:2px"></div>
+      <p class="lab">Snow strip, 4px</p><div class="rule" style="--img:var(--snow);--h:4px"></div>
+      <p class="lab">Snow ridge glow, 8px</p><div class="rule" style="--img:var(--snow3);--h:8px"></div>
+    </div>
+  </div>
+</section>
+<section class="light">
+  <div class="row">
+    <div>
+      <p class="lab">Plain black pixel, 1px (today)</p><div class="rule pixel" style="--h:1px"></div>
+      <p class="lab">Night sky strip, 2px (Milky Way, Colorado)</p><div class="rule" style="--img:var(--sky);--h:2px"></div>
+      <p class="lab">Night sky strip, 4px (valley glow)</p><div class="rule" style="--img:var(--sky2);--h:4px"></div>
+      <p class="lab">Queenstown dusk, 8px</p><div class="rule" style="--img:var(--sky3);--h:8px"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Gutters are windows</h2>
+  <p class="lede">The four doors sit on top of one photo. The 6px gaps between them are the only place it shows, so the grid lines are the Milky Way.</p>
+  <p class="lab">Night: gutters show night-3258 (Milky Way over the treeline)</p>
+  <div class="bento">
+    <div class="tile"><small>01</small><i>↗</i><b>About</b><span>Every lesson becomes a rule.</span></div>
+    <div class="tile"><small>02</small><i>↗</i><b>Work</b><span>GM at Pedal, AI at Pearmill.</span></div>
+    <div class="tile"><small>03</small><i>↗</i><b>Play</b><span>Live data and write-ups.</span></div>
+    <div class="tile"><small>04</small><i>↗</i><b>Studio</b><span>Behind the login.</span></div>
+  </div>
+  <p class="lab">Day: gutters show night-3296 (snow ridge, horizon glow)</p>
+  <div class="bento day">
+    <div class="tile"><small>01</small><i>↗</i><b>About</b><span>Every lesson becomes a rule.</span></div>
+    <div class="tile"><small>02</small><i>↗</i><b>Work</b><span>GM at Pedal, AI at Pearmill.</span></div>
+    <div class="tile"><small>03</small><i>↗</i><b>Play</b><span>Live data and write-ups.</span></div>
+    <div class="tile"><small>04</small><i>↗</i><b>Studio</b><span>Behind the login.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>3 · Nav underline and portrait ring</h2>
+  <nav><div class="ring"><div></div></div><a href="#">About</a><a class="on" href="#">Work</a><a href="#">Play</a><a href="#">Login</a></nav>
+  <p class="lab">Active link underline = snow strip. Portrait ring = the Milky Way frame (the one circle on the page).</p>
+</section>
+
+<section>
+  <h2>4 · Chart lines</h2>
+  <p class="lede">Gridlines are night-sky strips, the data line is a snow strip. Sample data.</p>
+  <svg viewBox="0 0 760 300" style="width:100%;max-width:760px;display:block;margin-top:16px">
+    <defs>
+      <pattern id="skyp" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="assets/lines/black-night-3268-pine-silhouettes.jpg" width="2400" height="24"/></pattern>
+      <pattern id="snowp" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="assets/lines/white-co-vail-pond-couple.jpg" width="2400" height="24"/></pattern>
+    </defs>
+    <rect width="760" height="300" fill="#0b0b0b"/>
+    <g stroke="#2a2a2a" stroke-width="1">
+      <line x1="40" x2="740" y1="60" y2="60"/><line x1="40" x2="740" y1="120" y2="120"/>
+      <line x1="40" x2="740" y1="180" y2="180"/><line x1="40" x2="740" y1="240" y2="240"/>
+    </g>
+    <rect x="40" y="258" width="700" height="3" fill="url(#snowp)"/>
+    <rect x="38" y="40" width="3" height="220" fill="url(#snowp)"/>
+    <polyline fill="none" stroke="url(#snowp)" stroke-width="4" stroke-linejoin="round"
+      points="40,230 110,222 180,200 250,206 320,170 390,150 460,158 530,120 600,96 670,88 740,64"/>
+    <text x="44" y="30" fill="#bbb" font-family="Google Sans Flex, system-ui" font-size="12">Qwen share of fleet tokens, %, sample</text>
+  </svg>
+  <p class="lab">Axes = 3px snow strips; data line = 4px snow strip stroke. Dark gridlines left plain for contrast with the axes.</p>
+</section>
+
+<section class="light">
+  <h2>5 · Type made of photo</h2>
+  <div class="knock">Play</div>
+  <p class="lab">Gore Range, Vail, clipped to the letters.</p>
+</section>
+<section>
+  <div class="knock">Studio</div>
+  <p class="lab">Milky Way, clipped to the letters: the "after dark" side.</p>
+</section>
+
+<section>
+  <h2>6 · Photo mat</h2>
+  <div class="frame"><img src="assets/nz-lake-mackenzie.jpg" alt="Lake Mackenzie, Routeburn Track, New Zealand"></div>
+  <p class="lab">A 10px mat cut from the snow ridge strip, instead of a white border.</p>
+</section>
+
+</body>
+</html>

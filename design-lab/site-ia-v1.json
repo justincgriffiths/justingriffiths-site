@@ -1,0 +1,334 @@
+{
+  "title": "justingriffiths.com v1: four rooms and a studio",
+  "goal": "Turn a one-page bio into a site with rooms: public sections people can browse, live data they can explore, and a private studio where Justin practices design",
+  "audience": "Equal mix: people hiring Justin or Pedal, people curious about agent systems and data, and Justin himself, signed in",
+  "entry": "A link to justingriffiths.com from LinkedIn, GitHub, a Pedal email signature, or a shared chart",
+  "action": "Open one data story, or book a call; for Justin, sign in to the studio",
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home  /",
+      "sections": [
+        {
+          "job": "hook",
+          "question": "Who is this and why should I keep reading?",
+          "headline": "I build agent systems for marketing teams, and I draw what they do.",
+          "body": "GM at Pedal, AI at Pearmill, based in New Paltz, NY. This site is where the work, the data and the experiments live.",
+          "ctas": [
+            {
+              "label": "See the latest chart",
+              "to": "story"
+            }
+          ]
+        },
+        {
+          "job": "doors",
+          "question": "Where do I go from here?",
+          "headline": "Four rooms",
+          "body": "Lab: live data, drawn. Writing: essays and lessons. Work: Pedal, Pearmill and my resume. About: who I am and who I learn from.",
+          "ctas": [
+            {
+              "label": "Lab",
+              "to": "lab"
+            },
+            {
+              "label": "Writing",
+              "to": "writing"
+            },
+            {
+              "label": "Work",
+              "to": "work"
+            },
+            {
+              "label": "About",
+              "to": "about"
+            },
+            {
+              "label": "Sign in",
+              "to": "signin"
+            }
+          ]
+        },
+        {
+          "job": "soft ask",
+          "question": "Can I talk to him?",
+          "headline": "Want to talk shop?",
+          "body": "I keep a few calls open each week for founders and marketing leads.",
+          "ctas": [
+            {
+              "label": "Book a call",
+              "to": "booked"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "name": "Lab  /lab/",
+      "sections": [
+        {
+          "job": "hook",
+          "question": "What is the Lab?",
+          "headline": "Live data from the systems I run, drawn so you can poke at it.",
+          "body": "Every story here pulls real numbers, refreshes on its own, and says where the data came from. Aggregates only, never a client, message or person.",
+          "ctas": [
+            {
+              "label": "Open the Qwen rollout",
+              "to": "story"
+            }
+          ]
+        },
+        {
+          "job": "index",
+          "question": "What can I explore?",
+          "headline": "Stories, newest first",
+          "body": "Qwen rollout: chores moved from paid Claude calls to a free local model. Design systems: ten systems, side by side. More every few weeks.",
+          "ctas": [
+            {
+              "label": "Qwen rollout",
+              "to": "story"
+            },
+            {
+              "label": "Back home",
+              "to": "home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "name": "Data story  /lab/qwen/",
+      "sections": [
+        {
+          "job": "finding",
+          "question": "What's the point, in one line?",
+          "headline": "Coding with agents is expensive, so I moved the boring parts to a free model.",
+          "body": "Two chores, sorting my inboxes and labeling GitHub issues, now run on qwen3-coder:30b on my own machine."
+        },
+        {
+          "job": "chart",
+          "question": "Show me.",
+          "headline": "Chores per day, by model",
+          "body": "Interactive chart: hover a day for counts and dollars saved, switch between counts and cost. Refreshes every 5 minutes."
+        },
+        {
+          "job": "method",
+          "question": "Can I trust it?",
+          "headline": "Where the numbers come from",
+          "body": "Counts, dollars and milliseconds from the run log. Never a message, sender or issue."
+        },
+        {
+          "job": "next",
+          "question": "What else is there?",
+          "headline": "Keep exploring",
+          "ctas": [
+            {
+              "label": "All Lab stories",
+              "to": "lab"
+            },
+            {
+              "label": "Read the write-up",
+              "to": "writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "Writing  /writing/",
+      "sections": [
+        {
+          "job": "hook",
+          "question": "What does he write about?",
+          "headline": "Essays, write-ups and lessons",
+          "body": "Write-ups on what the agents did and what it cost. Marketing 101, ten sessions on marketing read as an economist. The best of my old research site."
+        },
+        {
+          "job": "index",
+          "question": "Where do I start?",
+          "headline": "Start here",
+          "body": "Inbox triage: Qwen and Haiku on the same messages. Marketing 101, session one. Self-hosting, from the archive.",
+          "ctas": [
+            {
+              "label": "Back home",
+              "to": "home"
+            },
+            {
+              "label": "See the data behind it",
+              "to": "lab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "name": "Work  /work/",
+      "sections": [
+        {
+          "job": "proof",
+          "question": "What does he actually do?",
+          "headline": "GM at Pedal. AI at Pearmill.",
+          "body": "Pedal Performance is an AI-native performance marketing agency for medical, DTC and growing businesses. Pearmill is the growth agency behind it, with $500M+ in ad spend managed."
+        },
+        {
+          "job": "ask",
+          "question": "How do I work with him?",
+          "headline": "Hiring, or have a project?",
+          "ctas": [
+            {
+              "label": "Book a call",
+              "to": "booked"
+            },
+            {
+              "label": "More about me",
+              "to": "about"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "name": "About  /about/",
+      "sections": [
+        {
+          "job": "story",
+          "question": "Who is he, really?",
+          "headline": "Every lesson becomes a rule, and every rule gets a check.",
+          "body": "Most of my work is building the agent systems that let a small team do a big team's job. Outside client work I run a self-hosted research newsdesk on topics I want to understand better."
+        },
+        {
+          "job": "influences",
+          "question": "Who shapes how he thinks?",
+          "headline": "People I learn from",
+          "body": "Ralph Ellison, Wendell Berry, Josh Doss, PolisPandit, Brian Balfour.",
+          "ctas": [
+            {
+              "label": "Book a call",
+              "to": "booked"
+            },
+            {
+              "label": "Back home",
+              "to": "home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signin",
+      "name": "Sign in  (header link, every page)",
+      "sections": [
+        {
+          "job": "gate",
+          "question": "What's behind this?",
+          "headline": "The studio is private.",
+          "body": "It's where I keep the family cookbook, the live fleet views and my design practice. Sign in with Google.",
+          "ctas": [
+            {
+              "label": "Continue with Google",
+              "to": "studio"
+            },
+            {
+              "label": "Back home",
+              "to": "home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "name": "Studio  (private subdomain, home)",
+      "sections": [
+        {
+          "job": "hook",
+          "question": "What's in here?",
+          "headline": "Welcome back.",
+          "body": "Every room in here gets its own look. Nothing here has to be finished."
+        },
+        {
+          "job": "rooms",
+          "question": "Where do I go?",
+          "headline": "Rooms",
+          "body": "Sketchbook: this week's design experiment. Fleet: what the agents are doing right now. Cookbook: family recipes. Marketing 101: the full lesson.",
+          "ctas": [
+            {
+              "label": "Sketchbook",
+              "to": "sketchbook"
+            },
+            {
+              "label": "Fleet",
+              "to": "fleet"
+            },
+            {
+              "label": "Sign out",
+              "to": "home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sketchbook",
+      "name": "Sketchbook  (private)",
+      "end": true,
+      "sections": [
+        {
+          "job": "practice",
+          "question": "What is this page for?",
+          "headline": "This page changes every week.",
+          "body": "One experiment at a time: a type pairing, a chart style, a new nav. If it works here, it graduates to the public site or to Pedal.",
+          "ctas": [
+            {
+              "label": "Back to the studio",
+              "to": "studio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fleet",
+      "name": "Fleet  (private)",
+      "end": true,
+      "sections": [
+        {
+          "job": "live view",
+          "question": "What are the agents doing?",
+          "headline": "What the fleet is doing right now",
+          "body": "Battle School for client work, the Bike Factory for agent infrastructure, and what's waiting on me.",
+          "ctas": [
+            {
+              "label": "Back to the studio",
+              "to": "studio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "booked",
+      "name": "Book a call  (cal.com, leaves the site)",
+      "end": true,
+      "sections": [
+        {
+          "job": "soft exit",
+          "question": "What happens now?",
+          "headline": "Pick a time that works for you.",
+          "body": "Opens cal.com/justin-griffiths in a new tab.",
+          "ctas": [
+            {
+              "label": "Back home",
+              "to": "home"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

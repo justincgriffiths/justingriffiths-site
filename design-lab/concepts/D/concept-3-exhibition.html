@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept D3: The exhibition (museum wall labels + data journalism)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sans:"Google Sans","Google Sans Flex","Product Sans",system-ui,sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+  --ink:#0f0f0f; --ink-2:#4b4b4b; --ink-3:#858585; --rule:#cfcfcf; --wall:#ebebeb; --label:#fff;
+  --side:clamp(18px,4vw,56px);
+  --sky:url(../assets/lines/black-night-3246-valley-glow.jpg); --sky2:url(../assets/lines/black-nz-queenstown-pano.jpg);
+  --snow:url(../assets/lines/white-co-vail-pond-couple.jpg); --snow2:url(../assets/lines/white-nz-1125.jpg);
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--serif);background:var(--wall);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.s{font-family:var(--sans)}
+.micro{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--side)}
+
+/* notes */
+.notes{background:var(--snow) 0 100%/2400px 2px repeat-x,#fff;font-family:var(--sans);font-size:13px}
+.notes summary{padding:10px var(--side);cursor:pointer;color:var(--ink-2)}
+.notes .body{max-width:920px;padding:0 var(--side) 28px;line-height:1.65;color:var(--ink-2)}
+.notes h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:18px 0 6px;color:var(--ink)}
+.notes ul{padding-left:18px}
+.notes code{background:#eee;padding:0 4px}
+
+/* header */
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;padding-bottom:14px;background:var(--sky2) 0 100%/2400px 2px repeat-x;gap:14px}
+.brand{text-decoration:none;font-family:var(--sans);font-size:14px;font-weight:500}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--ink-3);letter-spacing:.02em;margin-top:2px}
+header nav{display:flex;gap:22px;font-family:var(--sans);font-size:13px}
+header nav a{text-decoration:none;color:var(--ink-2)}
+header nav a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+@media (max-width:520px){ header nav{gap:14px;font-size:12px} .brand small{display:none} }
+
+.page[hidden]{display:none}
+.portrait{border-radius:50%;border:3px solid transparent;background:linear-gradient(#b3b3b3,#b3b3b3) padding-box,url(../assets/night-3262-milkyway-pines.jpg) center/cover border-box;color:#666;display:grid;place-items:center;font-family:var(--sans);font-size:10px;letter-spacing:.08em;text-transform:uppercase;flex:none}
+
+/* HOME: wall text */
+.walltext{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,60px);padding:clamp(28px,6vh,64px) 0 28px;align-items:start}
+.walltext h1{font-family:var(--sans);font-weight:500;font-size:clamp(30px,4.6vw,58px);line-height:1.04;letter-spacing:-.02em}
+.walltext .micro{color:var(--ink-3);margin-bottom:12px;display:block}
+.walltext aside{display:grid;gap:14px}
+.walltext aside .who{display:flex;gap:14px;align-items:center}
+.walltext aside .portrait{width:64px;height:64px}
+.walltext aside p{font-size:18px;color:var(--ink-2)}
+.plan{padding:12px;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--snow) 0 0/2400px 24px border-box}
+.plan svg{width:100%;height:auto;display:block}
+.plan svg a rect{transition:fill .2s}
+.plan svg a:hover rect{fill:#d8d8d8}
+@media (max-width:820px){ .walltext{grid-template-columns:1fr} }
+
+/* galleries: square = photo above, label below (type never sits on the photo) */
+.galleries{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.8vw,10px);padding:clamp(6px,.8vw,10px);background:url(../assets/night-3296-snow-ridge-glow.jpg) center 70%/cover}
+.gal{aspect-ratio:1/1;display:grid;grid-template-rows:64% 36%;background:var(--label);text-decoration:none;min-width:0}
+.gal .ph{overflow:hidden;position:relative;background:#999}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12) brightness(.92);transition:transform 1.2s ease}
+.gal:hover img{transform:scale(1.03)}
+.gal .ph.empty{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#d9d9d9 0 10px,#d2d2d2 10px 20px)}
+.gal .ph.empty span{font-family:var(--sans);font-size:clamp(9px,1vw,12px);color:#555;text-align:center;max-width:80%;line-height:1.4;background:#ebebeb;padding:6px 8px}
+.gal .lab{padding:clamp(8px,1.4vw,18px);display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.gal .row{display:flex;justify-content:space-between;font-family:var(--sans);font-size:clamp(9px,.9vw,11px);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.gal .row b{font-weight:500;color:var(--ink)}
+.gal .arrow{font-size:clamp(13px,1.4vw,18px);color:var(--ink);line-height:1;letter-spacing:0}
+.gal .word{font-family:var(--sans);font-weight:500;font-size:clamp(22px,3.6vw,46px);letter-spacing:-.02em;line-height:1}
+.gal .line{font-size:clamp(12px,1.15vw,15px);color:var(--ink-2);line-height:1.3;margin-top:4px}
+.gal.staff{background:#111;color:#fff}
+.gal.staff .row,.gal.staff .line{color:#aaa}
+.gal.staff .row b,.gal.staff .arrow{color:#fff}
+.gal.staff img{filter:grayscale(1) contrast(1.2) brightness(1)}
+@media (max-width:640px){ .gal .line{display:none} .gal{grid-template-rows:66% 34%} }
+
+/* tombstones */
+.tombs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,20px);margin:18px 0 0}
+.tomb{font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--ink-2);background:var(--sky) 0 0/2400px 2px repeat-x;padding-top:10px}
+.tomb b{color:var(--ink);font-weight:500;display:block}
+.tomb i{font-family:var(--serif);font-size:13px}
+@media (max-width:820px){ .tombs{grid-template-columns:1fr 1fr} }
+
+/* now showing */
+.now{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(18px,4vw,56px);background:var(--label);margin:clamp(40px,7vh,72px) 0 0;padding:clamp(18px,3vw,36px);text-decoration:none;align-items:center;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--snow) 0 0/2400px 24px border-box}
+.now h2{font-family:var(--sans);font-weight:500;font-size:clamp(22px,2.6vw,32px);line-height:1.15;letter-spacing:-.01em;margin:8px 0 10px}
+.now p{color:var(--ink-2);font-size:17px}
+.now .micro{color:var(--ink-3)}
+.now svg{width:100%;height:180px;display:block}
+@media (max-width:760px){ .now{grid-template-columns:1fr} }
+footer{padding:44px 0 56px;font-family:var(--sans);font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--ink-2)}
+
+/* catalogue */
+.cathead{padding:clamp(28px,5vh,56px) 0 18px;display:grid;gap:10px;max-width:760px}
+.cathead h1{font-family:var(--sans);font-weight:500;font-size:clamp(30px,4vw,48px);letter-spacing:-.02em;line-height:1.05}
+.cathead p{font-size:18px;color:var(--ink-2)}
+.crumb{font-family:var(--sans);font-size:12px;color:var(--ink-3);padding-top:16px}
+.crumb a{color:var(--ink-2);text-decoration:none}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--sans);font-size:13px;margin-bottom:10px}
+.tools select{font:inherit;padding:8px 10px;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--sky) 0 0/2400px 24px border-box;border-radius:0}
+table.cat{width:100%;border-collapse:collapse;background:var(--label);font-family:var(--sans);font-size:14px}
+.cat th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:var(--sky2) 0 100%/2400px 2px repeat-x,#fff;padding:0}
+.cat th button{padding:12px 14px;width:100%;text-align:left;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.cat th button::after{content:" \2195";color:var(--ink-3)}
+.cat th[aria-sort=ascending] button::after{content:" \2191";color:var(--ink)}
+.cat th[aria-sort=descending] button::after{content:" \2193";color:var(--ink)}
+.cat td{padding:14px;background:var(--snow) 0 100%/2400px 1px repeat-x;vertical-align:top}
+.cat td.t a{text-decoration:none;font-family:var(--serif);font-size:18px;line-height:1.3}
+.cat td.t a:hover{text-decoration:underline}
+.cat td.t small{display:block;color:var(--ink-3);font-size:13px;margin-top:3px;font-family:var(--serif)}
+.cat td.no{color:var(--ink-3);white-space:nowrap}
+.cat .live{display:inline-flex;gap:6px;align-items:center}
+.cat .live i{width:7px;height:7px;background:var(--ink)}
+@media (max-width:700px){
+  .cat thead{display:none}
+  .cat tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:14px;background:var(--snow) 0 100%/2400px 1px repeat-x}
+  .cat td{background:none;padding:0}
+  .cat td.t{grid-column:1/-1;order:-1;margin-bottom:6px}
+  .cat td:not(.t){font-size:12px;color:var(--ink-2)}
+}
+
+/* story */
+.story{max-width:880px}
+.story .kick{color:var(--ink-3);margin:24px 0 10px;display:block}
+.story h1{font-family:var(--sans);font-weight:500;font-size:clamp(28px,4vw,46px);letter-spacing:-.02em;line-height:1.07}
+.story .stand{font-size:clamp(18px,1.8vw,22px);color:var(--ink-2);margin:14px 0 6px}
+.byline{font-family:var(--sans);font-size:12px;color:var(--ink-3);padding-bottom:18px;background:var(--snow) 0 100%/2400px 1px repeat-x}
+.fig{padding:clamp(14px,2.4vw,26px);margin:26px 0;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--snow) 0 0/2400px 24px border-box}
+.fig h2{font-family:var(--sans);font-weight:500;font-size:17px}
+.fig .sub{font-family:var(--sans);font-size:13px;color:var(--ink-2);margin-top:2px}
+.fig .src{font-family:var(--sans);font-size:11px;color:var(--ink-3);margin-top:10px;background:var(--snow) 0 0/2400px 1px repeat-x;padding-top:8px}
+.figwrap{position:relative}
+#share{width:100%;height:320px;display:block;margin-top:10px}
+.tip{position:absolute;pointer-events:none;background:#0f0f0f;color:#fff;font-family:var(--sans);font-size:12px;padding:6px 9px;white-space:nowrap;transform:translate(-50%,-120%);opacity:0;transition:opacity .1s}
+.multiples{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.multiples svg{width:100%;height:150px;display:block}
+.multiples h3{font-family:var(--sans);font-weight:500;font-size:13px}
+.prose p{font-size:19px;margin:0 0 16px;max-width:62ch}
+.prose h2{font-family:var(--sans);font-weight:500;font-size:19px;margin:30px 0 8px}
+.big{font-family:var(--sans);font-weight:500}
+.btn{display:inline-flex;align-items:center;font-family:var(--sans);font-size:14px;padding:11px 18px;border:1px solid transparent;text-decoration:none;min-height:44px;background:linear-gradient(var(--wall),var(--wall)) padding-box,var(--sky) 0 0/2400px 24px border-box}
+.btn.solid{background:linear-gradient(#0f0f0f,#0f0f0f) padding-box,var(--sky) 0 0/2400px 24px border-box !important}
+.btn.solid{background:var(--ink);color:#fff}
+.next{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 10px}
+@media (max-width:600px){ .multiples{grid-template-columns:1fr} #share{height:260px} }
+
+/* studio: after hours */
+body.dark{background:#0d0d0d;color:#eee}
+body.dark header .wrap{background:var(--snow2) 0 100%/2400px 2px repeat-x}
+body.dark .brand small,body.dark header nav a{color:#9a9a9a}
+body.dark header nav a[aria-current]{color:#fff}
+body.dark footer{color:#777}
+.staffgate{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,56px);padding:clamp(28px,6vh,64px) 0;align-items:center}
+.staffgate img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 60%;display:block;filter:grayscale(1) contrast(1.15)}
+.staffgate .cap{font-family:var(--sans);font-size:11px;color:#888;margin-top:8px}
+.staffgate h1{font-family:var(--sans);font-weight:500;font-size:clamp(28px,3.6vw,44px);letter-spacing:-.02em;line-height:1.05;margin:10px 0 14px}
+.staffgate p{color:#bbb;font-size:18px;margin-bottom:22px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;background:#fff;color:#0d0d0d;font-family:var(--sans);font-size:15px}
+.gbtn b{width:20px;height:20px;background:#0d0d0d;color:#fff;display:grid;place-items:center;font-size:12px}
+.staffgate .alt{font-family:var(--sans);font-size:13px;color:#888;margin-top:12px}
+.staffgate .alt a{color:#ddd}
+@media (max-width:760px){ .staffgate{grid-template-columns:1fr} }
+.backhouse{padding:clamp(28px,6vh,64px) 0}
+.backhouse h1{font-family:var(--sans);font-weight:500;font-size:clamp(30px,4vw,52px);letter-spacing:-.02em}
+.backhouse > p{color:#bbb;font-size:19px;margin:10px 0 28px;max-width:52ch}
+.crates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.crate{border:1px solid transparent;background:linear-gradient(#0d0d0d,#0d0d0d) padding-box,var(--snow) 0 0/2400px 24px border-box;text-decoration:none;display:grid;grid-template-rows:auto 1fr}
+.crate img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:grayscale(1) contrast(1.15)}
+.crate div{padding:14px}
+.crate .micro{color:#888}
+.crate h2{font-family:var(--sans);font-weight:500;font-size:24px;margin:6px 0 4px}
+.crate p{color:#aaa;font-size:15px}
+.crate:hover{background:linear-gradient(#161616,#161616) padding-box,var(--snow2) 0 0/2400px 24px border-box}
+.clip{-webkit-background-clip:text;background-clip:text;color:transparent;background-size:cover}
+@media (max-width:760px){ .crates{grid-template-columns:1fr} }
+.logout{margin-top:24px;font-family:var(--sans);font-size:13px;color:#aaa;text-decoration:underline}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="psky" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="../assets/lines/black-night-3246-valley-glow.jpg" width="2400" height="24"/></pattern><pattern id="psnow" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="../assets/lines/white-co-vail-pond-couple.jpg" width="2400" height="24"/></pattern></defs></svg>
+
+<details class="notes">
+<summary>Design notes: Concept D3, The exhibition (museum wall labels and data-journalism charts). Click to open.</summary>
+<div class="body">
+<h3>The idea</h3>
+<p>The site is a small museum: Home is the floor plan, each door is a gallery with a wall label, Play is the catalogue, a data story is an object with a newsroom chart, and the Studio is back of house, after hours, staff only.</p>
+<h3>What drove it, cited</h3>
+<ul>
+<li>"i love dataisbeautiful.com, and that doesn't work on a single page" (justin-verbatim.md line 4). Charts are drawn in the house style of data desks: direct labels instead of legends, one annotation, a source line under every figure, small multiples. References: the Financial Times' Visual Vocabulary and chart style (ft.com, github.com/Financial-Times/chart-doctor), Reuters Graphics (graphics.reuters.com), and The Pudding.</li>
+<li>"i want this site to have more personality, at minimum behind the login and on different sections off the homepage" (line 6). Each room has a role (gallery, catalogue, object page, back of house), and the private Studio flips to a black wall.</li>
+<li>"i like the modularity and the balance between the font sizes within each box" (line 27). Each gallery tile keeps the ladder (tiny "01 Gallery" plus arrow, big word, small line) but moves it onto a white label under the photo, the way a museum keeps text off the work.</li>
+<li>Museum references: the MoMA wall-label "tombstone" (artist, title, date, medium, credit line), Cooper Hewitt's collection site (collection.cooperhewitt.org) where every object has a number and a plain data table, and museum floor plans with a "You are here" marker.</li>
+</ul>
+<h3>Photo plan</h3>
+<ul>
+<li><b>Gallery 01 About = nz-milford-sound</b> (New Zealand). The V of the fiord, cropped to the photo window (about 1.56:1) at <code>object-position: 50% 62%</code>: both ridges, the cloud bank and a band of water; the rock wall and the walker are cut.</li>
+<li><b>Gallery 02 Work = co-vail-gore-range</b> (Colorado, real). Vertical frame shown in a wide window at <code>50% 60%</code>: the snow range and a strip of sky, no road.</li>
+<li><b>Gallery 03 Play = empty plinth</b>, striped like an unhung wall: "Not yet installed: Shawangunk Ridge from the Mohonk carriage road, upstate NY." A museum shows a gap honestly, so the missing place is a feature, not a stand-in.</li>
+<li><b>Gallery 04 Studio = night-3262-milkyway-pines</b> (Colorado, Nov 2022, 30s exposure) on a black label: "after hours". Pine silhouettes under the Milky Way at <code>50% 40%</code>. Why: the private side should feel like walking in after closing; this is the darkest, most graphic night frame and the pines read even at 170px wide.</li>
+<li><b>Studio staff entrance = night-3246-valley-glow</b>, 4:3 at <code>50% 60%</code>; <b>back-of-house crates</b> = night-3258-milkyway-treeline (Sketchbook), night-3282-lit-spruce-meteor (Fleet), night-3270-lit-pines-milkyway (Cookbook). The whole private side is the night shoot.</li>
+<li><b>Treatment:</b> public photos <code>grayscale(1) contrast(1.12) brightness(.92)</code>; night <code>contrast(1.2) brightness(1)</code> to keep the stars. No overlays, no gradients: type never sits on a photo in this concept.</li>
+<li><b>Motion:</b> a 1.03 zoom on hover only. The floor plan rooms are links and highlight on hover.</li>
+<li><b>Shot list:</b> Shawangunk Ridge from Mohonk or Minnewaska, horizontal, ridge in the top half; Park City Wasatch ridge, horizontal, for a fifth gallery or a rotation; a night frame over the Gunks so upstate NY gets its own after-hours label; one photo per gallery in a wide 3:2 frame (the window under a label is wider than square).</li>
+</ul>
+<h3>Lines made of photos</h3>
+<p>Justin, relayed 2026-12-05: "make all the lines out of photos that are almost all black or white rather than using a white pixel." In the museum that becomes framing: the four galleries hang on one photograph, night-3296 (snow ridge under stars), and the 6-10px gaps between them are the wall; the header rule is 2px of the Queenstown night strip (white snow strip after dark, on the Studio side); tombstone rules are 2px of the valley-glow night strip, like the black bar on a wall label; table rows, figure frames, byline and source lines are 1px of the Vail pond snow strip; the floor plan's walls, chart axes, the annotation and the data line itself are SVG pattern strokes of the valley-glow strip, gridlines of the snow strip; buttons, select and the Studio crates take their borders from a strip via a padding-box/border-box pair; the portrait ring is the Milky Way pines frame. "Play" and "Welcome back." are clipped to night photos. Data bars stay solid.</p>
+<h3>What it trades away</h3>
+<p>Photographic drama. The photo gets 64% of each tile and a white label takes the rest, so the four doors look more like a collection index than a portfolio. The museum metaphor (galleries, catalogue numbers, staff entrance) can tip into cute if the copy leans on it; it should stay in small labels, never in headlines.</p>
+<h3>Pages in this file</h3>
+<p>Home (floor plan), Play catalogue (sortable, filterable), Data story (annotated chart plus small multiples), Studio (staff entrance, then back of house; click Continue with Google to see inside). About and Work are not drawn in this concept (see D2); their links return to the floor plan.</p>
+</div>
+</details>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home">Justin Griffiths<small>New Paltz, NY. Open daily; Studio is staff only.</small></a>
+    <nav aria-label="Main">
+      <a href="#home" data-nav="about">About</a>
+      <a href="#home" data-nav="work">Work</a>
+      <a href="#play" data-nav="play">Play</a>
+      <a href="#studio" data-nav="studio">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- ================= HOME ================= -->
+<section class="page" id="p-home">
+  <div class="walltext">
+    <div>
+      <span class="micro">Introduction</span>
+      <h1>I build agent systems for marketing teams.</h1>
+    </div>
+    <aside>
+      <div class="who"><div class="portrait">portrait</div><p>GM at Pedal, AI at Pearmill, based in New Paltz, NY. Some of this site is work. Most of it is play.</p></div>
+      <div class="plan" aria-label="Floor plan">
+        <svg viewBox="0 0 300 130" role="img" aria-label="Floor plan: four galleries and a staff-only Studio">
+          <g font-family="Google Sans,system-ui,sans-serif" font-size="9">
+            <a href="#home"><rect x="4" y="4" width="70" height="56" fill="#f2f2f2" stroke="url(#psky)" stroke-width="1.5"/><text x="10" y="18" fill="#858585">01</text><text x="10" y="50" fill="#0f0f0f" font-size="11">About</text></a>
+            <a href="#home"><rect x="78" y="4" width="70" height="56" fill="#f2f2f2" stroke="url(#psky)" stroke-width="1.5"/><text x="84" y="18" fill="#858585">02</text><text x="84" y="50" fill="#0f0f0f" font-size="11">Work</text></a>
+            <a href="#play"><rect x="4" y="64" width="144" height="62" fill="#f2f2f2" stroke="url(#psky)" stroke-width="1.5"/><text x="10" y="78" fill="#858585">03</text><text x="10" y="116" fill="#0f0f0f" font-size="11">Play</text></a>
+            <a href="#studio"><rect x="200" y="4" width="96" height="122" fill="#0f0f0f"/><text x="208" y="18" fill="#9a9a9a">04 STAFF ONLY</text><text x="208" y="116" fill="#fff" font-size="11">Studio</text></a>
+            <rect x="152" y="54" width="44" height="22" fill="none" stroke="url(#psky)" stroke-width="1.2" stroke-dasharray="2 2"/><text x="156" y="68" fill="#858585" font-size="7">LOGIN</text>
+            <polygon points="174,114 180,124 168,124" fill="#0f0f0f"/><text x="174" y="96" fill="#0f0f0f" font-size="7" text-anchor="middle">YOU ARE</text><text x="174" y="106" fill="#0f0f0f" font-size="7" text-anchor="middle">HERE</text>
+          </g>
+        </svg>
+      </div>
+    </aside>
+  </div>
+
+  <div class="galleries">
+    <a class="gal" href="#home">
+      <div class="ph"><img src="../assets/nz-milford-sound.jpg" alt="Fiord between two steep ridges, New Zealand" style="object-position:50% 62%"></div>
+      <div class="lab"><div class="row"><span><b>01</b> &nbsp;Gallery</span><span class="arrow">&#8599;</span></div><div><div class="word">About</div><div class="line">Every lesson becomes a rule, and every rule gets a check.</div></div></div>
+    </a>
+    <a class="gal" href="#home">
+      <div class="ph"><img src="../assets/co-vail-gore-range.jpg" alt="Gore Range under snow, Vail, Colorado" style="object-position:50% 60%"></div>
+      <div class="lab"><div class="row"><span><b>02</b> &nbsp;Gallery</span><span class="arrow">&#8599;</span></div><div><div class="word">Work</div><div class="line">GM at Pedal, AI at Pearmill, and every role before that.</div></div></div>
+    </a>
+    <a class="gal" href="#play">
+      <div class="ph empty"><span>Not yet installed: Shawangunk Ridge from the Mohonk carriage road, upstate NY</span></div>
+      <div class="lab"><div class="row"><span><b>03</b> &nbsp;Gallery</span><span class="arrow">&#8599;</span></div><div><div class="word">Play</div><div class="line">Live data, experiments and write-ups. Newest: Qwen rollout.</div></div></div>
+    </a>
+    <a class="gal staff" href="#studio">
+      <div class="ph"><img src="../assets/night-3262-milkyway-pines.jpg" alt="Pine silhouettes under the Milky Way, Colorado" style="object-position:50% 40%"></div>
+      <div class="lab"><div class="row"><span><b>04</b> &nbsp;Staff only</span><span class="arrow">&#8599;</span></div><div><div class="word">Studio</div><div class="line">My private design space, the cookbook and the fleet.</div></div></div>
+    </a>
+  </div>
+
+  <div class="tombs">
+    <div class="tomb"><b>Milford Sound</b><i>New Zealand</i><br>Digital photograph, grayscale<br>Collection of the artist</div>
+    <div class="tomb"><b>Gore Range</b><i>Vail, Colorado</i><br>Digital photograph, grayscale<br>Collection of the artist</div>
+    <div class="tomb"><b>Shawangunk Ridge</b><i>New Paltz, New York</i><br>Not yet photographed<br>Wall reserved</div>
+    <div class="tomb"><b>Pines, Milky Way</b><i>Colorado, November 2022</i><br>30-second exposure, tripod<br>Collection of the artist</div>
+  </div>
+
+  <a class="now" href="#story">
+    <div>
+      <span class="micro">Now showing &middot; Object 03.01 &middot; Data story</span>
+      <h2>Coding with agents is expensive, so I moved the boring parts to a free model.</h2>
+      <p>Two chores now run on qwen3-coder:30b on my own machine. Live, updated every 5 minutes.</p>
+    </div>
+    <svg id="mini" role="img" aria-label="Share of chores on Qwen, sample data"></svg>
+  </a>
+
+  <footer><span>Want to talk shop? <a href="#home">Book a call</a></span><span><a href="#home">GitHub</a> &nbsp; <a href="#home">LinkedIn</a></span></footer>
+</section>
+
+<!-- ================= PLAY CATALOGUE ================= -->
+<section class="page" id="p-play" hidden>
+  <div class="crumb"><a href="#home">Floor plan</a> / Gallery 03</div>
+  <div class="cathead">
+    <span class="micro" style="color:var(--ink-3)">Gallery 03 &middot; Catalogue</span>
+    <h1 class="clip" style="background-image:url(../assets/night-3246-valley-glow.jpg);background-position:50% 85%;font-size:clamp(56px,9vw,120px);line-height:.95">Play</h1>
+    <p>Live data from the systems I run, drawn so you can poke at it. Aggregates only, never a client, message or person.</p>
+  </div>
+  <div class="tools">
+    <label for="medium">Show me</label>
+    <select id="medium"><option value="">All</option><option>Data story</option><option>Write-up</option><option>Lesson</option><option>Experiment</option></select>
+    <span style="color:var(--ink-3)" id="count">4 objects</span>
+  </div>
+  <table class="cat" id="cat">
+    <thead><tr>
+      <th aria-sort="ascending" data-k="no"><button>Cat. no.</button></th>
+      <th data-k="t"><button>Title</button></th>
+      <th data-k="m"><button>Medium</button></th>
+      <th data-k="s"><button>Status</button></th>
+      <th data-k="z"><button>Extent</button></th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<!-- ================= DATA STORY ================= -->
+<section class="page" id="p-story" hidden>
+  <div class="crumb"><a href="#home">Floor plan</a> / <a href="#play">Gallery 03</a> / Object 03.01</div>
+  <article class="story">
+    <span class="micro kick">Object 03.01 &middot; Data story &middot; Live</span>
+    <h1>Coding with agents is expensive, so I moved the boring parts to a free model.</h1>
+    <p class="stand">Two chores, sorting my inboxes and labeling GitHub issues, now run on qwen3-coder:30b on my own machine.</p>
+    <div class="byline">Justin Griffiths &middot; Updated every 5 minutes &middot; Sample data in this concept</div>
+
+    <div class="fig">
+      <h2>Qwen took over the chores within a week</h2>
+      <div class="sub">Share of daily chores run on the free local model, %</div>
+      <div class="figwrap"><svg id="share" tabindex="0" role="img" aria-label="Line chart of the share of chores run on Qwen, rising from 0 to over 90 percent after the switch. Arrow keys read each day."></svg><div class="tip" id="tip"></div></div>
+      <div class="src">Source: run log, counts only. SAMPLE DATA: 30 invented daily rows shaped like the real log.</div>
+    </div>
+
+    <div class="prose">
+      <p>Since the switch, <span class="big" id="n1">623</span> chores ran on Qwen instead of Claude. At a sample rate of $0.011 a chore, that is <span class="big" id="n2">$6.85</span> not spent: small money, but it is money that went to cleanup, not to client work.</p>
+    </div>
+
+    <div class="fig">
+      <h2>Both chores moved, inbox sorting first</h2>
+      <div class="sub">Chores per day on Qwen, by chore</div>
+      <div class="multiples">
+        <div><h3>Sorting inboxes</h3><svg id="m1"></svg></div>
+        <div><h3>Labeling GitHub issues</h3><svg id="m2"></svg></div>
+      </div>
+      <div class="src">Source: run log. SAMPLE DATA. Same y-scale on both panels.</div>
+    </div>
+
+    <div class="prose">
+      <h2>Background</h2>
+      <p>I hit session limits and spend caps, and I switch models, accounts and credit cards to keep working. A lot of what I spend on isn't client-facing. It's cleanup, QA, reminders and documentation.</p>
+      <h2>Provenance: where the numbers come from</h2>
+      <p>Counts, dollars and milliseconds from the run log. Never a message, sender or issue.</p>
+      <h2>What I'm still watching</h2>
+      <p>Whether Qwen's labels hold up against ground truth as the volume grows.</p>
+    </div>
+    <div class="next"><a class="btn solid" href="#play">Back to the catalogue</a><a class="btn" href="#play">Read the full write-up</a></div>
+  </article>
+</section>
+
+<!-- ================= STUDIO ================= -->
+<section class="page" id="p-studio" hidden>
+  <div id="gate" class="staffgate">
+    <figure>
+      <img src="../assets/night-3246-valley-glow.jpg" alt="Colorado valley at night, glowing horizon under stars">
+      <figcaption class="cap">Valley, after dark. Colorado, November 2022. 30-second exposure.</figcaption>
+    </figure>
+    <div>
+      <span class="micro" style="color:#888">Gallery 04 &middot; Staff entrance</span>
+      <h1>The Studio is private.</h1>
+      <p>It's where I keep the family cookbook, the live fleet views and my design practice. Log in with Google.</p>
+      <button class="gbtn" id="gbtn"><b aria-hidden="true">G</b>Continue with Google</button>
+      <div class="alt">Not on the list? The galleries are open: <a href="#home">back to the floor plan</a>.</div>
+    </div>
+  </div>
+  <div id="inside" class="backhouse" hidden>
+    <span class="micro" style="color:#888">Back of house &middot; demo: you are signed in</span>
+    <h1 class="clip" style="background-image:url(../assets/night-3258-milkyway-treeline.jpg);background-position:50% 30%;font-size:clamp(56px,9vw,128px);line-height:.95">Welcome back.</h1>
+    <p>Every room in here gets its own look. Nothing here has to be finished.</p>
+    <div class="crates">
+      <a class="crate" href="#studio"><img src="../assets/night-3258-milkyway-treeline.jpg" alt="" style="object-position:50% 50%"><div><span class="micro">Room A</span><h2>Sketchbook</h2><p>This page changes every week. One experiment at a time: a type pairing, a chart style, a new nav.</p></div></a>
+      <a class="crate" href="#studio"><img src="../assets/night-3282-lit-spruce-meteor.jpg" alt="" style="object-position:50% 40%"><div><span class="micro">Room B</span><h2>Fleet</h2><p>What the fleet is doing right now: Battle School, the Bike Factory, and what's waiting on me.</p></div></a>
+      <a class="crate" href="#studio"><img src="../assets/night-3270-lit-pines-milkyway.jpg" alt="" style="object-position:50% 45%"><div><span class="micro">Room C</span><h2>Cookbook</h2><p>Family recipes.</p></div></a>
+    </div>
+    <button class="logout" id="logout">Log out</button>
+  </div>
+</section>
+</main>
+
+<script>
+// sample rows: date, qwen, claude, qwen_inbox, qwen_github
+const ROWS=[["2026-11-05",0,37,0,0],["2026-11-06",0,38,0,0],["2026-11-07",0,42,0,0],["2026-11-08",0,45,0,0],["2026-11-09",0,40,0,0],["2026-11-10",0,39,0,0],["2026-11-11",0,44,0,0],["2026-11-12",0,39,0,0],["2026-11-13",0,34,0,0],["2026-11-14",6,27,3,3],["2026-11-15",13,21,8,5],["2026-11-16",18,12,11,7],["2026-11-17",27,7,16,11],["2026-11-18",27,6,16,11],["2026-11-19",31,3,19,12],["2026-11-20",33,6,20,13],["2026-11-21",33,6,20,13],["2026-11-22",40,4,24,16],["2026-11-23",38,2,23,15],["2026-11-24",35,5,21,14],["2026-11-25",40,3,24,16],["2026-11-26",34,2,21,13],["2026-11-27",36,3,22,14],["2026-11-28",27,5,16,11],["2026-11-29",29,2,17,12],["2026-11-30",31,5,19,12],["2026-12-01",29,3,17,12],["2026-12-02",30,2,18,12],["2026-12-03",31,2,19,12],["2026-12-04",35,2,21,14]];
+const share=r=>r[1]/(r[1]+r[2])*100;
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const F='font-family="Google Sans,system-ui,sans-serif"';
+
+/* catalogue (no invented dates: extent comes from the copy) */
+const CAT=[
+ {no:'03.01',t:'Coding with agents is expensive, so I moved the boring parts to a free model.',d:'Qwen rollout: chores moved from paid Claude calls to qwen3-coder:30b.',m:'Data story',s:'Live',z:'2 charts, refreshes every 5 min',href:'#story',zn:2},
+ {no:'03.02',t:'Inbox triage: Qwen and Haiku on the same messages',d:'How a free local model did against a paid one on the same inbox.',m:'Write-up',s:'Static',z:'One essay',href:'#play',zn:1},
+ {no:'03.03',t:'Ten design systems, side by side',d:"Pedal's baseline, six public references and three of my own directions.",m:'Experiment',s:'Static',z:'10 systems',href:'#play',zn:10},
+ {no:'03.04',t:'Marketing 101: marketing, read as an economist',d:'Ten sessions, with diagrams.',m:'Lesson',s:'Static',z:'10 sessions',href:'#play',zn:10},
+];
+let sortK='no',dir=1;
+function renderCat(){
+  const f=document.getElementById('medium').value;
+  const rows=CAT.filter(r=>!f||r.m===f).sort((a,b)=>{const k=sortK==='z'?'zn':sortK;return (a[k]>b[k]?1:a[k]<b[k]?-1:0)*dir});
+  document.querySelector('#cat tbody').innerHTML=rows.map(r=>`<tr><td class="no">${r.no}</td><td class="t"><a href="${r.href}">${r.t}</a><small>${r.d}</small></td><td>${r.m}</td><td>${r.s==='Live'?'<span class="live"><i></i>Live</span>':'Static'}</td><td>${r.z}</td></tr>`).join('');
+  document.getElementById('count').textContent=rows.length+(rows.length===1?' object':' objects');
+}
+document.querySelectorAll('#cat th').forEach(th=>th.querySelector('button').onclick=()=>{
+  dir=sortK===th.dataset.k?-dir:1; sortK=th.dataset.k;
+  document.querySelectorAll('#cat th').forEach(x=>x.removeAttribute('aria-sort'));
+  th.setAttribute('aria-sort',dir>0?'ascending':'descending'); renderCat();
+});
+document.getElementById('medium').onchange=renderCat;
+
+/* charts */
+function lineChart(svg,{hi=null,mini=false}={}){
+  const W=svg.clientWidth||600,H=svg.clientHeight||300,m=mini?{l:4,r:40,t:10,b:16}:{l:34,r:52,t:16,b:24};
+  const x=i=>m.l+i/(ROWS.length-1)*(W-m.l-m.r), y=v=>m.t+(1-v/100)*(H-m.t-m.b);
+  let g=`<g ${F} font-size="11" fill="#858585">`;
+  if(!mini)[0,25,50,75,100].forEach(v=>g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'url(#psnow)':'url(#psky)'}" stroke-width="${v?1:1.6}"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`);
+  else g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="url(#psky)" stroke-width="1.4"/>`;
+  const d=ROWS.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(share(r)).toFixed(1)).join('');
+  g+=`<path d="${d}" fill="none" stroke="url(#psky)" stroke-width="${mini?2:2.6}"/>`;
+  const L=ROWS.length-1;
+  g+=`<text x="${x(L)+6}" y="${y(share(ROWS[L]))+4}" fill="#0f0f0f" font-weight="500">${Math.round(share(ROWS[L]))}%</text>`;
+  if(!mini){
+    const sw=9;
+    g+=`<line x1="${x(sw)}" x2="${x(sw)}" y1="${y(0)}" y2="${y(62)}" stroke="url(#psky)" stroke-width="1.2"/><text x="${x(sw)-6}" y="${y(70)}" fill="#0f0f0f" text-anchor="end">Nov 14: inbox sorting</text><text x="${x(sw)-6}" y="${y(70)+14}" fill="#0f0f0f" text-anchor="end">moves to Qwen (sample)</text>`;
+    [0,9,19,L].forEach(i=>g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${fmt(ROWS[i][0])}</text>`);
+    if(hi!=null)g+=`<line x1="${x(hi)}" x2="${x(hi)}" y1="${m.t}" y2="${y(0)}" stroke="url(#psky)" stroke-width="1"/><rect x="${x(hi)-3.5}" y="${y(share(ROWS[hi]))-3.5}" width="7" height="7" fill="#0f0f0f"/>`;
+  } else g+=`<text x="${m.l}" y="${H-2}">${fmt(ROWS[0][0])}</text><text x="${W-m.r}" y="${H-2}" text-anchor="end">${fmt(ROWS[L][0])}</text>`;
+  svg.innerHTML=g+'</g>'; svg._g={x,y,m,W};
+}
+function bars(svg,col){
+  const W=svg.clientWidth||300,H=svg.clientHeight||150,m={l:22,r:4,t:8,b:18},max=30,bw=(W-m.l-m.r)/ROWS.length;
+  const y=v=>m.t+(1-v/max)*(H-m.t-m.b);
+  let g=`<g ${F} font-size="10" fill="#858585">`;
+  [0,15,30].forEach(v=>g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'url(#psnow)':'url(#psky)'}" stroke-width="${v?1:1.4}"/><text x="${m.l-4}" y="${y(v)+3}" text-anchor="end">${v}</text>`);
+  ROWS.forEach((r,i)=>g+=`<rect x="${m.l+i*bw+.5}" y="${y(r[col])}" width="${Math.max(bw-1.5,1)}" height="${y(0)-y(r[col])}" fill="#0f0f0f"/>`);
+  g+=`<text x="${m.l}" y="${H-4}">${fmt(ROWS[0][0])}</text><text x="${W-m.r}" y="${H-4}" text-anchor="end">${fmt(ROWS[ROWS.length-1][0])}</text>`;
+  svg.innerHTML=g+'</g>';
+}
+const S=document.getElementById('share'),tip=document.getElementById('tip');
+let hi=null;
+function showHi(i){hi=Math.max(0,Math.min(ROWS.length-1,i));lineChart(S,{hi});const r=ROWS[hi],{x,y}=S._g;
+  tip.innerHTML=`${fmt(r[0])}: ${Math.round(share(r))}% on Qwen (${r[1]} of ${r[1]+r[2]})`;tip.style.left=Math.min(Math.max(x(hi),110),S.clientWidth-110)+'px';tip.style.top=y(share(r))+'px';tip.style.opacity=1}
+S.addEventListener('pointermove',e=>{const {m,W}=S._g,r=S.getBoundingClientRect();showHi(Math.round((e.clientX-r.left-m.l)/(W-m.l-m.r)*(ROWS.length-1)))});
+S.addEventListener('pointerleave',()=>{hi=null;tip.style.opacity=0;lineChart(S)});
+S.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showHi((hi??ROWS.length-1)+(e.key==='ArrowRight'?1:-1))}});
+S.addEventListener('blur',()=>{hi=null;tip.style.opacity=0;lineChart(S)});
+const tq=ROWS.reduce((a,r)=>a+r[1],0);document.getElementById('n1').textContent=tq;document.getElementById('n2').textContent='$'+(tq*0.011).toFixed(2);
+
+/* studio gate */
+let signedIn=false;
+document.getElementById('gbtn').onclick=()=>{signedIn=true;studio()};
+document.getElementById('logout').onclick=()=>{signedIn=false;studio()};
+function studio(){document.getElementById('gate').hidden=signedIn;document.getElementById('inside').hidden=!signedIn}
+
+/* router */
+function route(){
+  const id=(location.hash||'#home').slice(1);
+  const pg=document.getElementById('p-'+id)?id:'home';
+  document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='p-'+pg);
+  document.body.classList.toggle('dark',pg==='studio');
+  const nk={story:'play'}[pg]||pg;
+  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===nk?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(pg==='home') lineChart(document.getElementById('mini'),{mini:true});
+  if(pg==='play') renderCat();
+  if(pg==='story'){lineChart(S);bars(document.getElementById('m1'),3);bars(document.getElementById('m2'),4)}
+  if(pg==='studio') studio();
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+addEventListener('resize',route);
+route();
+</script>
+</body>
+</html>
