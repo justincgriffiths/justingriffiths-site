@@ -99,7 +99,9 @@ test("kv: empty or unbound KV is 404 behind the gate", async () => {
 });
 test("kv: the state is reachable at no path outside /fleet/", async () => {
   for (const p of ["/state.json", "/fleet-state.json", "/marketing-101/state.json"]) {
-    const r = await hitKv(p, {}, kv(STATE));
+    // Real assets 404 a file the build did not ship; the stand-in answers 200 to everything.
+    const r = await worker.fetch(new Request(`https://justingriffiths-site.jg-personal.workers.dev${p}`),
+      { ASSETS: { fetch: async () => new Response("nope", { status: 404 }) }, FLEET_KV: kv(STATE), ...env });
     assert.notEqual(r.status, 200, p);
     assert.doesNotMatch(await r.text(), /seats/, p);
   }
@@ -175,4 +177,14 @@ test("worker: workers.dev serves the full site, noindex", async () => {
   const t = await r.text();
   assert.match(t, /hub/);
   assert.match(t, /<meta name="robots" content="noindex">/);
+});
+
+test("worker: root files the build ships (portrait.webp, og.jpg) are served, not sent to the archive", async () => {
+  const shipped = new Set(["/portrait.webp", "/og.jpg"]);
+  const a = { fetch: async (r) => (shipped.has(new URL(r.url).pathname) ? new Response("img") : new Response("nope", { status: 404 })) };
+  const get = (path) => worker.fetch(new Request(`https://justingriffiths.com${path}`), { ASSETS: a, ...env });
+  for (const p of shipped) assert.equal((await get(p)).status, 200);
+  const miss = await get("/old-page.html");
+  assert.equal(miss.status, 301);
+  assert.equal(miss.headers.get("location"), "https://justingriffiths.com/archive/old-page.html");
 });
