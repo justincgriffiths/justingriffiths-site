@@ -24,3 +24,5 @@ Real files live here and in the repo only. The deployed preview (`public/`, buil
 | T6 | `t-studio-room-graybox.html` | Studio room |
 | L1 | `concepts/line-lab.html` | Lines made of photos |
 | L2 | `concepts/line-lab-v2.html` | Line lab v2 (section 2) |
+
+Every code also has a copyframe view at `/<code>-frame` (e.g. `/c01-frame`): same structure, photos flattened to one gray, no color, blocks outlined, same placeholder text. Live at https://honeysuckle.studio/ (custom domain of Worker `jg-design-lab`).

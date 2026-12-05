@@ -5,6 +5,9 @@ name = "jg-design-lab"
 account_id = "6d4a918dd966be7c05f23b2e154b3d1d"
 compatibility_date = "2026-10-01"
 workers_dev = true
+routes = [
+  { pattern = "honeysuckle.studio", custom_domain = true },
+]
 
 [assets]
 directory = "./public"

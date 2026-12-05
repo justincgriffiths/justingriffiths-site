@@ -22,6 +22,13 @@ LOREM = ("lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod 
 BY_LEN = {}
 for w in LOREM:
     BY_LEN.setdefault(len(w), []).append(w)
+FRAME_CSS = ("<style id=frame>"
+             "html{filter:grayscale(1)}"
+             "img,video,canvas{filter:brightness(0) invert(.86)!important;outline:1px solid #888;outline-offset:-1px}"
+             "section,article,figure,nav,header,footer,aside,main,li,button,a{outline:1px solid #b5b5b5;outline-offset:-1px}"
+             "*{background-image:none!important;box-shadow:none!important;text-shadow:none!important;"
+             "animation:none!important;transition:none!important}"
+             "</style>")
 _n = 0
 
 
@@ -196,6 +203,9 @@ def main():
         r.close()
         html = swap_images("".join(r.out), code)
         (OUT / f"{code}.html").write_text(html, encoding="utf-8")
+        # copyframe view: same structure, photos flattened to one gray, no color, blocks outlined
+        frame = html.replace("</head>", FRAME_CSS + "</head>", 1) if "</head>" in html else FRAME_CSS + html
+        (OUT / f"{code}-frame.html").write_text(frame, encoding="utf-8")
     try:
         from PIL import Image
     except ImportError:
@@ -213,7 +223,8 @@ def main():
     cells = []
     for code in pages:
         t = f'<img src="/img/{thumbs[code]}" alt="">' if code in thumbs else '<span class="ph"></span>'
-        cells.append(f'<a href="/{code}">{t}<b>{code.upper()}</b></a>')
+        cells.append(f'<div class="c"><a href="/{code}">{t}<b>{code.upper()}</b></a>'
+                     f'<a class="f" href="/{code}-frame">{code.upper()}-frame</a></div>')
     (OUT / "index.html").write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta name="robots" content="noindex"><title>Lab</title><style>'
@@ -221,7 +232,8 @@ def main():
         ".g{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}"
         "a{color:inherit;text-decoration:none;border:1px solid #ccc;display:block}"
         "a img,.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}"
-        "b{display:block;padding:6px 8px;font-weight:600}</style></head><body>"
+        "b{display:block;padding:6px 8px;font-weight:600}.f{padding:6px 8px;font-size:12px;color:#555}"
+        ".c{border:1px solid #ccc}.c a{border:0}</style></head><body>"
         '<div class="g">' + "".join(cells) + "</div></body></html>", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
     # last gate: no banned word may survive in any file
