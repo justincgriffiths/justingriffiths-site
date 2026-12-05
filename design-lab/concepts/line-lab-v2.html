@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line lab v2: gutters are windows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --title: "Google Sans", "Google Sans Flex", "Product Sans", system-ui, sans-serif;
+    --body: "Newsreader", Georgia, serif;
+    --paper: #f3f3f1;
+    --ink: #111;
+    --night: #0c0c0c;
+    --snow: url(assets/lines/white-night-3296-snow-ridge-glow.jpg);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--body); background: var(--paper); color: var(--ink); line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .label { font-family: var(--title); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+  .note { font-size: 15px; max-width: 64ch; opacity: .8; margin-top: 10px; }
+  .note b { font-family: var(--title); font-weight: 500; font-size: 13px; }
+
+  /* lab chrome */
+  .lab-head { padding: 56px 0 24px; }
+  .lab-head h1 { font-family: var(--title); font-weight: 500; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -.01em; }
+  .jump { display: flex; gap: 18px; margin-top: 14px; font-family: var(--title); font-size: 13px; flex-wrap: wrap; }
+  .jump a { border-bottom: 1px solid currentColor; }
+  .variant { padding: 64px 0; }
+  .variant > .wrap > h2 { font-family: var(--title); font-weight: 500; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* shared mini nav */
+  .nav { display: flex; align-items: center; gap: 20px; font-family: var(--title); font-size: 13px; }
+  .nav .who { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 500; font-size: 14px; }
+  .nav .face { width: 30px; height: 30px; border-radius: 50%; background: #8a8a8a; display: grid; place-items: center;
+               font-size: 6px; letter-spacing: .05em; color: #eee; text-transform: uppercase; }
+  .nav a:not(.who) { opacity: .7; }
+
+  /* door tile type, shared */
+  .door { position: relative; aspect-ratio: 1; padding: clamp(12px, 2.2vw, 22px);
+          display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .door .tag { position: absolute; top: clamp(12px, 2.2vw, 22px); left: clamp(12px, 2.2vw, 22px);
+               font-family: var(--title); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .door .tag i { font-style: normal; opacity: .55; margin-right: 8px; }
+  .door .arr { position: absolute; top: clamp(10px, 2vw, 18px); right: clamp(12px, 2.2vw, 20px);
+               font-family: var(--title); font-size: 18px; transition: transform .25s; }
+  .door b { font-family: var(--title); font-weight: 500; font-size: clamp(30px, 6vw, 64px); line-height: .95; letter-spacing: -.02em; }
+  .door span { font-size: clamp(13px, 1.4vw, 16px); margin-top: 6px; opacity: .85; max-width: 26ch; }
+  .door:hover .arr { transform: translate(3px, -3px); }
+
+  /* ============ 2A  INVERTED ============ */
+  #v2a { background: var(--paper); }
+  .a-hero { margin: 36px 0 28px; }
+  /* #5 type clipped to photo: the night sky inside the letters */
+  .a-hero h3 { font-family: var(--title); font-weight: 700; font-size: clamp(54px, 11vw, 150px); line-height: .9; letter-spacing: -.035em;
+               background: url(assets/night-3296-snow-ridge-glow.jpg) 60% 35% / cover;
+               -webkit-background-clip: text; background-clip: text; color: transparent;
+               filter: brightness(.75) contrast(2); }
+  .a-hero p { font-size: clamp(18px, 2vw, 22px); max-width: 34ch; margin-top: 14px; }
+  .a-grid { --g: 10px; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); padding: var(--g);
+            max-width: 760px; isolation: isolate; }
+  .a-grid::before { content: ""; position: absolute; inset: 0; z-index: -1;
+            background: url(assets/night-3296-snow-ridge-glow.jpg) 55% 100% / cover;
+            filter: brightness(.75) contrast(2); }
+  .a-grid .door { background: #fff; color: var(--ink); transition: background .35s, color .35s; }
+  .a-grid .door:hover { background: rgba(255,255,255,0); color: #fff; }
+  @media (max-width: 600px) { .a-grid { --g: 8px; } }
+
+  /* ============ 2B  ONE PHOTO ACROSS ALL FOUR ============ */
+  #v2b { background: var(--paper); }
+  .b-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; margin-top: 28px; align-items: start; }
+  .b-alts { display: grid; gap: 32px; }
+  @media (max-width: 860px) { .b-row { grid-template-columns: 1fr; } }
+  .one { --line: 4px; position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 1;
+         background-image: var(--img); background-size: auto var(--k); background-position: var(--px) var(--py);
+         background-repeat: no-repeat; }
+  /* thin page-coloured lines, sitting on the measured axis (which the crop puts at 50%) */
+  .one::before, .one::after { content: ""; position: absolute; background: var(--paper); z-index: 2; pointer-events: none; }
+  .one::before { left: calc(50% - var(--line) / 2); top: 0; bottom: 0; width: var(--line); }
+  .one::after  { top: calc(50% - var(--line) / 2); left: 0; right: 0; height: var(--line); }
+  .one .door { color: #fff; aspect-ratio: auto;
+               background: linear-gradient(to bottom, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 48%, rgba(0,0,0,.5) 100%);
+               transition: background-color .3s; }
+  .one .door:hover { background-color: rgba(0,0,0,.18); }
+  .one.small .door b { font-size: clamp(26px, 3.4vw, 40px); }
+  .one.small .door span { display: none; }
+  @media (max-width: 600px) { .one { --line: 3px; } .one .door span { display: none; } }
+  /* crops: k = background height as % of the square; px/py chosen so the measured line lands on 50% */
+  .mack { --img: url(assets/nz-lake-mackenzie.jpg); --k: 120%; --px: 55.3%; --py: 92%; }
+  .milf { --img: url(assets/nz-milford-sound.jpg);  --k: 200%; --px: 46.2%; --py: 97%; }
+  .harr { --img: url(assets/nz-harris-lake.jpg);    --k: 125%; --px: 50%;  --py: 95%; }
+  .cap { font-size: 14px; opacity: .8; margin-top: 10px; }
+  .cap b { font-family: var(--title); font-weight: 500; font-size: 12px; letter-spacing: .06em; }
+  .b-hero { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 28px; }
+  .b-hero p { font-size: clamp(18px, 2vw, 22px); max-width: 36ch; }
+
+  /* ============ 2C  NATURE DIVIDES THE SITE ============ */
+  #v2c { background: var(--night); color: #eee; padding: 0; }
+  #v2c .lab-intro { padding: 64px 0 28px; background: var(--paper); color: var(--ink); }
+  /* hero: the night sky IS the section ground; its bottom edge is the ridge */
+  .c-sky { position: relative; min-height: clamp(520px, 62vw, 760px);
+           background: url(assets/night-3296-snow-ridge-glow.jpg) 58% 100% / cover; }
+  .c-sky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%;
+                  background: linear-gradient(to bottom, rgba(12,12,12,0), var(--night)); }
+  .c-sky::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,.35) 40%, rgba(0,0,0,0) 68%); }
+  .c-sky .wrap { position: relative; z-index: 1; padding-top: 28px; }
+  .c-sky .nav { color: #fff; }
+  .c-sky h3 { font-family: var(--title); font-weight: 500; font-size: clamp(34px, 5.4vw, 68px); line-height: 1.02;
+              letter-spacing: -.02em; max-width: 15ch; margin-top: clamp(60px, 9vw, 120px); color: #fff; }
+  .c-sky p { font-size: clamp(17px, 1.8vw, 21px); max-width: 38ch; margin-top: 16px; color: #ddd; }
+  /* doors on the ridge's own dark foreground: no rules, spacing only */
+  .c-doors { padding: 8px 0 72px; }
+  .c-doors .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.6vw, 18px); max-width: 860px; }
+  .c-doors .door { background: #161616; color: #f2f2f2; transition: background .3s; }
+  .c-doors .door:hover { background: #202020; }
+  /* bands: real photo slices, edges feathered into the neighbouring ground */
+  .band { width: 100%; background-repeat: no-repeat; }
+  .band.water { height: clamp(150px, 20vw, 280px); background: url(assets/nz-lake-mackenzie.jpg) 0% 56.9% / cover;
+                -webkit-mask: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+                mask: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); }
+  .c-shore { background: linear-gradient(to bottom, var(--night) 0, var(--night) 50%, var(--paper) 50%); }
+  .c-light { background: var(--paper); color: var(--ink); padding: 56px 0 64px; }
+  .c-light h4 { font-family: var(--title); font-weight: 500; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+  .c-list { list-style: none; margin-top: 14px; max-width: 720px; }
+  .c-list li { padding: 14px 0; display: grid; grid-template-columns: 7ch 1fr auto; gap: 16px; align-items: baseline; }
+  .c-list li + li { margin-top: 2px; }
+  .c-list .d { font-family: var(--title); font-size: 12px; opacity: .55; }
+  .c-list .t { font-size: 19px; }
+  .c-list .k { font-family: var(--title); font-size: 12px; opacity: .55; }
+  .band.lake { height: clamp(110px, 14vw, 190px); background: url(assets/nz-queenstown-pano.jpg) 50% 50% / max(160%, 1100px) auto;
+               -webkit-mask: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+               mask: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); }
+  /* #6 photo mat cut from the snow strip */
+  .mat { max-width: 760px; padding: 10px; background: var(--snow) center / 2400px 24px repeat; margin-top: 16px; }
+  .mat img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 40%; }
+  .mat-cap { font-size: 14px; opacity: .7; margin-top: 8px; }
+  /* footer edge: the Gore Range, sky fading in from paper, treeline falling into the footer */
+  .band.range { height: clamp(220px, 30vw, 420px); background: url(assets/co-vail-gore-range.jpg) 50% 66% / cover;
+                -webkit-mask: linear-gradient(to bottom, transparent, #000 35%, #000 72%, transparent);
+                mask: linear-gradient(to bottom, transparent, #000 35%, #000 72%, transparent); }
+  .c-range { background: linear-gradient(to bottom, var(--paper) 0, var(--paper) 35%, #1a1a1a 85%); }
+  .c-foot { background: #1a1a1a; color: #ccc; padding: 28px 0 44px; }
+  .c-foot .nav { color: #ddd; }
+  .c-foot small { display: block; margin-top: 18px; font-size: 13px; opacity: .6; }
+  .c-notes { background: var(--paper); color: var(--ink); padding: 40px 0 72px; }
+  @media (max-width: 600px) {
+    .c-list li { grid-template-columns: 1fr; gap: 2px; }
+    .nav { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="lab-head wrap">
+  <h1>Gutters are windows, three ways</h1>
+  <p class="note">Follow-up to line lab v1, concept #2. Each variant is the same four doors (About, Work, Play, Studio); what changes is where the photo lives and what draws the lines. Black, white and gray only.</p>
+  <nav class="jump"><a href="#v2a">2A Inverted</a><a href="#v2b">2B One photo across four</a><a href="#v2c">2C Nature divides the site</a></nav>
+</header>
+
+<!-- ======================= 2A ======================= -->
+<section class="variant" id="v2a">
+  <div class="wrap">
+    <h2>2A · Inverted: light tiles, night in the gutters</h2>
+    <div class="a-hero">
+      <nav class="nav"><a class="who" href="#v2a"><span class="face">portrait</span>Justin Griffiths</a><a href="#">About</a><a href="#">Work</a><a href="#">Play</a><a href="#">Login</a></nav>
+      <h3 style="margin-top:36px">Justin<br>Griffiths</h3>
+      <p>I build agent systems for marketing teams. Some of this site is work. Most of it is play.</p>
+    </div>
+    <div class="a-grid">
+      <a class="door" href="#"><span class="tag"><i>01</i>About</span><span class="arr">↗</span><b>About</b><span>Every lesson becomes a rule.</span></a>
+      <a class="door" href="#"><span class="tag"><i>02</i>Work</span><span class="arr">↗</span><b>Work</b><span>GM at Pedal, AI at Pearmill.</span></a>
+      <a class="door" href="#"><span class="tag"><i>03</i>Play</span><span class="arr">↗</span><b>Play</b><span>Live data and write-ups.</span></a>
+      <a class="door" href="#"><span class="tag"><i>04</i>Studio</span><span class="arr">↗</span><b>Studio</b><span>Behind the login.</span></a>
+    </div>
+    <p class="note"><b>Photo: night-3296, snow ridge under stars (Colorado).</b> Picked over 3246 and 3268 because its sky is the only one with stars spread evenly corner to corner: any 10px slice of it, anywhere, carries stars, so every gutter has texture, not just the ones that happen to cross a feature. 3246's sky is mostly flat glow (a gutter through it reads as plain gray), and 3268's gutters would be half pine trunks. Treatment: <code>brightness(.75) contrast(2)</code> on the gutters takes the sky from gray 99 to near-black around 20 while the stars go brighter (the headline uses a darker .55 / 1.6 so the letters read as solid ink). Crop anchored to the bottom, so the ridge and dark foreground fill the lowest gutter and the vertical gutter runs from stars down into rock. Gutter 10px (8px on phones). Hover: the tile empties and the door opens onto the night. The headline is #5: the same frame clipped to the letters.</p>
+  </div>
+</section>
+
+<!-- ======================= 2B ======================= -->
+<section class="variant" id="v2b" style="border-top:1px solid #ddd">
+  <div class="wrap">
+    <h2>2B · One photo across all four</h2>
+    <div class="b-hero">
+      <p>I build agent systems for marketing teams. GM at Pedal, AI at Pearmill, based in New Paltz, NY.</p>
+    </div>
+    <div class="b-row">
+      <div>
+        <div class="one mack">
+          <a class="door" href="#"><span class="tag"><i>01</i>About</span><span class="arr">↗</span><b>About</b><span>Every lesson becomes a rule.</span></a>
+          <a class="door" href="#"><span class="tag"><i>02</i>Work</span><span class="arr">↗</span><b>Work</b><span>GM at Pedal, AI at Pearmill.</span></a>
+          <a class="door" href="#"><span class="tag"><i>03</i>Play</span><span class="arr">↗</span><b>Play</b><span>Live data and write-ups.</span></a>
+          <a class="door" href="#"><span class="tag"><i>04</i>Studio</span><span class="arr">↗</span><b>Studio</b><span>Behind the login.</span></a>
+        </div>
+        <p class="cap"><b>A · LAKE MACKENZIE (primary).</b> Horizontal line on the mirror's reflection axis, measured at 57.0% of image height (flip-correlation of the left shore, r = 0.71). Vertical line through the main summit (x 52%), so the peak splits About from Work and its reflection splits Play from Studio. Crop: photo at 120% of the square, position 55.3% / 92%. The top doors are the land, the bottom doors are its reflection. (Tried the rock in the water at x 80.5% first: reaching it needs 200% zoom, which cut the summit and lost the mirror.)</p>
+      </div>
+      <div class="b-alts">
+        <div>
+          <div class="one small milf">
+            <a class="door" href="#"><span class="tag"><i>01</i>About</span><span class="arr">↗</span><b>About</b></a>
+            <a class="door" href="#"><span class="tag"><i>02</i>Work</span><span class="arr">↗</span><b>Work</b></a>
+            <a class="door" href="#"><span class="tag"><i>03</i>Play</span><span class="arr">↗</span><b>Play</b></a>
+            <a class="door" href="#"><span class="tag"><i>04</i>Studio</span><span class="arr">↗</span><b>Studio</b></a>
+          </div>
+          <p class="cap"><b>B · MILFORD SOUND.</b> Vertical line on the V-valley centerline, measured at x 47.6% (midpoint of the sky gap between the two walls, rows 52–73%). Horizontal line on the V's vertex, y 73.5%. Crop 200%, position 46.2% / 97%: the four lines meet where the two mountains do.</p>
+        </div>
+        <div>
+          <div class="one small harr">
+            <a class="door" href="#"><span class="tag"><i>01</i>About</span><span class="arr">↗</span><b>About</b></a>
+            <a class="door" href="#"><span class="tag"><i>02</i>Work</span><span class="arr">↗</span><b>Work</b></a>
+            <a class="door" href="#"><span class="tag"><i>03</i>Play</span><span class="arr">↗</span><b>Play</b></a>
+            <a class="door" href="#"><span class="tag"><i>04</i>Studio</span><span class="arr">↗</span><b>Studio</b></a>
+          </div>
+          <p class="cap"><b>C · HARRIS LAKE.</b> Vertical on the saddle between the two snow ridges, x 50% (sky-gap midpoint 48–56%, noisy). Horizontal on the far shore, y 59% (the shore tilts from 57% to 61%). Crop 125%, position 50% / 95%: least zoom, so the most photo.</p>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:28px"><b>How the crop is set.</b> A square window over a 4:3 photo can only move sideways, so a horizon at 57% would sit at 57% of the grid, not on the gutter. Scaling the photo to k × the square's height frees both axes; the position is then (axis × k − 0.5) ÷ (k − 1) on each axis. Same percentages at 390px and 1440px, so the lines stay on the features at every width. Lines are 4px (3px on phones) in the page color.</p>
+  </div>
+</section>
+
+<!-- ======================= 2C ======================= -->
+<section class="variant" id="v2c">
+  <div class="lab-intro"><div class="wrap">
+    <h2 style="font-family:var(--title);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase">2C · Nature divides the site</h2>
+    <p class="note">No drawn rules anywhere below. Each section's ground is a piece of landscape, and the edge between sections is the landscape's own edge: sky, ridge, water, range, treeline.</p>
+  </div></div>
+
+  <div class="c-sky">
+    <div class="wrap">
+      <nav class="nav"><a class="who" href="#v2c"><span class="face">portrait</span>Justin Griffiths</a><a href="#">About</a><a href="#">Work</a><a href="#">Play</a><a href="#">Login</a></nav>
+      <h3>I build agent systems for marketing teams.</h3>
+      <p>GM at Pedal, AI at Pearmill, based in New Paltz, NY. Some of this site is work. Most of it is play.</p>
+    </div>
+  </div>
+
+  <div class="c-doors"><div class="wrap">
+    <div class="grid">
+      <a class="door" href="#"><span class="tag"><i>01</i>About</span><span class="arr">↗</span><b>About</b><span>Every lesson becomes a rule.</span></a>
+      <a class="door" href="#"><span class="tag"><i>02</i>Work</span><span class="arr">↗</span><b>Work</b><span>GM at Pedal, AI at Pearmill.</span></a>
+      <a class="door" href="#"><span class="tag"><i>03</i>Play</span><span class="arr">↗</span><b>Play</b><span>Live data and write-ups.</span></a>
+      <a class="door" href="#"><span class="tag"><i>04</i>Studio</span><span class="arr">↗</span><b>Studio</b><span>Behind the login.</span></a>
+    </div>
+  </div></div>
+
+  <div class="c-shore"><div class="band water" role="img" aria-label="Lake Mackenzie shoreline and its reflection"></div></div>
+
+  <div class="c-light"><div class="wrap">
+    <h4>Lately, in Play</h4>
+    <ul class="c-list">
+      <li><span class="d">Dec 2</span><span class="t">Moving the fleet's triage onto a local model</span><span class="k">Data story</span></li>
+      <li><span class="d">Nov 24</span><span class="t">What a week of agent sessions actually costs</span><span class="k">Chart</span></li>
+      <li><span class="d">Nov 11</span><span class="t">Every lesson becomes a rule: how the rules get checked</span><span class="k">Write-up</span></li>
+    </ul>
+  </div></div>
+
+  <div class="c-light" style="padding:0"><div class="band lake" role="img" aria-label="Lake Wakatipu from Queenstown"></div></div>
+
+  <div class="c-light" style="padding-top:40px"><div class="wrap">
+    <h4>From the camera</h4>
+    <div class="mat"><img src="assets/nz-1622.jpg" alt="Alpine lake under snowy peaks, New Zealand"></div>
+    <p class="mat-cap">Alpine lake, New Zealand. The mat is #6: a 10px strip cut from the snow-ridge frame.</p>
+  </div></div>
+
+  <div class="c-range"><div class="band range" role="img" aria-label="Gore Range, Vail, snow peaks over forest"></div></div>
+
+  <footer class="c-foot"><div class="wrap">
+    <nav class="nav"><span class="who">Justin Griffiths</span><a href="#">About</a><a href="#">Work</a><a href="#">Play</a><a href="#">Login</a></nav>
+    <small>New Paltz, NY. Photos by Justin.</small>
+  </div></footer>
+
+  <div class="c-notes"><div class="wrap">
+    <p class="note"><b>Bands, top to bottom.</b> (1) Sky: night-3296 is the hero's ground, anchored bottom so the ridge is the hero's lower edge and its dark foreground becomes the doors' black. (2) Water: Lake Mackenzie sliced across its reflection axis (57%), feathered from the night into the paper section, so the turn from dark to light happens at the shoreline. (3) Lake: Queenstown pano sliced through the lake and islands (52%), a thin breather between two light sections. (4) Range: Gore Range sliced from flat sky (which fades in from the paper) down through the snow peaks into the forest, whose dark falls into the footer. #5 lives in 2A; #6 is the camera section's mat.</p>
+  </div></div>
+</section>
+
+</body>
+</html>
