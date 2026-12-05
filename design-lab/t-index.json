@@ -1,0 +1,61 @@
+{
+  "title": "Template: Section index (Play shown)",
+  "goal": "Show everything in one room, newest first, so a visitor can pick one thing to open",
+  "audience": "Visitors who picked a door from Home, or landed from a shared link one level down",
+  "entry": "The Play door on Home, or the Play nav link",
+  "action": "Open one item",
+  "screens": [
+    {
+      "id": "play",
+      "name": "Play  /play/",
+      "sections": [
+        {
+          "job": "nav",
+          "question": "Where am I?",
+          "headline": "Justin Griffiths",
+          "body": "About   Work   Play (current)   Login"
+        },
+        {
+          "job": "hook",
+          "question": "What is this room?",
+          "headline": "Play",
+          "body": "Live data from the systems I run, drawn so you can poke at it. Aggregates only, never a client, message or person."
+        },
+        {
+          "job": "filter",
+          "question": "Can I narrow it down?",
+          "headline": "Show me",
+          "body": "All   Data stories   Write-ups   Lessons   Experiments"
+        },
+        {
+          "job": "item, featured",
+          "question": "What's newest?",
+          "headline": "Coding with agents is expensive, so I moved the boring parts to a free model.",
+          "body": "Data story. Live, refreshes every 5 minutes. Chores moved from paid Claude calls to qwen3-coder:30b.",
+          "ctas": [{"label": "Open the story", "to": "play"}]
+        },
+        {
+          "job": "item",
+          "question": "What else is here?",
+          "headline": "Inbox triage: Qwen and Haiku on the same messages",
+          "body": "Write-up. How a free local model did against a paid one on the same inbox.",
+          "ctas": [{"label": "Read it", "to": "play"}]
+        },
+        {
+          "job": "item",
+          "question": "What else is here?",
+          "headline": "Ten design systems, side by side",
+          "body": "Experiment. Pedal's baseline, six public references and three of my own directions.",
+          "ctas": [{"label": "Compare them", "to": "play"}]
+        },
+        {
+          "job": "item",
+          "question": "What else is here?",
+          "headline": "Marketing 101: marketing, read as an economist",
+          "body": "Lesson. Ten sessions, with diagrams.",
+          "ctas": [{"label": "Start session one", "to": "play"}]
+        }
+      ]
+    }
+  ]
+}

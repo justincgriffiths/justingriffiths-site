@@ -1,0 +1,61 @@
+{
+  "title": "Template: Studio room (Sketchbook shown)",
+  "goal": "Give me one private room per kind of practice, where I put one experiment at a time, take notes and decide what graduates",
+  "audience": "Justin, logged in at studio.justingriffiths.com",
+  "entry": "The Login link, then the Studio home, then the Sketchbook room",
+  "action": "Run this week's experiment, then decide whether it graduates",
+  "screens": [
+    {
+      "id": "room",
+      "name": "Studio room  studio.justingriffiths.com/sketchbook",
+      "sections": [
+        {
+          "job": "studio nav",
+          "question": "Which room am I in?",
+          "headline": "Studio",
+          "body": "Sketchbook (current)   Fleet   Cookbook   Back to the site   Sign out.  After dark: night-shoot photos, thin night-sky lines."
+        },
+        {
+          "job": "room header",
+          "question": "What is this room?",
+          "headline": "Sketchbook",
+          "body": "This page changes every week. One experiment at a time. If it works here, it graduates to Play or to Pedal. Photo: night-3270 lit pines, wide, behind the header."
+        },
+        {
+          "job": "this week",
+          "question": "What am I testing right now?",
+          "headline": "This week: a type scale for the site, sample",
+          "body": "One experiment, one sentence on what changes and one on how I will know. Sample: three heading sizes on Play, judged by whether I still want to read it on my phone after dark. Started Monday, ends Sunday. Status: running."
+        },
+        {
+          "job": "notes",
+          "question": "What have I noticed so far?",
+          "headline": "Notes",
+          "body": "Dated bullets, first person, observations only. Sample: Monday, body text at 18px feels right on desktop, too big on mobile. Wednesday, the thin snow lines work better than a border. Add a note field at the bottom."
+        },
+        {
+          "job": "archive",
+          "question": "What did I try before?",
+          "headline": "Past experiments",
+          "body": "Newest first. Each row: week, one-line title, result (kept, dropped, graduated), link to the notes. Sample rows: ten design systems side by side, kept. Photo grid at four tiles, dropped."
+        },
+        {
+          "job": "graduation",
+          "question": "What is ready to leave the room?",
+          "headline": "Graduate to Play or Pedal",
+          "body": "Three columns: Ready for Play, Ready for Pedal, Not yet. Each item shows the one thing still blocking it. Sample: design systems side by side, ready for Play, needs a short write-up."
+        },
+        {
+          "job": "next",
+          "question": "Where do I go from here?",
+          "headline": "Next room",
+          "ctas": [
+            {"label": "Fleet", "to": "room"},
+            {"label": "Cookbook", "to": "room"},
+            {"label": "Sign out", "to": "room"}
+          ]
+        }
+      ]
+    }
+  ]
+}

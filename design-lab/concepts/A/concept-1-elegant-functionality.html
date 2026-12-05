@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 1, elegant functionality | justingriffiths.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111; --ink2:#4a4a4a; --gray:#737373; --rule:#dedede; --tile:#cbcbcb;
+  --title:"Google Sans","Google Sans Flex","Product Sans",system-ui,sans-serif;
+  --text:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* design notes panel (not part of the site) */
+.notes{background:#efefef;border-bottom:1px solid #cfcfcf;font:400 14px/1.5 system-ui,sans-serif;color:#222}
+.notes summary{cursor:pointer;padding:12px 20px;font-weight:600}
+.notes .in{padding:0 20px 24px;max-width:1040px;margin:0 auto}
+.notes h3{font-size:12px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.07em;color:#555}
+.notes ul{margin:0;padding-left:18px}
+.notes li{margin:5px 0}
+.notes q{font-style:italic}
+
+/* header + nav */
+.site{border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 16px/1 var(--title)}
+.portrait{width:34px;height:34px;border-radius:50%;background:#bdbdbd;color:#222;display:grid;place-items:center;font:500 8px/1 var(--title);text-transform:uppercase;letter-spacing:.06em;flex:none}
+.nav{display:flex;gap:22px;font:500 13px/1 var(--title)}
+.nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.nav a[aria-current=page]{border-bottom-color:var(--ink)}
+@media (max-width:720px){
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--rule);justify-content:space-around;gap:0;padding-bottom:env(safe-area-inset-bottom)}
+  .nav a{flex:1;min-height:58px;display:flex;align-items:center;justify-content:center;padding:0;border-bottom:0;border-top:3px solid transparent;margin-top:-1px}
+  .nav a[aria-current=page]{border-top-color:var(--ink)}
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+}
+
+/* pages */
+.page{display:none;padding:44px 0 64px}
+.page.on{display:block}
+.block{scroll-margin-top:12px;padding:56px 0 0}
+.eyebrow{font:500 12px/1 var(--title);letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin:0 0 14px}
+h1,h2{font-family:var(--title);font-weight:500;letter-spacing:-.015em;line-height:1.12;margin:0}
+h1{font-size:clamp(30px,4vw,44px);max-width:16em}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:36em;margin:18px 0 0}
+p{margin:0 0 14px;max-width:38em}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;font:500 14px/1 var(--title);text-decoration:none;background:#fff;color:var(--ink);cursor:pointer}
+.btn.solid{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.crumb{font:500 12px/1 var(--title);color:var(--gray);margin-bottom:18px}
+.crumb a{color:var(--gray)}
+
+/* home doors: four equal squares, tile anatomy kept from the bento reference */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:880px;margin:36px 0 0}
+.tile{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--tile);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,2vw,20px)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12)}
+.tile:not(.ph)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 42%,rgba(0,0,0,.8))}
+.tile > span{position:relative;z-index:1;display:block}
+.tile .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font:500 11px/1.25 var(--title);letter-spacing:.08em;text-transform:uppercase}
+.tile .arrow{font:500 16px/1 var(--title);letter-spacing:0}
+.tile .big{font:500 clamp(24px,3.2vw,34px)/1 var(--title);letter-spacing:-.015em}
+.tile .small{font:400 14px/1.4 var(--text);max-width:22em;margin-top:8px}
+.tile.ph{background:#cbcbcb;color:#111}
+.tile.ph .shot{font:400 12px/1.4 var(--title);color:#333;border-top:1px solid #666;padding-top:8px;margin-top:10px}
+@media (max-width:560px){ .tile .small{font-size:13px} }
+
+/* play index */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 4px}
+.filters button{min-height:44px;padding:0 16px;border:1px solid #bbb;background:#fff;border-radius:999px;font:500 14px/1 var(--title);cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--rule)}
+.item{display:grid;grid-template-columns:40px 1fr auto;gap:12px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:start}
+.item[hidden]{display:none}
+.item .n{font:500 12px/1.7 var(--title);color:var(--gray)}
+.item h3{font:500 20px/1.25 var(--title);margin:0 0 6px}
+.item h3 a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.item p{margin:0;color:var(--ink2);font-size:16px}
+.item .tag{font:500 11px/1.6 var(--title);letter-spacing:.06em;text-transform:uppercase;color:var(--gray);white-space:nowrap}
+.item.soon h3{color:#555}
+
+/* data story */
+.finding{font:500 clamp(26px,3.6vw,40px)/1.15 var(--title);letter-spacing:-.02em;max-width:22em;margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:28px 0 10px}
+.seg{display:inline-flex;border:1px solid #bbb;border-radius:999px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:#fff;font:500 13px/1 var(--title);cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chart{width:100%;height:auto;display:block;touch-action:pan-y}
+.readout{font:400 15px/1.5 var(--text);min-height:3em;color:var(--ink2);margin:10px 0 4px}
+.sample{font:500 11px/1.4 var(--title);letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:36px 0 0}
+.stat{border-top:2px solid var(--ink);padding-top:12px}
+.stat .v{font:500 clamp(24px,3.4vw,40px)/1 var(--title);letter-spacing:-.02em}
+.stat .k{font:400 14px/1.35 var(--text);color:var(--ink2);margin-top:8px}
+.story-block{margin-top:44px}
+
+/* login */
+.login{max-width:520px}
+#login-msg{font:400 15px/1.5 var(--text);color:var(--ink2);margin-top:12px;min-height:1.5em}
+
+footer{border-top:1px solid var(--rule);padding:28px 0 40px;font:400 15px/1.5 var(--text);color:var(--ink2)}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<details class="notes">
+  <summary>Design notes: Concept 1, Elegant functionality (click to open)</summary>
+  <div class="in">
+    <h3>The idea</h3>
+    <p style="max-width:none">A utility site. One quiet nav, four equal square doors, and a chart you can operate with a thumb. Every page does one job, and Login is a real page, not an afterthought.</p>
+
+    <h3>What drove it</h3>
+    <ul>
+      <li>Line 5: <q>fonts feel big and crowded on mobile and desktop. i need/want a login.</q> Nav drops to 13px, sits in a bottom tab bar on mobile (58px targets), and Login is its own page.</li>
+      <li>Line 4: <q>i love dataisbeautiful.com, and that doesn't work on a single page.</q> The Qwen chart gets its own page with a counts/dollars switch and a 7/14/all range. Hover or tap a bar to read it.</li>
+      <li>Line 24: <q>balanced squares. i think a 4 box grid can work ok mobile and desktop</q>. The doors are a 2x2 of equal squares on both sizes.</li>
+      <li>Line 27: <q>i like the modularity and the balance between the font sizes within each box</q>. Each tile keeps the bento anatomy: small place label top left, big word, small line, corner arrow.</li>
+      <li>Line 6: <q>i need a space to practice design</q>. The Studio door sits behind Login, so Home stays clean.</li>
+    </ul>
+    <p style="max-width:none">Reference: none taken for look. The logic follows GOV.UK-style wayfinding: one label per door, a current-page marker, and touch targets at least 44px.</p>
+
+    <h3>Page types (3 beyond Home, the cap)</h3>
+    <ul>
+      <li>Home: intro, four doors, then About and Work as sections below the doors (the doors link down to them).</li>
+      <li>Play index: filter by type, newest first. Only the Qwen story is live; the rest show as Soon.</li>
+      <li>Data story (Qwen rollout): finding, chart, three stat tiles, background, method with CSV download, what I'm watching.</li>
+      <li>Login: the private Studio line and a Google button. Sign-in is not wired in this prototype.</li>
+    </ul>
+
+    <h3>Photo plan</h3>
+    <ul>
+      <li>About door: <code>nz-1838.jpg</code> (vertical snow summit over forest). It is the strongest high-contrast skyline in the set. <code>object-position: 50% 28%</code>: keeps the summit and the sky above it, trims the forest floor at the bottom. Filter <code>grayscale(1) contrast(1.12)</code>, a dark gradient top and bottom so the type reads.</li>
+      <li>Work door: <code>co-vail-gore-range.jpg</code>, the real Colorado tile. Vertical frame, big sky, snowy range at about the top third of the tile. <code>object-position: 50% 72%</code> puts the range near 45% of the tile height and keeps the road and the lodge at the bottom, cropped at the bottom edge.</li>
+      <li>Play and Studio doors: gray placeholder squares with the shot to pull written on them. No upstate NY or Park City frames are pulled yet, so I did not stand in NZ frames and call them those places.</li>
+      <li>Portrait: gray 34px circle labeled "portrait", the only circle on the page.</li>
+      <li>Login: <code>night-3246-valley-glow.jpg</code>, Colorado, Nov 2022, 30-second tripod exposure. "After dark" for the Studio side: a V-shaped valley with a glowing horizon, the strongest high-contrast skyline in the night set. Full width at 3:2, so the crop is only a light trim. Chosen over the day frames because the Studio is the private room and the frame is the most on-brief black-and-white skyline Justin has.</li>
+      <li>Data story carries no photo. The chart is the subject there.</li>
+      <li>Motion: none. The bento auto-expand is left out on purpose for this concept.</li>
+    </ul>
+    <p style="max-width:none"><strong>Shot list:</strong> (1) Upstate NY: Shawangunk cliffs above New Paltz, bare trees, low winter sun, two frames. (2) Park City: Wasatch ridgeline in winter, high-contrast sky, no people, two frames. (3) One portrait of you in daylight, square crop, with a skyline behind, for the circle.</p>
+
+    <h3>What it trades away</h3>
+    <ul>
+      <li>Least personality of the three. Justin asked for vibes, and this concept mostly delivers order.</li>
+      <li>Three of four door tiles are placeholders, so Home looks unfinished until the shots arrive.</li>
+      <li>About and Work are sections, not pages. That is what keeps the page count at three, but deep links to them are weaker.</li>
+      <li>No photos on the data pages.</li>
+    </ul>
+    <p style="max-width:none;color:#555">Fonts: Google Sans (titles) and Newsreader (sentences), as locked. Palette: black, white and gray only.</p>
+  </div>
+</details>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#home"><span class="portrait" role="img" aria-label="Portrait placeholder">portrait</span><span>Justin Griffiths</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#play" data-nav="play">Play</a>
+      <a href="#login" data-nav="login">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page on" id="home" data-page="home">
+  <div class="wrap">
+    <p class="eyebrow">Justin Griffiths</p>
+    <h1>I build agent systems for marketing teams.</h1>
+    <p class="lede">GM at Pedal, AI at Pearmill, based in New Paltz, NY. Some of this site is work. Most of it is play.</p>
+
+    <div class="doors">
+      <a class="tile" href="#about" id="door-about">
+        <img src="../assets/nz-1838.jpg" alt="Vertical snow summit over forest, New Zealand">
+        <span class="top"><span>01 · New Zealand</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span><span class="big">About</span><span class="small">Every lesson becomes a rule, and every rule gets a check.</span></span>
+      </a>
+      <a class="tile" href="#work" id="door-work">
+        <img src="../assets/co-vail-gore-range.jpg" alt="Snowy Gore Range under a wide open sky, Colorado" style="object-position:50% 72%">
+        <span class="top"><span>02 · Colorado</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span><span class="big">Work</span><span class="small">GM at Pedal, AI at Pearmill, and every role before that.</span></span>
+      </a>
+      <a class="tile ph" href="#play" id="door-play">
+        <span class="top"><span>03 · Upstate New York</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span><span class="big">Play</span><span class="small">Live data, experiments and write-ups. Newest: Qwen rollout.</span></span>
+        <span class="shot">Shot to pull: Shawangunk cliffs above New Paltz, bare trees, low winter sun.</span>
+      </a>
+      <a class="tile ph" href="#login" id="door-studio">
+        <span class="top"><span>04 · Park City</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span><span class="big">Studio</span><span class="small">My private design space, the cookbook and the fleet. Log in.</span></span>
+        <span class="shot">Shot to pull: Wasatch ridgeline in winter, high-contrast sky, no people.</span>
+      </a>
+    </div>
+  </div>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h2>Every lesson becomes a rule, and every rule gets a check.</h2>
+      <p>Most of my work is building the agent systems that let a small team do a big team's job. Outside client work I run a self-hosted research newsdesk on topics I want to understand better.</p>
+      <p><strong>People I learn from:</strong> Ralph Ellison, Wendell Berry, Josh Doss, PolisPandit, Brian Balfour.</p>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <p class="eyebrow">Work</p>
+      <h2>GM at Pedal. AI at Pearmill.</h2>
+      <p>Pedal Performance is an AI-native performance marketing agency for medical, DTC and growing businesses. Pearmill is the growth agency behind it, with $500M+ in ad spend managed.</p>
+      <p>Resume: every role, by company, in the words I used on LinkedIn.</p>
+      <p>Hiring, or have a project? I keep a few calls open each week for founders and marketing leads.</p>
+      <div class="row"><a class="btn solid" href="https://cal.com/justin-griffiths" target="_blank" rel="noopener">Book a call</a></div>
+    </div>
+  </section>
+</section>
+
+<!-- PLAY INDEX -->
+<section class="page" id="play" data-page="play">
+  <div class="wrap">
+    <p class="eyebrow">Play</p>
+    <h1>Live data from the systems I run, drawn so you can poke at it.</h1>
+    <p class="lede">Charts that refresh on their own, experiments, and write-ups on what I learned. Aggregates only, never a client, message or person.</p>
+
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="stories" aria-pressed="false">Data stories</button>
+      <button type="button" data-f="writeups" aria-pressed="false">Write-ups</button>
+      <button type="button" data-f="lessons" aria-pressed="false">Lessons</button>
+      <button type="button" data-f="experiments" aria-pressed="false">Experiments</button>
+    </div>
+
+    <ul class="list">
+      <li class="item" data-type="stories">
+        <span class="n">01</span>
+        <div><h3><a href="#story">Coding with agents is expensive, so I moved the boring parts to a free model.</a></h3>
+        <p>Chores moved from paid Claude calls to qwen3-coder:30b. Live, refreshes every 5 minutes.</p></div>
+        <span class="tag">Data story · Live</span>
+      </li>
+      <li class="item soon" data-type="writeups">
+        <span class="n">02</span>
+        <div><h3>Inbox triage: Qwen and Haiku on the same messages</h3>
+        <p>How a free local model did against a paid one on the same inbox.</p></div>
+        <span class="tag">Write-up · Soon</span>
+      </li>
+      <li class="item soon" data-type="experiments">
+        <span class="n">03</span>
+        <div><h3>Ten design systems, side by side</h3>
+        <p>Pedal's baseline, six public references and three of my own directions.</p></div>
+        <span class="tag">Experiment · Soon</span>
+      </li>
+      <li class="item soon" data-type="lessons">
+        <span class="n">04</span>
+        <div><h3>Marketing 101: marketing, read as an economist</h3>
+        <p>Ten sessions, with diagrams.</p></div>
+        <span class="tag">Lesson · Soon</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- DATA STORY -->
+<section class="page" id="story" data-page="story">
+  <div class="wrap">
+    <p class="crumb"><a href="#play">Play</a> / Data story</p>
+    <h1 class="finding">Coding with agents is expensive, so I moved the boring parts to a free model.</h1>
+    <p class="lede">Two chores, sorting my inboxes and labeling GitHub issues, now run on qwen3-coder:30b on my own machine. Live, updated every 5 minutes.</p>
+
+    <div class="story-block">
+      <h2>Chores per day, by model</h2>
+      <p>Hover a day for counts and dollars saved. Tap works on a phone. Switch between counts and cost, and pick the range.</p>
+
+      <div class="ctl">
+        <div class="seg" role="group" aria-label="Measure">
+          <button type="button" data-metric="n" aria-pressed="true">Counts</button>
+          <button type="button" data-metric="usd" aria-pressed="false">Dollars</button>
+        </div>
+        <div class="seg" role="group" aria-label="Range">
+          <button type="button" data-range="7" aria-pressed="true">7 days</button>
+          <button type="button" data-range="14" aria-pressed="false">14 days</button>
+          <button type="button" data-range="all" aria-pressed="false">All</button>
+        </div>
+      </div>
+
+      <svg id="chart" class="chart" viewBox="0 0 960 340" role="img" aria-label="Bar chart of chores per day on Qwen, sample data"></svg>
+      <p class="readout" id="readout" aria-live="polite"></p>
+      <p class="sample">Sample data. Placeholder numbers until the run-log feed is connected.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="v" id="s-chores">,</div><div class="k">Chores run on Qwen since the switch</div></div>
+      <div class="stat"><div class="v" id="s-dollars">,</div><div class="k">Dollars not spent on Claude</div></div>
+      <div class="stat"><div class="v" id="s-median">,</div><div class="k">Median seconds per chore</div></div>
+    </div>
+
+    <div class="story-block">
+      <h2>Background</h2>
+      <p>I hit session limits and spend caps, and I switch models, accounts and credit cards to keep working. A lot of what I spend on isn't client-facing. It's cleanup, QA, reminders and documentation.</p>
+    </div>
+
+    <div class="story-block">
+      <h2>Where the numbers come from</h2>
+      <p>Counts, dollars and milliseconds from the run log. Never a message, sender or issue.</p>
+      <div class="row"><button class="btn" type="button" id="dl">Download the data as CSV</button></div>
+    </div>
+
+    <div class="story-block">
+      <h2>What I'm still watching</h2>
+      <p>Whether Qwen's labels hold up against ground truth as the volume grows.</p>
+      <div class="row"><a class="btn" href="#play">Everything in Play</a><a class="btn" href="#home">Back home</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section class="page" id="login" data-page="login">
+  <div class="wrap login">
+    <img src="../assets/night-3246-valley-glow.jpg" alt="Night valley under stars, glowing horizon, Colorado, 2022" style="width:100%;aspect-ratio:3/2;object-fit:cover;filter:grayscale(1) contrast(1.1);margin:0 0 28px">
+    <p class="eyebrow">Login</p>
+    <h1>The Studio is private.</h1>
+    <p class="lede">It's where I keep the family cookbook, the live fleet views and my design practice. Log in with Google.</p>
+    <div class="row">
+      <button class="btn solid" type="button" id="gbtn">Continue with Google</button>
+      <a class="btn" href="#home">Back home</a>
+    </div>
+    <p id="login-msg" role="status"></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Book a call at <a href="https://cal.com/justin-griffiths" target="_blank" rel="noopener">cal.com/justin-griffiths</a>, or find me on <a href="https://github.com/justincgriffiths" target="_blank" rel="noopener">GitHub</a> and LinkedIn.
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* sample rows: [chores on Qwen, median seconds]. Starts 2026-11-06. Sample, not the run log. */
+  var ROWS=[[3,55],[4,52],[6,49],[5,47],[9,44],[11,41],[8,46],[7,39],[12,43],[14,40],[10,38],[9,42],[13,37],[15,41],[11,36],[8,39],[16,35],[18,38],[12,34],[10,37],[14,36],[17,33],[13,35],[11,34],[19,31],[21,32],[15,33],[12,30],[18,31],[20,29]];
+  var START=Date.UTC(2026,10,6), DAY=864e5, RATE=0.38;
+  var data=ROWS.map(function(r,i){return {d:new Date(START+i*DAY), n:r[0], s:r[1], usd:+(r[0]*RATE).toFixed(2)};});
+  var iso=function(d){return d.toISOString().slice(0,10);};
+  var lab=function(d){return d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});};
+  var money=function(v){return '$'+Math.round(v).toLocaleString('en-US');};
+  var sum=function(a,f){return a.reduce(function(t,r){return t+f(r);},0);};
+
+  /* stat tiles, whole rollout */
+  var secs=data.map(function(r){return r.s;}).sort(function(a,b){return a-b;});
+  var m=secs.length>>1, med=secs.length%2?secs[m]:(secs[m-1]+secs[m])/2;
+  document.getElementById('s-chores').textContent=sum(data,function(r){return r.n;}).toLocaleString('en-US');
+  document.getElementById('s-dollars').textContent=money(sum(data,function(r){return r.usd;}));
+  document.getElementById('s-median').textContent=med+' s';
+
+  /* chart */
+  var svg=document.getElementById('chart'), readout=document.getElementById('readout');
+  var state={metric:'n', range:7, cur:[]};
+  function show(i){
+    var r=state.cur[i]; if(!r) return;
+    readout.textContent=lab(r.d)+': '+r.n+' chores on Qwen, about $'+r.usd.toFixed(2)+' not spent on Claude, median '+r.s+' seconds.';
+    svg.querySelectorAll('.bar').forEach(function(b){ b.setAttribute('fill', +b.dataset.i===i?'#000':'#a8a8a8'); });
+  }
+  function view(){
+    var rows=state.range==='all'?data:data.slice(-state.range);
+    state.cur=rows;
+    var W=960,H=340,L=52,R=12,T=14,B=34;
+    var val=function(r){return state.metric==='n'?r.n:r.usd;};
+    var max=Math.max.apply(null,rows.map(val))*1.12;
+    var bw=(W-L-R)/rows.length;
+    var yOf=function(v){return T+(H-T-B)*(1-v/max);};
+    var g='';
+    for(var k=0;k<=4;k++){
+      var v=max*k/4, y=yOf(v);
+      g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#e4e4e4"/>';
+      g+='<text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#6f6f6f">'+(state.metric==='n'?Math.round(v):money(v))+'</text>';
+    }
+    var step=Math.max(1,Math.ceil(rows.length/6));
+    rows.forEach(function(r,i){
+      var x=L+i*bw+bw*0.12, y=yOf(val(r)), h=H-B-y;
+      g+='<rect class="bar" data-i="'+i+'" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*0.76).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="#a8a8a8"/>';
+      if(i%step===0) g+='<text x="'+(x+bw*0.38).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" fill="#6f6f6f">'+lab(r.d)+'</text>';
+    });
+    svg.innerHTML=g;
+    show(rows.length-1);
+  }
+  svg.addEventListener('pointermove',function(e){var i=e.target.getAttribute&&e.target.getAttribute('data-i'); if(i!==null) show(+i);});
+  svg.addEventListener('pointerdown',function(e){var i=e.target.getAttribute&&e.target.getAttribute('data-i'); if(i!==null) show(+i);});
+
+  function press(group,attr,btn){ group.forEach(function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); }); }
+  var mBtns=[].slice.call(document.querySelectorAll('[data-metric]'));
+  mBtns.forEach(function(b){ b.addEventListener('click',function(){ state.metric=b.dataset.metric; press(mBtns,'metric',b); view(); }); });
+  var rBtns=[].slice.call(document.querySelectorAll('[data-range]'));
+  rBtns.forEach(function(b){ b.addEventListener('click',function(){ state.range=b.dataset.range==='all'?'all':+b.dataset.range; press(rBtns,'range',b); view(); }); });
+  view();
+
+  /* CSV (sample) */
+  document.getElementById('dl').addEventListener('click',function(){
+    var lines=['date,chores_on_qwen,dollars_not_spent_on_claude_SAMPLE_RATE,median_seconds'];
+    data.forEach(function(r){ lines.push([iso(r.d),r.n,r.usd,r.s].join(',')); });
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));
+    a.download='qwen-rollout-SAMPLE.csv'; a.click();
+  });
+
+  /* Play filter */
+  var fBtns=[].slice.call(document.querySelectorAll('.filters button'));
+  fBtns.forEach(function(b){ b.addEventListener('click',function(){
+    press(fBtns,'f',b);
+    document.querySelectorAll('.item').forEach(function(it){ it.hidden=!(b.dataset.f==='all'||it.dataset.type===b.dataset.f); });
+  }); });
+
+  /* Login: sign-in not wired in this prototype */
+  document.getElementById('gbtn').addEventListener('click',function(){
+    document.getElementById('login-msg').textContent='Sign-in is not wired in this prototype. The Studio stays private.';
+  });
+
+  /* router: hash picks the page; About and Work are sections on Home */
+  var pages=[].slice.call(document.querySelectorAll('[data-page]'));
+  var HOME_SECTIONS=['about','work'];
+  function route(){
+    var h=(location.hash||'#home').slice(1), page=h;
+    if(HOME_SECTIONS.indexOf(h)>-1) page='home';
+    else if(h==='studio') page='login';
+    else if(['home','play','story','login'].indexOf(h)===-1) page='home';
+    pages.forEach(function(p){ p.classList.toggle('on', p.dataset.page===page); });
+    var active=HOME_SECTIONS.indexOf(h)>-1?h:(page==='story'?'play':page);
+    document.querySelectorAll('.nav a').forEach(function(a){
+      if(a.dataset.nav===active) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    if(HOME_SECTIONS.indexOf(h)>-1){ document.getElementById(h).scrollIntoView(); }
+    else { window.scrollTo(0,0); }
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body>
+</html>

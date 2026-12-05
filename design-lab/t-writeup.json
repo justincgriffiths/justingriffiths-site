@@ -1,0 +1,96 @@
+{
+  "title": "Template: Write-up (Qwen rollout shown)",
+  "goal": "Let one long piece be read start to finish, with the evidence in the right places, so the reader knows what I did, what it cost and what I would change",
+  "audience": "People curious about agent systems and their cost, arriving from the Qwen data story or a shared link to the essay",
+  "entry": "The 'Read the full write-up' link on the Qwen data story, or the Write-ups filter on Play",
+  "action": "Read to the end, then open the next piece",
+  "screens": [
+    {
+      "id": "writeup",
+      "name": "Write-up  /play/qwen-rollout/",
+      "sections": [
+        {
+          "job": "nav",
+          "question": "Where am I?",
+          "headline": "Justin Griffiths",
+          "body": "About   Work   Play (current)   Login.  Breadcrumb: Play / Write-ups / Qwen rollout.  Thin night-sky line under the nav."
+        },
+        {
+          "job": "title",
+          "question": "What is this piece?",
+          "headline": "Coding with agents is expensive, so I moved the boring parts to a free model.",
+          "body": "The full write-up: why I did it, how the two chores moved, and what a free model could and could not do. Dek, one line under the title. Photo: a wide black and white landscape, one image at the top, no caption."
+        },
+        {
+          "job": "meta",
+          "question": "How long is this, and how fresh?",
+          "headline": "9 minute read, published Nov 8, updated Dec 5",
+          "body": "Sample reading time. Written by me. Aggregates only: counts, dollars and milliseconds, never a message, sender or issue. The live version of the chart is on the data story."
+        },
+        {
+          "job": "problem",
+          "question": "What was going wrong?",
+          "headline": "Coding with agents is expensive.",
+          "body": "At Pedal, we use Claude for almost everything, and it has been a constant challenge to manage cost without interrupting my work. I hit session token limits. I hit weekly and monthly spend caps. I switch models, accounts and credit cards to make sure I don't run out while I'm working on something important."
+        },
+        {
+          "job": "finding",
+          "question": "What did he find when he looked?",
+          "headline": "A lot of what I spend on isn't client facing.",
+          "body": "I did an analysis and found that much of my budget goes to work that is barely even coding: cleanup, QA, reminders and documentation. Almost all of it is rote, repeated and, to be frank, quite mundane."
+        },
+        {
+          "job": "turn",
+          "question": "So what did he do?",
+          "headline": "So, I designed a game for my agents to play.",
+          "body": "The game rewards agents for using free, open source models instead of relying only on cheaper Anthropic models. One section, short paragraphs: how the game scores a chore, and where it falls back to Haiku when the free model can't do the job."
+        },
+        {
+          "job": "what moved",
+          "question": "What actually changed?",
+          "headline": "Two chores moved to qwen3-coder:30b",
+          "body": "Sorting my inboxes and labeling GitHub issues now run on a free model on my own machine. Table: chore, model before, model after, chores per day (sample), median seconds per chore (sample), dollars not spent on Claude (sample)."
+        },
+        {
+          "job": "chart",
+          "question": "Show me.",
+          "headline": "Chores per day, by model",
+          "body": "Pulled chart, full width, drawn from the same rows as the data story. Counts or cost toggle. Caption: sample data until the run log is connected. Photo: a thin snow line above and below the chart, nothing else."
+        },
+        {
+          "job": "comparison",
+          "question": "Did the free model hold up?",
+          "headline": "Inbox triage: Qwen and Haiku on the same messages",
+          "body": "I ran both models on the same inbox and scored each against what I would have done. Side by side table: agreement rate (sample), misses, wrong labels, seconds per message. Counts only, no message text."
+        },
+        {
+          "job": "hindsight",
+          "question": "What would he change?",
+          "headline": "What I'd do differently",
+          "body": "Three short items, first person, no spin. Sample items: I would have scored against ground truth from day one, I would have kept a paid fallback running longer, and I would have logged dollars from the first chore, not the tenth."
+        },
+        {
+          "job": "open questions",
+          "question": "What doesn't he know yet?",
+          "headline": "What I'm still watching",
+          "body": "Whether Qwen's labels hold up against ground truth as the volume grows."
+        },
+        {
+          "job": "related",
+          "question": "What else is there?",
+          "headline": "More from Play",
+          "body": "Three related items as small cards: the data story, the design systems experiment, Marketing 101."
+        },
+        {
+          "job": "next",
+          "question": "Where do I go from here?",
+          "headline": "Keep reading",
+          "ctas": [
+            {"label": "See the live chart", "to": "writeup"},
+            {"label": "Everything in Play", "to": "writeup"}
+          ]
+        }
+      ]
+    }
+  ]
+}

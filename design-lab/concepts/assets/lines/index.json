@@ -1,0 +1,310 @@
+[
+ {
+  "file": "black-co-vail-gore-range.jpg",
+  "tone": "black",
+  "src": "co-vail-gore-range.jpg",
+  "row": 984,
+  "srcmean": 109
+ },
+ {
+  "file": "black-co-vail-pond-couple.jpg",
+  "tone": "black",
+  "src": "co-vail-pond-couple.jpg",
+  "row": 1166,
+  "srcmean": 98
+ },
+ {
+  "file": "white-co-vail-pond-couple.jpg",
+  "tone": "white",
+  "src": "co-vail-pond-couple.jpg",
+  "row": 6,
+  "srcmean": 217
+ },
+ {
+  "file": "black-night-3246-valley-glow.jpg",
+  "tone": "black",
+  "src": "night-3246-valley-glow.jpg",
+  "row": 1292,
+  "srcmean": 21
+ },
+ {
+  "file": "white-night-3246-valley-glow.jpg",
+  "tone": "white",
+  "src": "night-3246-valley-glow.jpg",
+  "row": 484,
+  "srcmean": 169
+ },
+ {
+  "file": "black-night-3250-valley-streak.jpg",
+  "tone": "black",
+  "src": "night-3250-valley-streak.jpg",
+  "row": 1572,
+  "srcmean": 37
+ },
+ {
+  "file": "white-night-3250-valley-streak.jpg",
+  "tone": "white",
+  "src": "night-3250-valley-streak.jpg",
+  "row": 738,
+  "srcmean": 170
+ },
+ {
+  "file": "black-night-3258-milkyway-treeline.jpg",
+  "tone": "black",
+  "src": "night-3258-milkyway-treeline.jpg",
+  "row": 1572,
+  "srcmean": 31
+ },
+ {
+  "file": "white-night-3258-milkyway-treeline.jpg",
+  "tone": "white",
+  "src": "night-3258-milkyway-treeline.jpg",
+  "row": 1262,
+  "srcmean": 167
+ },
+ {
+  "file": "black-night-3262-milkyway-pines.jpg",
+  "tone": "black",
+  "src": "night-3262-milkyway-pines.jpg",
+  "row": 1572,
+  "srcmean": 64
+ },
+ {
+  "file": "white-night-3262-milkyway-pines.jpg",
+  "tone": "white",
+  "src": "night-3262-milkyway-pines.jpg",
+  "row": 756,
+  "srcmean": 153
+ },
+ {
+  "file": "black-night-3268-pine-silhouettes.jpg",
+  "tone": "black",
+  "src": "night-3268-pine-silhouettes.jpg",
+  "row": 1572,
+  "srcmean": 33
+ },
+ {
+  "file": "white-night-3268-pine-silhouettes.jpg",
+  "tone": "white",
+  "src": "night-3268-pine-silhouettes.jpg",
+  "row": 300,
+  "srcmean": 156
+ },
+ {
+  "file": "black-night-3270-lit-pines-milkyway.jpg",
+  "tone": "black",
+  "src": "night-3270-lit-pines-milkyway.jpg",
+  "row": 1284,
+  "srcmean": 90
+ },
+ {
+  "file": "white-night-3270-lit-pines-milkyway.jpg",
+  "tone": "white",
+  "src": "night-3270-lit-pines-milkyway.jpg",
+  "row": 268,
+  "srcmean": 155
+ },
+ {
+  "file": "black-night-3282-lit-spruce-meteor.jpg",
+  "tone": "black",
+  "src": "night-3282-lit-spruce-meteor.jpg",
+  "row": 1242,
+  "srcmean": 62
+ },
+ {
+  "file": "black-night-3296-snow-ridge-glow.jpg",
+  "tone": "black",
+  "src": "night-3296-snow-ridge-glow.jpg",
+  "row": 1512,
+  "srcmean": 20
+ },
+ {
+  "file": "white-night-3296-snow-ridge-glow.jpg",
+  "tone": "white",
+  "src": "night-3296-snow-ridge-glow.jpg",
+  "row": 1114,
+  "srcmean": 181
+ },
+ {
+  "file": "black-nz-1111.jpg",
+  "tone": "black",
+  "src": "nz-1111.jpg",
+  "row": 758,
+  "srcmean": 76
+ },
+ {
+  "file": "white-nz-1111.jpg",
+  "tone": "white",
+  "src": "nz-1111.jpg",
+  "row": 438,
+  "srcmean": 162
+ },
+ {
+  "file": "black-nz-1125.jpg",
+  "tone": "black",
+  "src": "nz-1125.jpg",
+  "row": 1774,
+  "srcmean": 101
+ },
+ {
+  "file": "white-nz-1125.jpg",
+  "tone": "white",
+  "src": "nz-1125.jpg",
+  "row": 780,
+  "srcmean": 197
+ },
+ {
+  "file": "black-nz-1156.jpg",
+  "tone": "black",
+  "src": "nz-1156.jpg",
+  "row": 594,
+  "srcmean": 90
+ },
+ {
+  "file": "black-nz-1336.jpg",
+  "tone": "black",
+  "src": "nz-1336.jpg",
+  "row": 260,
+  "srcmean": 80
+ },
+ {
+  "file": "black-nz-1387.jpg",
+  "tone": "black",
+  "src": "nz-1387.jpg",
+  "row": 854,
+  "srcmean": 29
+ },
+ {
+  "file": "white-nz-1387.jpg",
+  "tone": "white",
+  "src": "nz-1387.jpg",
+  "row": 1258,
+  "srcmean": 172
+ },
+ {
+  "file": "black-nz-1622.jpg",
+  "tone": "black",
+  "src": "nz-1622.jpg",
+  "row": 958,
+  "srcmean": 98
+ },
+ {
+  "file": "black-nz-1630.jpg",
+  "tone": "black",
+  "src": "nz-1630.jpg",
+  "row": 1388,
+  "srcmean": 74
+ },
+ {
+  "file": "black-nz-1838.jpg",
+  "tone": "black",
+  "src": "nz-1838.jpg",
+  "row": 1774,
+  "srcmean": 93
+ },
+ {
+  "file": "black-nz-7628.jpg",
+  "tone": "black",
+  "src": "nz-7628.jpg",
+  "row": 1596,
+  "srcmean": 89
+ },
+ {
+  "file": "white-nz-7628.jpg",
+  "tone": "white",
+  "src": "nz-7628.jpg",
+  "row": 660,
+  "srcmean": 154
+ },
+ {
+  "file": "black-nz-earland-falls.jpg",
+  "tone": "black",
+  "src": "nz-earland-falls.jpg",
+  "row": 416,
+  "srcmean": 75
+ },
+ {
+  "file": "white-nz-earland-falls.jpg",
+  "tone": "white",
+  "src": "nz-earland-falls.jpg",
+  "row": 0,
+  "srcmean": 158
+ },
+ {
+  "file": "black-nz-harris-lake.jpg",
+  "tone": "black",
+  "src": "nz-harris-lake.jpg",
+  "row": 1094,
+  "srcmean": 93
+ },
+ {
+  "file": "black-nz-hobbiton.jpg",
+  "tone": "black",
+  "src": "nz-hobbiton.jpg",
+  "row": 826,
+  "srcmean": 61
+ },
+ {
+  "file": "white-nz-hobbiton.jpg",
+  "tone": "white",
+  "src": "nz-hobbiton.jpg",
+  "row": 226,
+  "srcmean": 168
+ },
+ {
+  "file": "black-nz-lake-mackenzie.jpg",
+  "tone": "black",
+  "src": "nz-lake-mackenzie.jpg",
+  "row": 1774,
+  "srcmean": 60
+ },
+ {
+  "file": "white-nz-lake-mackenzie.jpg",
+  "tone": "white",
+  "src": "nz-lake-mackenzie.jpg",
+  "row": 372,
+  "srcmean": 156
+ },
+ {
+  "file": "black-nz-limestone-hill.jpg",
+  "tone": "black",
+  "src": "nz-limestone-hill.jpg",
+  "row": 1774,
+  "srcmean": 85
+ },
+ {
+  "file": "white-nz-limestone-hill.jpg",
+  "tone": "white",
+  "src": "nz-limestone-hill.jpg",
+  "row": 306,
+  "srcmean": 151
+ },
+ {
+  "file": "black-nz-milford-sound.jpg",
+  "tone": "black",
+  "src": "nz-milford-sound.jpg",
+  "row": 1340,
+  "srcmean": 70
+ },
+ {
+  "file": "white-nz-milford-sound.jpg",
+  "tone": "white",
+  "src": "nz-milford-sound.jpg",
+  "row": 1670,
+  "srcmean": 153
+ },
+ {
+  "file": "black-nz-queenstown-pano.jpg",
+  "tone": "black",
+  "src": "nz-queenstown-pano.jpg",
+  "row": 892,
+  "srcmean": 33
+ },
+ {
+  "file": "white-nz-queenstown-pano.jpg",
+  "tone": "white",
+  "src": "nz-queenstown-pano.jpg",
+  "row": 300,
+  "srcmean": 179
+ }
+]

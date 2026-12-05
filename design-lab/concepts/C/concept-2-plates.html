@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept C2: Plates (design aesthetic)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink-2:#4a4a4a; --ink-3:#8a8a8a; --hair:#e4e4e4; --paper:#fbfbfa; --stone:#cfcfcf;
+  --sans:"Google Sans","Google Sans Flex","Product Sans",system-ui,sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+  --m:clamp(20px,6vw,96px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 18px/1.6 var(--serif);font-optical-sizing:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--sans);font-weight:400;letter-spacing:-.015em}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+
+header.mast{display:flex;align-items:center;justify-content:space-between;padding:34px var(--m) 0}
+.name{display:flex;align-items:center;gap:14px;text-decoration:none;font:400 15px var(--sans);letter-spacing:.01em}
+.portrait-sm{width:34px;height:34px;border-radius:50%;background:#a8a8a8;display:grid;place-items:center;font:500 6.5px var(--sans);color:#fff;text-transform:uppercase;letter-spacing:.05em}
+nav.main{display:flex;gap:clamp(16px,2.4vw,34px)}
+nav.main a{font:400 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink-3);padding:6px 0;border-bottom:1px solid transparent}
+nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.main a:hover{color:var(--ink)}
+@media (max-width:560px){ header.mast{padding-top:22px} .name span.t{display:none} nav.main{gap:18px} nav.main a{font-size:10.5px;letter-spacing:.12em} }
+
+.page{display:none}
+.page.on{display:block;animation:fade .6s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){ .page.on{animation:none} }
+
+/* ---------- home ---------- */
+.intro{padding:clamp(70px,14vh,160px) var(--m) clamp(50px,9vh,110px);max-width:1400px}
+.intro .eyebrow{font:400 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.intro h1{font-weight:300;font-size:clamp(34px,5.6vw,84px);line-height:1.04;margin:18px 0 26px;max-width:12em}
+.intro p{font-size:clamp(18px,1.6vw,22px);color:var(--ink-2);max-width:26em;margin:0}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,48px) clamp(14px,3vw,48px);padding:0 var(--m);max-width:1400px}
+.plate{text-decoration:none;display:block}
+.frame{position:relative;aspect-ratio:1/1;overflow:hidden;background:#d6d6d6}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.96);transform:scale(1.001);transition:transform 6s cubic-bezier(.2,.6,.2,1)}
+.frame::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 38%)}
+.plate.breathe .frame img,.plate:hover .frame img{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){ .frame img{transition:none} .plate.breathe .frame img,.plate:hover .frame img{transform:none} }
+.frame .t{position:absolute;inset:0;z-index:2;color:#fff;padding:clamp(14px,2.2vw,30px);display:flex;flex-direction:column}
+.frame .num{font:400 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+.frame .big{font:300 clamp(30px,5.2vw,76px)/1 var(--sans);letter-spacing:-.025em;margin-top:8px}
+.frame .small{font:300 italic clamp(13px,1.15vw,17px)/1.4 var(--serif);margin-top:10px;max-width:16em;opacity:.95}
+.frame .arrow{position:absolute;right:clamp(14px,2.2vw,30px);top:clamp(14px,2.2vw,30px);z-index:3;color:#fff;font:300 22px var(--sans)}
+.ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:clamp(14px,2.2vw,30px);background:repeating-linear-gradient(135deg,#d2d2d2 0 1px,#dadada 1px 12px)}
+.ph span{font:300 italic clamp(12px,1.05vw,15px)/1.4 var(--serif);color:#555;max-width:22em}
+.ph + .t{color:var(--ink)} .ph ~ .arrow{color:var(--ink)}
+.plate:has(.ph) .frame::before{display:none}
+.caption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font:400 11px var(--sans);letter-spacing:.06em;color:var(--ink-3)}
+.caption i{font:300 italic 14px var(--serif);letter-spacing:0;color:var(--ink-2)}
+@media (max-width:560px){ .frame .small{display:none} .caption{flex-direction:column;gap:2px} }
+.horizon{margin-top:clamp(70px,12vh,140px);position:relative}
+.horizon img{display:block;width:100%;height:clamp(160px,26vw,380px);object-fit:cover;object-position:55% 42%;filter:grayscale(1) contrast(1.05) brightness(.9)}
+.horizon p{position:absolute;left:var(--m);bottom:22px;margin:0;color:#fff;font:300 italic clamp(15px,1.4vw,20px) var(--serif)}
+footer{padding:44px var(--m) 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font:400 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+footer a{text-decoration:none} footer a:hover{color:var(--ink)}
+footer .talk{font:300 italic 20px var(--serif);text-transform:none;letter-spacing:0;color:var(--ink)}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,110px);padding:clamp(60px,12vh,140px) var(--m) 0;max-width:1400px;align-items:start}
+.portrait{width:min(100%,340px);aspect-ratio:1;border-radius:50%;background:#9d9d9d;display:grid;place-items:center;color:#fff;font:400 12px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.about h1{font-weight:300;font-size:clamp(30px,3.8vw,56px);line-height:1.08;margin:0 0 30px}
+.about p{max-width:30em;color:var(--ink-2)}
+.about p.first::first-letter{font:300 3.6em/0.8 var(--serif);float:left;margin:.08em .08em 0 0;color:var(--ink)}
+.colophon{margin-top:44px;border-top:1px solid var(--ink);padding-top:16px}
+.colophon h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px;font-weight:400}
+.colophon ol{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+.colophon li{font:300 20px/1.9 var(--serif)}
+.wide{margin:clamp(60px,10vh,120px) 0 0}
+.wide img{display:block;width:100%;aspect-ratio:21/8;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.06)}
+.wide .caption{padding:0 var(--m)}
+.pager{display:flex;justify-content:space-between;padding:50px var(--m) 0;font:400 11px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.pager a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:4px}
+@media (max-width:800px){ .about{grid-template-columns:1fr} .portrait{width:200px} .colophon ol{columns:1} }
+
+/* ---------- work ---------- */
+.banner img{display:block;width:100%;height:clamp(200px,34vw,520px);object-fit:cover;object-position:52% 45%;filter:grayscale(1) contrast(1.1) brightness(.92)}
+.work{padding:clamp(50px,9vh,110px) var(--m) 0;max-width:1400px}
+.work h1{font-weight:300;font-size:clamp(34px,5vw,74px);line-height:1.04;margin:0 0 28px;max-width:12em}
+.work .lede{max-width:28em;color:var(--ink-2);font-size:clamp(18px,1.5vw,21px)}
+.ledger{margin-top:60px;border-top:1px solid var(--ink)}
+.ledger a{display:grid;grid-template-columns:80px 1fr 1fr 30px;gap:20px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--hair);text-decoration:none}
+.ledger .n{font:400 11px var(--sans);letter-spacing:.16em;color:var(--ink-3)}
+.ledger b{font:300 clamp(24px,2.6vw,38px)/1.1 var(--sans);letter-spacing:-.02em}
+.ledger span{color:var(--ink-2);font-size:17px}
+.ledger .ar{font:300 20px var(--sans);text-align:right}
+.ledger a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.ask{margin-top:80px;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.ask h2{font-weight:300;font-size:clamp(26px,3vw,44px);margin:0}
+.ask p{margin:6px 0 0;color:var(--ink-2)}
+.ask a{font:400 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);padding:16px 26px}
+@media (max-width:700px){ .ledger a{grid-template-columns:1fr 24px;gap:4px 10px} .ledger .n,.ledger span{grid-column:1} }
+
+/* ---------- data story ---------- */
+.story{padding:clamp(60px,11vh,130px) var(--m) 0;max-width:1400px}
+.story .eyebrow{font:400 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.story .eyebrow a{text-decoration:none}
+.story h1{font-weight:300;font-size:clamp(30px,4.4vw,64px);line-height:1.06;margin:18px 0 22px;max-width:15em}
+.story .lede{font-size:clamp(18px,1.5vw,22px);color:var(--ink-2);max-width:28em}
+.figure{margin:clamp(50px,8vh,90px) 0 0}
+.figure .head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.figure .head h2{font-size:clamp(17px,1.6vw,22px);font-weight:400;margin:0}
+.toggle{font:400 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:18px}
+.toggle button{all:unset;cursor:pointer;color:var(--ink-3);padding:6px 0;border-bottom:1px solid transparent}
+.toggle button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.toggle button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.chart{position:relative;margin-top:20px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.readout{font:300 italic 16px var(--serif);color:var(--ink-2);min-height:1.6em;margin-top:10px}
+.figure .src{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:8px;font:400 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,4vw,60px);margin:clamp(50px,8vh,90px) 0 0;border-top:1px solid var(--hair);padding-top:26px}
+.numbers b{display:block;font:300 clamp(34px,4.6vw,68px)/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.numbers span{display:block;margin-top:10px;font:300 italic 16px var(--serif);color:var(--ink-2)}
+.prose{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);margin-top:clamp(50px,8vh,90px)}
+.prose h3{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;color:var(--ink-3);margin:0 0 10px}
+.prose p{margin:0 0 26px;color:var(--ink-2)}
+@media (max-width:700px){ .numbers{grid-template-columns:1fr} .prose{grid-template-columns:1fr} }
+
+/* ---------- notes ---------- */
+.notes{padding:18px var(--m) 0}
+.notes details{border:1px solid var(--hair);background:#fff}
+.notes summary{cursor:pointer;padding:12px 16px;font:400 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.notes .body{padding:4px 22px 22px;font-size:16px;max-width:980px}
+.notes h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:20px 0 6px;font-weight:500}
+.notes table{border-collapse:collapse;width:100%;font-size:15px}
+.notes td,.notes th{border-bottom:1px solid var(--hair);padding:7px 8px;vertical-align:top;text-align:left}
+.notes blockquote{margin:6px 0;padding-left:14px;border-left:1px solid var(--ink);font-style:italic}
+
+/* ---------- lines made of photos (Justin: "make all the lines out of photos that are almost all black or white rather than using a white pixel") ---------- */
+:root{--bk:url(../assets/lines/black-nz-queenstown-pano.jpg);--wh:url(../assets/lines/white-nz-1125.jpg)}
+nav.main a,.toggle button,.pager a,.colophon,.figure .head,.ask a,.ledger{border-image:var(--bk) 8 repeat}
+.ledger a,.numbers{border-image:var(--wh) 8 / 2 / 0 repeat}
+nav.main a[aria-current="page"],.toggle button[aria-pressed="true"]{border-bottom-width:2px}
+nav.main a:not([aria-current]),.toggle button:not([aria-pressed="true"]){border-image:none}
+.portrait-sm,.portrait{position:relative;background:url(../assets/night-3262-milkyway-pines.jpg) center / cover;padding:3px}
+.portrait{padding:6px}
+.portrait-sm i,.portrait i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#a3a3a3;font-style:normal}
+.intro h1,.story h1{font-weight:500;background:url(../assets/night-3262-milkyway-pines.jpg) center 35% / cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(.5) contrast(1.5)}
+.plates{max-width:none}
+.frame .num{padding-right:30px}
+</style>
+</head>
+<body>
+
+<div class="notes">
+<details>
+<summary>Design notes: Concept C2, Plates (design aesthetic). Click to open.</summary>
+<div class="body">
+<p><b>One-line idea.</b> The site as a photo book: paper-white pages, wide margins, four square plates with captions under them, and type that whispers so the photographs do the talking.</p>
+
+<h3>What drove it</h3>
+<blockquote>"i want the website to feel more like a photography portfolio showcasing different black and white nature photos." (justin-verbatim.md, line 29)</blockquote>
+<blockquote>"i don't feel any of my own vibes from it. i want this site to have more personality" (line 6); "fonts feel big and crowded" (line 5)</blockquote>
+<blockquote>"i like the modularity and the balance between the font sizes within each box" (line 27)</blockquote>
+<p>Reference: the printed monograph, specifically Michael Kenna's books and michaelkenna.com (square black-and-white plates, a lot of white, a short caption under each) and Aperture's photobook layouts, where the plate number and the caption are the only furniture. The plate caption line ("Plate 01, New Zealand") is borrowed straight from that tradition.</p>
+
+<h3>Type and rhythm</h3>
+<ul>
+<li>Google Sans at weight 300 for titles, very large; Newsreader light for sentences, italic for captions and small lines. Nav is 11px, tracked caps, four words with 34px between them: smaller and quieter than the live site.</li>
+<li>Off-white paper (#fbfbfa), near-black ink, one hairline gray. Margins scale with the viewport (6vw); the intro sits alone on the first screen.</li>
+<li>About uses a drop cap and a two-column colophon for "People I learn from." The portrait circle is the only circle on the page.</li>
+<li>The data story is set like a plate too: a thin-line chart, notes written on the chart in italic, a readout line in place of a tooltip box.</li>
+</ul>
+
+<h3>Photo plan</h3>
+<table>
+<tr><th>Slot</th><th>Frame</th><th>Why</th><th>Crop / focal point</th></tr>
+<tr><td>Plate 01 About</td><td>nz-harris-lake (New Zealand)</td><td>A trail running into a ringed alpine lake: the walker's view, the most "portfolio" frame of the set</td><td>object-position 42% 38%: snow ridge across the top, the trail kept at lower left, right-hand slope trimmed</td></tr>
+<tr><td>Plate 02 Work</td><td>co-vail-gore-range (Colorado)</td><td>Most of the frame is open sky over a white ridge: calm, a lot of room</td><td>50% 68%: the ridge in the lower third; the road, rocks and house cropped away</td></tr>
+<tr><td>Plate 03 Play</td><td>nz-limestone-hill, "stand-in for upstate NY"</td><td>Layered rock ledges under a cloud sky read like the Shawangunk ridge</td><td>50% 30%: the ledges and the sky; the meadow foreground cropped</td></tr>
+<tr><td>Plate 04 Studio</td><td>night-3262-milkyway-pines (Colorado, Nov 2022, 30s tripod exposure)</td><td>A day/night pairing: three daylight plates for the public rooms, one night plate for the private one. The Milky Way over black pines is the most "fine-art print" frame Justin has, and its caption carries the exposure like a monograph would</td><td>45% 40%: the Milky Way band through the upper half, pine tips along the bottom edge; contrast 1.18, brightness 1.08 to lift the star field without graying the blacks</td></tr>
+<tr><td>Home horizon strip</td><td>nz-queenstown-pano</td><td>Very wide, moody clouds: a closing band under the plates</td><td>55% 42%: lake and the Remarkables; the houses at both edges cropped</td></tr>
+<tr><td>About wide</td><td>co-vail-pond-couple</td><td>A personal frame, kept as landscape</td><td>21:8 at 50% 18%: valley and sky; the couple below the crop</td></tr>
+<tr><td>Work banner</td><td>nz-milford-sound</td><td>The V of the fiord gives the page a calm opening</td><td>52% 45%: both slopes and the cloud bank; breakwater cropped</td></tr>
+</table>
+<p><b>Treatment:</b> grayscale(1) contrast(1.12) brightness(.96): bright and clean like a silver print, no grain. Only a soft top gradient (42% black fading out by 38%) under the plate type. <b>Type on photo:</b> white, tiny tracked caps "Plate 01 / Who I am", the big word in light Google Sans, one italic line, a hairline arrow. <b>Motion:</b> the plates "breathe": every 6 seconds one plate slowly zooms to 106% over 6 seconds and settles back, a gentle version of the bento auto-expand (line 20). Off for reduced motion.</p>
+<p><b>Shot list:</b> (1) Park City, Jupiter Peak or the Wasatch crest after snow, square-croppable, sky in the top half; it can join as a fifth plate or swap with Gore Range. (2) Upstate NY, the Gunks escarpment from the Wallkill valley in late light, to retire the stand-in. (3) A second vertical with big sky like the Gore Range one, for About on phones. (4) A second night frame in square format (a ridge plus stars, like 3296) so the Studio plate can rotate. (5) Shoot or export everything at 3000px so the plates hold up on 2x screens.</p>
+
+<h3>Lines made of photos</h3>
+<p>Justin: "make all the lines out of photos that are almost all black or white rather than using a white pixel." Ink rules (nav and toggle underlines, the chart head, colophon and ledger tops, pager and button edges) are cut from the Queenstown dusk strip (black-nz-queenstown-pano); the hairlines between ledger rows and above the numbers are a snow-and-sky strip (white-nz-1125), which on off-white paper reads as a faint silver line with texture. Both portrait rings are the Milky Way frame. The two big headlines (home intro, data story) are type clipped to night-3262, so they read as black ink with stars in it: the strongest effect in the line lab, used only twice so it stays special. In the chart, the Qwen line is a night-sky stroke (night-3246), Claude and the gridlines are the Queenstown strip at reduced opacity, and the switch marker and readout hairline are photo too. The gaps between plates stay plain paper: in a photo book, white space is not a line.</p>
+<h3>What it trades away</h3>
+<p>Speed to the point. The intro takes the whole first screen, so on a phone the doors start below the fold. The light 300 weights need a real Google Sans load; with system fallbacks they look thinner and plainer. The data story favors calm over controls: one toggle, no range picker.</p>
+</div>
+</details>
+</div>
+
+<header class="mast">
+  <a class="name" href="#home"><span class="portrait-sm" aria-hidden="true"><i>portrait</i></span><span class="t">Justin Griffiths</span></a>
+  <nav class="main" aria-label="Main">
+    <a href="#about" data-nav="about">About</a>
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#story" data-nav="play">Play</a>
+    <a href="#home" data-nav="login" onclick="alert('Login opens Google sign-in, then the Studio. Not part of this concept.');return false;">Login</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="page" data-page="home">
+  <div class="intro">
+    <div class="eyebrow">New Paltz, New York</div>
+    <h1>I build agent systems for marketing teams.</h1>
+    <p>GM at Pedal, AI at Pearmill. Some of this site is work. Most of it is play.</p>
+  </div>
+  <div class="plates" id="plates">
+    <a class="plate" href="#about">
+      <div class="frame"><img src="../assets/nz-harris-lake.jpg" alt="Trail beside an alpine lake ringed by snowy rock" style="object-position:42% 38%">
+        <div class="t"><span class="num">Plate 01 / Who I am</span><span class="big">About</span><span class="small">Every lesson becomes a rule, and every rule gets a check.</span></div><span class="arrow" aria-hidden="true">&#8599;</span></div>
+      <div class="caption"><span>Plate 01</span><i>New Zealand</i></div>
+    </a>
+    <a class="plate" href="#work">
+      <div class="frame"><img src="../assets/co-vail-gore-range.jpg" alt="Open sky over the snowy Gore Range" style="object-position:50% 68%">
+        <div class="t"><span class="num">Plate 02 / What I do</span><span class="big">Work</span><span class="small">GM at Pedal, AI at Pearmill, and every role before that.</span></div><span class="arrow" aria-hidden="true">&#8599;</span></div>
+      <div class="caption"><span>Plate 02</span><i>Gore Range, Colorado</i></div>
+    </a>
+    <a class="plate" href="#story">
+      <div class="frame"><img src="../assets/nz-limestone-hill.jpg" alt="Layered rock ledges on a hill under cloud" style="object-position:50% 30%">
+        <div class="t"><span class="num">Plate 03 / Go play</span><span class="big">Play</span><span class="small">Live data, experiments and write-ups. Newest: Qwen rollout.</span></div><span class="arrow" aria-hidden="true">&#8599;</span></div>
+      <div class="caption"><span>Plate 03</span><i>Stand-in for upstate New York</i></div>
+    </a>
+    <a class="plate" href="#home" onclick="alert('Studio sits behind Login (Google). Not part of this concept.');return false;">
+      <div class="frame"><img src="../assets/night-3262-milkyway-pines.jpg" alt="Milky Way over pine silhouettes, Colorado at night" style="object-position:45% 40%;filter:grayscale(1) contrast(1.18) brightness(1.08)">
+        <div class="t"><span class="num">Plate 04 / Private</span><span class="big">Studio</span><span class="small">My design space, the cookbook and the fleet.</span></div><span class="arrow" aria-hidden="true">&#8599;</span></div>
+      <div class="caption"><span>Plate 04</span><i>Colorado, after dark. 30 seconds.</i></div>
+    </a>
+  </div>
+  <div class="horizon"><img src="../assets/nz-queenstown-pano.jpg" alt="Wide view over a lake and mountains under heavy cloud" loading="lazy"><p>Queenstown, New Zealand</p></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" data-page="about">
+  <div class="about">
+    <div class="portrait" role="img" aria-label="Portrait placeholder"><i>portrait</i></div>
+    <div>
+      <h1>Every lesson becomes a rule, and every rule gets a check.</h1>
+      <p class="first">Most of my work is building the agent systems that let a small team do a big team's job. I run Pedal day to day and lead AI at Pearmill, the growth agency behind it.</p>
+      <p>Outside client work I run a self-hosted research newsdesk on topics I want to understand better, and a private studio where I practice design one experiment at a time.</p>
+      <div class="colophon">
+        <h2>People I learn from</h2>
+        <ol><li>Ralph Ellison</li><li>Wendell Berry</li><li>Josh Doss</li><li>PolisPandit</li><li>Brian Balfour</li></ol>
+      </div>
+    </div>
+  </div>
+  <figure class="wide"><img src="../assets/co-vail-pond-couple.jpg" alt="Valley and aspen slopes above a still pond, Vail" loading="lazy"><div class="caption"><span>Vail, Colorado</span><i>The valley above the pond</i></div></figure>
+  <div class="pager"><a href="#home">Home</a><a href="#work">Next: Work</a></div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="page" data-page="work">
+  <div class="banner"><img src="../assets/nz-milford-sound.jpg" alt="V-shaped fiord under a large sky" style="object-position:52% 45%"></div>
+  <div class="work">
+    <h1>GM at Pedal. AI at Pearmill.</h1>
+    <p class="lede">Pedal Performance is an AI-native performance marketing agency for medical, DTC and growing businesses. Pearmill is the growth agency behind it, with $500M+ in ad spend managed.</p>
+    <div class="ledger">
+      <a href="https://pedal-performance.com" target="_blank" rel="noopener"><span class="n">01</span><b>Pedal Performance</b><span>General manager. AI-native performance marketing for medical, DTC and growing businesses.</span><span class="ar">&#8599;</span></a>
+      <a href="https://pearmill.com" target="_blank" rel="noopener"><span class="n">02</span><b>Pearmill</b><span>AI. The growth agency behind Pedal, $500M+ in ad spend managed.</span><span class="ar">&#8599;</span></a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span class="n">03</span><b>Resume</b><span>Every role, by company, in the words I used on LinkedIn.</span><span class="ar">&#8599;</span></a>
+    </div>
+    <div class="ask"><div><h2>Hiring, or have a project?</h2><p>I keep a few calls open each week for founders and marketing leads.</p></div><a href="https://cal.com/justin-griffiths" target="_blank" rel="noopener">Book a call</a></div>
+  </div>
+  <div class="pager"><a href="#about">About</a><a href="#story">Next: Play</a></div>
+</section>
+
+<!-- ================= DATA STORY ================= -->
+<section class="page" data-page="story">
+  <div class="story">
+    <div class="eyebrow"><a href="#story">Play</a> / Data story / Live, updated every 5 minutes</div>
+    <h1>Coding with agents is expensive, so I moved the boring parts to a free model.</h1>
+    <p class="lede">Two chores, sorting my inboxes and labeling GitHub issues, now run on qwen3-coder:30b on my own machine.</p>
+
+    <figure class="figure">
+      <div class="head"><h2 id="ftitle">Chores per day, by model</h2>
+        <div class="toggle" role="group" aria-label="Measure"><button aria-pressed="true" data-m="count">Counts</button><button aria-pressed="false" data-m="cost">Cost</button></div></div>
+      <div class="chart"><svg id="chart" viewBox="0 0 1000 380" role="img" aria-label="Line chart of daily chores on Qwen and Claude over 60 days"></svg></div>
+      <div class="readout" id="readout">Move across the chart to read a day.</div>
+      <div class="src"><span>Sample data, illustrative rows, not the live run log</span><span>Source: run log, counts and dollars only</span></div>
+    </figure>
+
+    <div class="numbers">
+      <div><b id="nQ">0</b><span>chores run on Qwen since the switch</span></div>
+      <div><b id="nD">$0</b><span>not spent on Claude</span></div>
+      <div><b>7.8s</b><span>median time per chore</span></div>
+    </div>
+
+    <div class="prose">
+      <div><h3>Background</h3><p>I hit session limits and spend caps, and I switch models, accounts and credit cards to keep working. A lot of what I spend on isn't client-facing. It's cleanup, QA, reminders and documentation.</p></div>
+      <div><h3>Where the numbers come from</h3><p>Counts, dollars and milliseconds from the run log. Never a message, sender or issue.</p>
+        <h3>What I'm still watching</h3><p>Whether Qwen's labels hold up against ground truth as the volume grows.</p></div>
+    </div>
+  </div>
+  <div class="pager"><a href="#home">Home</a><a href="#about">About</a></div>
+</section>
+</main>
+
+<footer>
+  <span class="talk">Want to talk shop?</span>
+  <span><a href="https://cal.com/justin-griffiths">Book a call</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/justincgriffiths">GitHub</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/">LinkedIn</a></span>
+</footer>
+
+<script>
+const ROWS=(()=>{let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;const out=[];const end=new Date(2026,11,4);
+  for(let i=59;i>=0;i--){const d=new Date(end);d.setDate(end.getDate()-i);const day=59-i;const base=34+Math.round(r()*12);
+    let q=0,c=base;if(day>=24){const ramp=Math.min(1,(day-24)/6);q=Math.round(base*ramp*0.9);c=base-q;}
+    out.push({date:d.toISOString().slice(0,10),qwen:q,claude:c,claude_usd:+(c*0.058).toFixed(2),saved_usd:+(q*0.058).toFixed(2)});}
+  return out;})();
+const NAV_OF={home:'',about:'about',work:'work',story:'play'};
+function show(){const id=(location.hash||'#home').slice(1);const pg=document.querySelector('[data-page="'+id+'"]')?id:'home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.dataset.page===pg));
+  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===NAV_OF[pg])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  scrollTo(0,0);if(pg==='story')draw();}
+addEventListener('hashchange',show);
+
+/* breathing plates: one at a time, every 6s */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ps=[...document.querySelectorAll('.plate')];let i=0;
+  setInterval(()=>{ps.forEach(p=>p.classList.remove('breathe'));ps[i%ps.length].classList.add('breathe');i++;},6000);})();
+
+const after=ROWS.filter(r=>r.qwen>0);
+document.getElementById('nQ').textContent=after.reduce((a,r)=>a+r.qwen,0).toLocaleString();
+document.getElementById('nD').textContent='$'+after.reduce((a,r)=>a+r.saved_usd,0).toFixed(0);
+
+let mode='count';
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+const fmtD=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});
+const DEFS='<defs><pattern id="bkp" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="../assets/lines/black-night-3246-valley-glow.jpg" width="2400" height="24"/></pattern><pattern id="gyp" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="../assets/lines/black-nz-queenstown-pano.jpg" width="2400" height="24"/></pattern></defs>';
+function draw(){const svg=document.getElementById('chart');const nw=svg.parentNode.clientWidth<600;const W=nw?460:1000,H=nw?360:380,L=10,R=nw?70:130,T=nw?52:30,B=40;svg.setAttribute('viewBox','0 0 '+W+' '+H);const d=ROWS;
+  const A=mode==='count'?r=>r.qwen:r=>r.saved_usd, C=mode==='count'?r=>r.claude:r=>r.claude_usd;
+  document.getElementById('ftitle').textContent=mode==='count'?'Chores per day, by model':'Dollars per day: saved by Qwen, spent on Claude';
+  const mx=Math.max(...d.map(r=>Math.max(A(r),C(r))))*1.12;const x=i=>L+i/(d.length-1)*(W-L-R);const y=v=>T+(1-v/mx)*(H-T-B);
+  const path=f=>d.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(f(r)).toFixed(1)).join('');
+  let g=DEFS;[0,.5,1].forEach(t=>{const v=mx/1.12*t;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="url(#gyp)" stroke-opacity=".18"/><text x="${W-R+10}" y="${y(v)+4}" font-family="system-ui" font-size="11" fill="#8a8a8a">${mode==='cost'?'$'+v.toFixed(2):Math.round(v)}</text>`;});
+  (nw?[0,30,59]:[0,15,30,45,59]).forEach(i=>g+=`<text x="${x(i)}" y="${H-12}" font-family="system-ui" font-size="11" fill="#8a8a8a" text-anchor="${i===59?'end':i===0?'start':'middle'}">${new Date(d[i].date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</text>`);
+  const sw=d.findIndex(r=>r.qwen>0);
+  g+=`<line x1="${x(sw)}" x2="${x(sw)}" y1="${T-10}" y2="${H-B}" stroke="url(#bkp)" stroke-width="1.25"/>`;
+  g+=`<text x="${x(sw)+8}" y="${T}" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="17" fill="#141414">${nw?fmtD(d[sw].date)+': the switch':fmtD(d[sw].date)+': the boring parts move to Qwen'}</text>`;
+  g+=`<path d="${path(C)}" fill="none" stroke="url(#gyp)" stroke-opacity=".5" stroke-width="1.5"/>`;
+  g+=`<path d="${path(A)}" fill="none" stroke="url(#bkp)" stroke-width="2.75"/>`;
+  const last=d.at(-1);
+  g+=`<text x="${x(59)+8}" y="${y(A(last))+5}" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="16">Qwen${mode==='cost'?', saved':''}</text>`;
+  g+=`<text x="${x(59)+8}" y="${y(C(last))+5}" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="16" fill="#6a6a6a">Claude${mode==='cost'?', spent':''}</text>`;
+  g+=`<text x="${x(2)}" y="${y(Math.max(...d.slice(0,sw).map(C)))+44}" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="15" fill="#6a6a6a">Every chore on paid Claude calls</text>`;
+  g+=`<line id="hair" y1="${T}" y2="${H-B}" stroke="url(#bkp)" stroke-width="1" opacity="0"/><rect id="hit" x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent"/>`;
+  svg.innerHTML=g;const hit=svg.querySelector('#hit'),hair=svg.querySelector('#hair'),ro=document.getElementById('readout');
+  const at=e=>{const rc=svg.getBoundingClientRect();const sx=(e.clientX-rc.left)/rc.width*W;let i=Math.round((sx-L)/(W-L-R)*(d.length-1));i=Math.max(0,Math.min(59,i));const r=d[i];
+    hair.setAttribute('x1',x(i));hair.setAttribute('x2',x(i));hair.setAttribute('opacity',1);
+    ro.textContent=`${fmtD(r.date)}: ${r.qwen} chores on Qwen (saved $${r.saved_usd.toFixed(2)}), ${r.claude} on Claude ($${r.claude_usd.toFixed(2)} spent).`;};
+  hit.onpointermove=at;hit.onpointerdown=at;hit.onpointerleave=()=>hair.setAttribute('opacity',0);}
+show();
+addEventListener('resize',()=>{if(document.querySelector('.page.on[data-page="story"]'))draw();});
+</script>
+</body>
+</html>

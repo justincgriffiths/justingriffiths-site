@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Justin Griffiths | Concept B3: Contact sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--fg:#ececec;--mid:#9a9a9a;--dim:#5e5e5e;--line:#2b2b2b;--hi:#fff;
+--sans:"Google Sans","Google Sans Flex","Product Sans",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:19px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--hi);outline-offset:3px}
+.edge{font:400 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.wrap{max-width:1380px;margin:0 auto;padding:0 18px}
+@media(min-width:820px){.wrap{padding:0 40px}}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;position:sticky;top:0;background:rgba(10,10,10,.94);z-index:40;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.brand i{width:22px;height:22px;border-radius:50%;background:#3a3a3a;display:block}
+nav{display:flex;gap:20px}
+nav a{font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--mid);padding:8px 0}
+nav a[aria-current=page]{color:var(--hi);box-shadow:inset 0 -1px 0 var(--hi)}
+@media(min-width:820px){nav{gap:34px}}
+.page{display:none}.page.on{display:block}
+/* home sheet */
+.sheetHead{display:flex;justify-content:space-between;gap:10px;padding:22px 0 10px;flex-wrap:wrap}
+.hero{padding:clamp(26px,5vw,70px) 0 clamp(26px,4vw,50px);display:grid;gap:22px}
+@media(min-width:900px){.hero{grid-template-columns:auto 1fr;gap:44px;align-items:center}}
+.portrait{width:84px;height:84px;border-radius:50%;background:#2a2a2a;display:grid;place-items:center;font:500 9px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mid)}
+.hero h1{font:400 clamp(30px,4.6vw,62px)/1.05 var(--serif);letter-spacing:-.015em;max-width:15em}
+.hero p{font:italic 400 clamp(17px,1.8vw,21px)/1.5 var(--serif);color:var(--mid);margin-top:14px;max-width:32em}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:18px 8px;padding:0 0 10px}
+@media(min-width:900px){.strip{grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}}
+.frame{display:block;text-decoration:none;color:var(--fg);transition:opacity .35s}
+.frame .e{display:flex;justify-content:space-between;padding:0 2px 6px}
+.frame .box{position:relative;aspect-ratio:1;overflow:hidden;background:#161616}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.22) brightness(.88);transition:transform 1.4s cubic-bezier(.2,.5,.2,1),filter .4s}
+.frame .box::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.1) 52%,rgba(0,0,0,0)),linear-gradient(to bottom,rgba(0,0,0,.5),transparent 24%)}
+.frame .tag{position:absolute;left:11px;top:10px;z-index:3;font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:8px}
+.frame .tag b{font-weight:500;color:var(--mid)}
+.frame .arr{position:absolute;right:11px;top:6px;z-index:3;font:300 20px var(--sans);transition:transform .3s}
+.frame .txt{position:absolute;left:11px;right:11px;bottom:11px;z-index:3}
+.frame .w{display:block;font:500 clamp(22px,3vw,40px)/1 var(--sans);letter-spacing:.02em;text-transform:uppercase}
+.frame .l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 12.5px/1.3 var(--serif);color:#ddd;margin-top:6px}
+@media(min-width:560px){.frame .l{font-size:14.5px}}
+/* crop marks on select */
+.frame .box i{position:absolute;width:16px;height:16px;border:0 solid var(--hi);z-index:4;opacity:0;transition:opacity .25s,transform .25s}
+.frame .box i:nth-of-type(1){left:7px;top:7px;border-left-width:1px;border-top-width:1px}
+.frame .box i:nth-of-type(2){right:7px;top:7px;border-right-width:1px;border-top-width:1px}
+.frame .box i:nth-of-type(3){left:7px;bottom:7px;border-left-width:1px;border-bottom-width:1px}
+.frame .box i:nth-of-type(4){right:7px;bottom:7px;border-right-width:1px;border-bottom-width:1px}
+.strip:hover .frame{opacity:.45}.strip .frame:hover,.strip .frame:focus-visible{opacity:1}
+.frame:hover i,.frame:focus-visible i{opacity:1}
+.frame:hover img,.frame:focus-visible img{transform:scale(1.05)}
+.frame:hover .arr{transform:translate(3px,-3px)}
+.plan{display:none;position:absolute;left:6px;right:6px;top:40%;z-index:6;background:#fff;color:#000;font:500 10px/1.3 var(--sans);padding:5px 7px}
+body.plan .plan{display:block}
+.foot{display:flex;flex-wrap:wrap;gap:16px 36px;justify-content:space-between;align-items:baseline;padding:34px 0 60px}
+.foot b{font:500 22px var(--sans)}
+.lnk{font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--fg);padding-bottom:3px;margin-right:22px;background:none;border-top:0;border-left:0;border-right:0;color:var(--fg);cursor:pointer}
+/* story */
+.sHead{padding:clamp(26px,5vw,64px) 0 10px}
+.sHead .edge{margin-bottom:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--mid);padding:2px 7px;color:var(--mid)}
+.sHead h1{font:500 clamp(26px,4.2vw,56px)/1.08 var(--sans);letter-spacing:-.01em;max-width:19em}
+.sHead p{font:italic 400 clamp(17px,2vw,22px) var(--serif);color:var(--mid);margin-top:14px;max-width:32em}
+.scrolly{display:grid;gap:0;position:relative}
+@media(min-width:900px){.scrolly{grid-template-columns:7fr 4fr;gap:50px}}
+.stage{position:sticky;top:57px;height:46vh;background:var(--bg);z-index:10;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+@media(min-width:900px){.stage{height:calc(100vh - 57px);border:0;padding-top:20px}}
+.stage .ttl{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:8px 0 2px;display:flex;justify-content:space-between}
+.stage .ttl span:last-child{color:var(--dim)}
+#sc{flex:1;min-height:0}
+#sc svg{display:block}
+svg text{font-family:var(--sans);fill:var(--mid)}
+.steps{padding-bottom:30vh}
+.step{min-height:68vh;display:flex;align-items:center;padding:20px 0;opacity:.32;transition:opacity .4s}
+@media(min-width:900px){.step{min-height:80vh}}
+.step.on{opacity:1}
+.step .card{border-left:1px solid var(--hi);padding:2px 0 2px 18px}
+.step h2{font:500 clamp(22px,2.4vw,32px)/1.1 var(--sans);margin:8px 0 10px}
+.step p{font-size:clamp(18px,1.6vw,20px);color:#ccc;max-width:24em}
+.step .big{font:500 clamp(38px,6vw,76px)/1 var(--sans);color:var(--hi);display:block;margin-top:14px}
+.small3{display:grid;gap:26px;padding:50px 0 30px;border-top:1px solid var(--line)}
+@media(min-width:820px){.small3{grid-template-columns:repeat(3,1fr);gap:34px}}
+.small3 h3{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.small3 .n{font:500 34px var(--sans);display:block}
+.method{display:grid;gap:26px;padding:20px 0 70px}
+@media(min-width:820px){.method{grid-template-columns:1fr 1fr;gap:60px}}
+.method h2{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;color:var(--mid)}
+/* studio */
+.gate{max-width:560px;padding:clamp(40px,10vw,120px) 0}
+.gate h1{font:500 clamp(30px,4vw,52px)/1.08 var(--sans);margin:14px 0}
+.gate p{font:italic 400 21px/1.5 var(--serif);color:var(--mid)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:26px;background:var(--hi);color:#000;border:0;font:500 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.room{display:none}.signed .room{display:block}.signed .gate{display:none}
+.lab{display:grid;gap:26px;padding:20px 0 40px}
+@media(min-width:900px){.lab{grid-template-columns:7fr 4fr;gap:50px}}
+.print{position:relative;aspect-ratio:4/3;overflow:hidden;background:#111}
+.print img{width:100%;height:100%;object-fit:cover}
+.print .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#000 130%);opacity:0}
+.print .gr{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.ctl{display:grid;gap:4px}
+.ctl label{display:grid;grid-template-columns:90px 1fr 42px;align-items:center;gap:10px;font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;min-height:44px}
+.ctl output{color:var(--mid);text-align:right;font-weight:400}
+input[type=range]{width:100%;accent-color:#fff;background:transparent}
+code{display:block;font:400 12px/1.5 ui-monospace,Menlo,monospace;color:var(--mid);border:1px solid var(--line);padding:10px;margin:14px 0 8px;word-break:break-all}
+.ramp{display:grid;grid-template-columns:repeat(6,1fr);margin-top:20px}
+.ramp div{height:56px;display:flex;align-items:flex-end;padding:4px 6px;font:400 9.5px var(--sans);letter-spacing:.08em}
+.rooms a{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;font:500 20px var(--sans)}
+.rooms a span{font:italic 400 15px var(--serif);color:var(--mid);display:block}
+/* notes */
+.notes{border-top:1px solid var(--line);margin-top:40px;font:15px/1.5 var(--serif);color:#cfcfcf}
+.notes summary{cursor:pointer;font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:18px 0;color:var(--fg)}
+.notes .in{display:grid;gap:18px;max-width:880px;padding-bottom:60px}
+.notes h4{font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);margin-bottom:4px}
+.notes blockquote{border-left:1px solid var(--hi);padding-left:12px;color:var(--mid);margin:4px 0}
+.notes table{border-collapse:collapse;font:12.5px/1.4 var(--sans);width:100%}
+.notes td,.notes th{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+.notes label{display:flex;gap:8px;align-items:center;font:500 13px var(--sans);min-height:44px;color:var(--fg)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><header>
+  <a class="brand" href="#home"><i role="img" aria-label="portrait"></i>Justin Griffiths</a>
+  <nav aria-label="Main"><a href="#about" data-p="about">About</a><a href="#work" data-p="work">Work</a><a href="#play" data-p="story">Play</a><a href="#login" data-p="login">Login</a></nav>
+</header></div>
+
+<!-- HOME -->
+<section class="page on" id="home"><div class="wrap">
+  <div class="sheetHead edge"><span>Roll 01</span><span>Contact sheet, frames 1 to 4</span><span>New Paltz, NY</span></div>
+  <div class="hero">
+    <div class="portrait" role="img" aria-label="portrait placeholder">portrait</div>
+    <div><h1>I build agent systems for marketing teams.</h1><p>GM at Pedal, AI at Pearmill, based in New Paltz, NY. Some of this site is work. Most of it is play.</p></div>
+  </div>
+  <div class="strip">
+    <a class="frame" href="#about"><div class="e edge"><span>&#9656; 1</span><span>1A</span></div><div class="box"><img src="../assets/nz-lake-mackenzie.jpg" alt="" style="object-position:62% 38%"><i></i><i></i><i></i><i></i><span class="tag"><b>01</b> Who I am</span><span class="arr">&#8599;</span><span class="txt"><span class="w">About</span><span class="l">Every lesson becomes a rule, and every rule gets a check.</span></span><span class="plan">nz-lake-mackenzie &middot; New Zealand &middot; 62% 38%</span></div></a>
+    <a class="frame" href="#work"><div class="e edge"><span>&#9656; 2</span><span>2A</span></div><div class="box"><img src="../assets/co-vail-gore-range.jpg" alt="" style="object-position:50% 46%"><i></i><i></i><i></i><i></i><span class="tag"><b>02</b> What I do</span><span class="arr">&#8599;</span><span class="txt"><span class="w">Work</span><span class="l">GM at Pedal, AI at Pearmill, and every role before that.</span></span><span class="plan">co-vail-gore-range &middot; Colorado &middot; 50% 46%</span></div></a>
+    <a class="frame" href="#story"><div class="e edge"><span>&#9656; 3</span><span>3A</span></div><div class="box"><img src="../assets/nz-1156.jpg" alt="" style="object-position:48% 0"><i></i><i></i><i></i><i></i><span class="tag"><b>03</b> Live data</span><span class="arr">&#8599;</span><span class="txt"><span class="w">Play</span><span class="l">Live data, experiments and write-ups. Newest: Qwen rollout.</span></span><span class="plan">nz-1156 &middot; stand-in for upstate NY &middot; 48% 0</span></div></a>
+    <a class="frame" href="#login"><div class="e edge"><span>&#9656; 4</span><span>4A</span></div><div class="box"><img src="../assets/night-3246-valley-glow.jpg" alt="" style="object-position:66% 50%"><i></i><i></i><i></i><i></i><span class="tag"><b>04</b> Private</span><span class="arr">&#8599;</span><span class="txt"><span class="w">Studio</span><span class="l">My private design space, the cookbook and the fleet.</span></span><span class="plan">night-3246-valley-glow &middot; Colorado, night &middot; 66% 50%</span></div></a>
+  </div>
+  <div class="foot"><b>Want to talk shop?</b><div><a class="lnk" href="#home" onclick="alert('Prototype: opens cal.com/justin-griffiths in a new tab');return false">Book a call</a><a class="lnk" href="#home">GitHub</a><a class="lnk" href="#home">LinkedIn</a></div></div>
+</div></section>
+
+<!-- stubs -->
+<section class="page" id="about"><div class="wrap"><div class="sHead"><div class="edge"><span>Frame 1A</span></div><h1>Every lesson becomes a rule, and every rule gets a check.</h1><p>Most of my work is building the agent systems that let a small team do a big team's job. Outside client work I run a self-hosted research newsdesk on topics I want to understand better. People I learn from: Ralph Ellison, Wendell Berry, Josh Doss, PolisPandit, Brian Balfour.</p></div><p class="edge" style="padding:30px 0 60px">Prototype: About is drawn in concept 2.</p></div></section>
+<section class="page" id="work"><div class="wrap"><div class="sHead"><div class="edge"><span>Frame 2A</span></div><h1>GM at Pedal. AI at Pearmill.</h1><p>Pedal Performance is an AI-native performance marketing agency for medical, DTC and growing businesses. Pearmill is the growth agency behind it, with $500M+ in ad spend managed.</p></div><p class="edge" style="padding:30px 0 60px">Prototype: Work is drawn in concept 2.</p></div></section>
+
+<!-- DATA STORY -->
+<section class="page" id="story"><div class="wrap">
+  <div class="sHead"><div class="edge"><span>Frame 3A</span><span>Play / Data story</span><span class="chip">Sample data</span></div>
+    <h1>Coding with agents is expensive, so I moved the boring parts to a free model.</h1>
+    <p>Two chores, sorting my inboxes and labeling GitHub issues, now run on qwen3-coder:30b on my own machine. Live, updated every 5 minutes.</p></div>
+  <div class="scrolly">
+    <div class="stage"><div class="ttl"><span>Chores per day, by model</span><span id="stepno">1 of 4</span></div><div id="sc"></div></div>
+    <div class="steps">
+      <article class="step on" data-s="0"><div class="card"><span class="edge">Before</span><h2>Every chore went to Claude.</h2><p>About 49 a day, all paid, all on the same model. Most of it was cleanup, QA, reminders and documentation.</p></div></article>
+      <article class="step" data-s="1"><div class="card"><span class="edge">Nov 15</span><h2>The switch.</h2><p>Sorting my inboxes and labeling GitHub issues moved to qwen3-coder:30b, running on my own machine.</p></div></article>
+      <article class="step" data-s="2"><div class="card"><span class="edge">Nine days later</span><h2>Qwen carries the volume.</h2><p>Claude is down to about ten chores a day. Qwen runs the rest, for nothing per run.</p></div></article>
+      <article class="step" data-s="3"><div class="card"><span class="edge">What it saved</span><h2>The shaded gap is work not paid for.</h2><p>Chores Claude would have taken at the old pace.</p><span class="big" id="big">0</span><p style="margin-top:6px">chores on Qwen since the switch, about <span id="big2">$0</span> not spent.</p></div></article>
+    </div>
+  </div>
+  <div class="small3" id="sm"></div>
+  <div class="method">
+    <div><h2>Background</h2><p>I hit session limits and spend caps, and I switch models, accounts and credit cards to keep working. A lot of what I spend on isn't client-facing. It's cleanup, QA, reminders and documentation.</p></div>
+    <div><h2>Where the numbers come from</h2><p>Counts, dollars and milliseconds from the run log. Never a message, sender or issue.</p><p style="margin-top:14px"><a class="lnk" id="csv" download="qwen-sample.csv" href="#story">Download CSV</a><a class="lnk" href="#story" style="border-color:var(--dim)" onclick="return false">Still watching: label accuracy</a></p></div>
+  </div>
+</div></section>
+
+<!-- LOGIN / STUDIO -->
+<section class="page" id="login" ><div class="wrap" id="lw">
+  <div class="gate"><div class="edge">Frame 4A &middot; Private</div><h1>The Studio is private.</h1><p>It's where I keep the family cookbook, the live fleet views and my design practice. Log in with Google.</p><button class="btn" id="go">Continue with Google</button><p class="edge" style="margin-top:20px">Prototype: no real sign-in.</p></div>
+  <div class="room">
+    <div class="sHead"><div class="edge"><span>studio.justingriffiths.com</span><span>Sketchbook</span></div><h1>This page changes every week.</h1><p>One experiment at a time: a type pairing, a chart style, a new nav. If it works here, it graduates to Play or to Pedal. This week: the darkroom.</p></div>
+    <div class="lab">
+      <div class="print"><img id="pimg" src="../assets/night-3282-lit-spruce-meteor.jpg" alt="" style="object-position:50% 50%"><div class="vig" id="pvig"></div><div class="gr" id="pgr"></div></div>
+      <div>
+        <div class="ctl">
+          <label>Contrast<input type="range" id="c" min="80" max="160" value="122"><output id="co"></output></label>
+          <label>Brightness<input type="range" id="b" min="60" max="130" value="88"><output id="bo"></output></label>
+          <label>Grain<input type="range" id="g" min="0" max="100" value="30"><output id="go2"></output></label>
+          <label>Vignette<input type="range" id="v" min="0" max="100" value="25"><output id="vo"></output></label>
+        </div>
+        <code id="css"></code><button class="lnk" id="cp">Copy CSS</button>
+        <div class="ramp" id="ramp"></div>
+      </div>
+    </div>
+    <div class="rooms" style="border-bottom:1px solid var(--line);margin-bottom:20px"><a href="#login">Fleet<span>What the agents are doing right now</span></a><a href="#login">Cookbook<span>Family recipes</span></a></div>
+    <p><button class="lnk" id="lo">Log out</button></p>
+  </div>
+</div></section>
+
+<div class="wrap">
+<details class="notes"><summary>Design notes</summary><div class="in">
+<div><h4>The idea</h4><p><b>The site is a contact sheet.</b> A roll of film, proofed: frames numbered in edge print, a picture to pick, crop marks when you do. The four doors sit in one strip across on a desktop (still four equal squares, in a row) and fold to 2x2 on a phone. Play tells its data story the way a long photo essay does: one sticky picture, and the words walk you through it.</p></div>
+<div><h4>What drove it</h4>
+<blockquote>"i want the website to feel more like a photography portfolio showcasing different black and white nature photos." (justin-verbatim.md, line 29)</blockquote>
+<blockquote>"i love dataisbeautiful.com, and that doesn't work on a single page." (line 4)</blockquote>
+<blockquote>"i need a space to practice design." (line 6; the Studio sketchbook is a darkroom you can adjust live)</blockquote>
+<p>Real sources: <b>Magnum Contact Sheets</b>, ed. Kristen Lubben (Thames and Hudson, 2011), photographers' proof sheets with the frame picked out; the numbered edge print on 35mm film; <b>The Pudding</b> (pudding.cool) and the scrollytelling form used in data journalism, one fixed graphic with text steps that change it; and <b>Sebastiao Salgado</b>'s large-format black-and-white nature work (<i>Genesis</i>, Taschen, 2013) for the contrast and weight of the images. Nothing is copied: edge numbers, selection marks and the stepped chart are the borrowed ideas.</p></div>
+<div><h4>Photo plan</h4>
+<label><input type="checkbox" id="pl"> Show the photo plan on the page</label>
+<table><tr><th>Slot</th><th>Frame</th><th>Crop</th><th>Why</th></tr>
+<tr><td>01 About</td><td>nz-lake-mackenzie</td><td>62% 38%</td><td>Strongest skyline: snow peak over mirror water. Foreground shrub trimmed.</td></tr>
+<tr><td>02 Work</td><td>co-vail-gore-range (Colorado)</td><td>50% 46%</td><td>Real Gore Range ridge; sky above carries the word.</td></tr>
+<tr><td>03 Play</td><td>nz-1156 (stand-in for upstate NY)</td><td>48% 0</td><td>High-contrast falling water; the walkers on the bridge stay tiny.</td></tr>
+<tr><td>04 Studio</td><td>night-3246-valley-glow (Colorado, night)</td><td>66% 50%</td><td>The only night frame in the strip, so the private door is the one that is dark. V-shaped valley with a glowing horizon: the best skyline of the night set.</td></tr>
+<tr><td>Sketchbook print</td><td>night-3282-lit-spruce-meteor</td><td>50% 50%</td><td>Full tonal range in one frame (lit spruce, black sky, a meteor streak) makes it the right test print for the darkroom sliders.</td></tr></table>
+<p><b>Treatment:</b> grayscale(1) contrast(1.22) brightness(.88): the darkest of the three concepts, closer to a printed proof. Bottom scrim (82% black) so the big uppercase word reads, soft top scrim for the number. <b>Type:</b> tiny edge print above each frame (frame number left, "1A" right), number and label inside top left, big uppercase word and one line at the bottom, arrow top right. <b>Motion:</b> on hover or keyboard focus the other three frames dim to 45%, white crop marks appear at the corners, and the picture creeps in 5% over 1.4s. Reduced-motion removes all of it.</p>
+<p><b>Shot list:</b> a second Colorado ridge to sit beside Gore Range in a four-up; upstate NY: Shawangunk cliff edge at low sun; Park City: a dark pine ridge; more night frames from the same Nov 2022 roll (3262 milkyway-pines, 3296 snow-ridge-glow) so the Studio can run a night-only contact sheet of its own; a run of 6 to 8 frames in one place so a story can have a real contact sheet of its own; one near-black night frame for the login gate (3258 milkyway-treeline fits).</p></div>
+<div><h4>What it trades away</h4><p>Warmth and approachability: black walls with uppercase words read serious and a little cold for a visitor who came to hire. The 4-across strip makes each frame smaller than a 2x2 would on a laptop. Scrollytelling hides the chart controls that concept 1 gives you (no toggles, no range), trading explore for narrate. The darkroom is a toy; it has no save.</p></div>
+</div></details>
+</div>
+
+<script>
+const ROWS=[["2026-11-06",48,0],["2026-11-07",42,0],["2026-11-08",50,0],["2026-11-09",58,0],["2026-11-10",39,0],["2026-11-11",40,0],["2026-11-12",55,0],["2026-11-13",41,0],["2026-11-14",49,0],["2026-11-15",9,22],["2026-11-16",12,20],["2026-11-17",9,28],["2026-11-18",12,37],["2026-11-19",9,35],["2026-11-20",6,45],["2026-11-21",14,49],["2026-11-22",12,56],["2026-11-23",7,66],["2026-11-24",8,71],["2026-11-25",11,60],["2026-11-26",7,65],["2026-11-27",13,58],["2026-11-28",13,72],["2026-11-29",10,73],["2026-11-30",9,63],["2026-12-01",14,60],["2026-12-02",13,74],["2026-12-03",7,64],["2026-12-04",8,76],["2026-12-05",13,66]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PAGES=['home','about','work','story','login'];
+function route(){let h=(location.hash||'#home').slice(1);if(h==='play')h='story';if(!PAGES.includes(h))h='home';
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id===h));
+  $$('[data-p]').forEach(a=>a.getAttribute('data-p')===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);if(h==='story')setTimeout(()=>{drawMain();drawSmall();io()},30);}
+addEventListener('hashchange',route);
+$('#pl').onchange=e=>document.body.classList.toggle('plan',e.target.checked);
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const P=.043,n=ROWS.length,SW=ROWS.findIndex(r=>r[2]>0);
+const base=ROWS.slice(0,SW).reduce((a,r)=>a+r[1],0)/SW;
+const tot=ROWS.slice(SW).reduce((a,r)=>a+r[2],0);
+$('#big').textContent=tot.toLocaleString();$('#big2').textContent='$'+Math.round(tot*P);
+let step=0,G={};
+const reveal=[SW-.5,SW+3.5,n-1,n-1];
+function drawMain(){
+  const el=$('#sc'),W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+  const m={l:32,r:W<520?52:70,t:14,b:24},iw=W-m.l-m.r,ih=H-m.t-m.b,top=80,X=i=>m.l+i/(n-1)*iw,Y=v=>m.t+ih-v/top*ih;
+  const line=k=>ROWS.map((r,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(r[k]).toFixed(1)).join('');
+  const area='M'+ROWS.slice(SW).map((r,i)=>X(SW+i).toFixed(1)+' '+Y(base).toFixed(1)).join('L')+'L'+ROWS.slice(SW).map((r,i)=>X(n-1-i).toFixed(1)+' '+Y(ROWS[n-1-i][1]).toFixed(1)).join('L')+'Z';
+  let o=`<svg width="${W}" height="${H}" role="img" aria-label="Line chart of chores per day by model. Sample data.">`;
+  [0,20,40,60,80].forEach(v=>o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262626"/><text x="${m.l-6}" y="${Y(v)+3.5}" text-anchor="end" font-size="10.5">${v}</text>`);
+  for(let i=0;i<n;i+=(W<520?10:5))o+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="10.5">${fmt(ROWS[i][0])}</text>`;
+  o+=`<defs><clipPath id="cp"><rect id="cr" x="${m.l-2}" y="0" width="0" height="${H}" style="transition:width 1s cubic-bezier(.3,.6,.2,1)"/></clipPath></defs>`;
+  o+=`<g clip-path="url(#cp)"><path id="shade" d="${area}" fill="#fff" style="opacity:0;transition:opacity .8s"/><path d="${line(1)}" fill="none" stroke="#9a9a9a" stroke-width="2.2"/><path d="${line(2)}" fill="none" stroke="#fff" stroke-width="2.6"/></g>`;
+  o+=`<g id="a1" style="opacity:0;transition:opacity .6s"><line x1="${X(SW)}" x2="${X(SW)}" y1="${m.t}" y2="${m.t+ih}" stroke="#fff" stroke-dasharray="3 4"/><text x="${X(SW)+6}" y="${m.t+11}" font-size="11" style="fill:#fff;font-weight:500">${fmt(ROWS[SW][0])}: switch</text></g>`;
+  o+=`<g id="a3" style="opacity:0;transition:opacity .6s"><line x1="${m.l}" x2="${W-m.r}" y1="${Y(base)}" y2="${Y(base)}" stroke="#9a9a9a" stroke-dasharray="2 4"/><text x="${m.l+4}" y="${Y(base)-5}" font-size="10.5">old pace, ${Math.round(base)} a day</text></g>`;
+  o+=`<text x="${X(1)}" y="${Y(72)}" font-size="12" style="fill:#c8c8c8;font-weight:500">Claude, paid</text>`;
+  o+=`<g id="a2" style="opacity:0;transition:opacity .6s"><text x="${X(n-1)+6}" y="${Y(ROWS[n-1][2])+4}" font-size="12" style="fill:#fff;font-weight:500">Qwen</text><text x="${X(n-1)+6}" y="${Y(ROWS[n-1][1])+4}" font-size="12" style="fill:#c8c8c8">Claude</text></g>`;
+  el.innerHTML=o+'</svg>';G={X,m,W};setStep(step,true);
+}
+function setStep(s,now){step=s;$('#stepno').textContent=(s+1)+' of 4';
+  $$('.step').forEach(x=>x.classList.toggle('on',+x.dataset.s===s));
+  const cr=$('#cr');if(!cr)return;const w=Math.max(0,G.X(reveal[s])-G.m.l+2);
+  if(now)cr.style.transition='none';cr.setAttribute('width',w);if(now)requestAnimationFrame(()=>cr.style.transition='width 1s cubic-bezier(.3,.6,.2,1)');
+  $('#a1').style.opacity=s>=1?1:0;$('#a2').style.opacity=s>=2?1:0;$('#a3').style.opacity=s>=3?1:0;$('#shade').style.opacity=s>=3?.16:0;}
+let obs;function io(){if(obs)obs.disconnect();
+  obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.s)}),{rootMargin:'-42% 0px -42% 0px'});
+  $$('.step').forEach(s=>obs.observe(s));}
+$$('.step').forEach(s=>s.onclick=()=>setStep(+s.dataset.s));
+addEventListener('resize',()=>{if($('#story').classList.contains('on'))drawMain()});
+/* small multiples */
+function drawSmall(){const el=$('#sm');if(!el.clientWidth)return;
+ let cum=0;const cs=ROWS.map(r=>cum+=r[2]*P);
+ const defs=[['Qwen chores per day',ROWS.map(r=>r[2]),'#fff',v=>Math.round(v)+' on the last day',ROWS[n-1][2]],['Claude chores per day',ROWS.map(r=>r[1]),'#9a9a9a',v=>Math.round(v)+' on the last day',ROWS[n-1][1]],['Dollars not spent, running total',cs,'#fff',v=>'$'+v.toFixed(0)+' so far',cs[n-1]]];
+ el.innerHTML=defs.map((d,k)=>`<div><h3>${d[0]}</h3><span class="n">${d[3](d[4])}</span><div id="m${k}"></div></div>`).join('');
+ defs.forEach((d,k)=>{const b=$('#m'+k),W=b.clientWidth,H=72,mx=Math.max(...d[1]);let p='';d[1].forEach((v,i)=>p+=(i?'L':'M')+(i/(n-1)*W).toFixed(1)+' '+(H-4-v/mx*(H-10)).toFixed(1));
+  b.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="${d[0]}, sample data"><path d="${p}L${W} ${H}L0 ${H}Z" fill="${d[2]}" opacity=".12"/><path d="${p}" fill="none" stroke="${d[2]}" stroke-width="1.8"/></svg>`});}
+addEventListener('resize',()=>{if($('#story').classList.contains('on'))drawSmall()});
+$('#csv').href=URL.createObjectURL(new Blob(['date,claude_chores,qwen_chores\n'+ROWS.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));
+$('#csv').onclick=e=>e.stopPropagation();
+/* studio */
+$('#go').onclick=()=>$('#lw').classList.add('signed');$('#lo').onclick=()=>$('#lw').classList.remove('signed');
+function dark(){const c=+$('#c').value,b=+$('#b').value,g=+$('#g').value,v=+$('#v').value;
+ const f=`grayscale(1) contrast(${c/100}) brightness(${b/100})`;$('#pimg').style.filter=f;$('#pgr').style.opacity=g/100*.6;$('#pvig').style.opacity=v/100;
+ $('#co').textContent=c+'%';$('#bo').textContent=b+'%';$('#go2').textContent=g;$('#vo').textContent=v;
+ $('#css').textContent='filter: '+f+'; /* grain overlay '+g+'%, vignette '+v+'% */';}
+$$('.ctl input').forEach(i=>i.oninput=dark);dark();
+$('#cp').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($('#css').textContent);
+$('#ramp').innerHTML=['#0a0a0a','#2b2b2b','#5e5e5e','#9a9a9a','#ececec','#ffffff'].map((h,i)=>`<div style="background:${h};color:${i<3?'#fff':'#000'}">${h}</div>`).join('');
+route();
+</script>
+</body>
+</html>

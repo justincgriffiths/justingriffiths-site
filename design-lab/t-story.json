@@ -1,0 +1,66 @@
+{
+  "title": "Template: Data story (Qwen rollout shown)",
+  "goal": "Make one finding land at a glance, then let the reader explore the live data and check the method",
+  "audience": "People curious about agent systems and their cost, arriving from Play or a shared chart",
+  "entry": "A shared link to the chart, or the featured item on Play",
+  "action": "Explore the chart, then open another story",
+  "screens": [
+    {
+      "id": "story",
+      "name": "Data story  /play/qwen/",
+      "sections": [
+        {
+          "job": "nav",
+          "question": "Where am I?",
+          "headline": "Justin Griffiths",
+          "body": "About   Work   Play (current)   Login.  Breadcrumb: Play / Data story"
+        },
+        {
+          "job": "finding",
+          "question": "What's the point, in one line?",
+          "headline": "Coding with agents is expensive, so I moved the boring parts to a free model.",
+          "body": "Two chores, sorting my inboxes and labeling GitHub issues, now run on qwen3-coder:30b on my own machine. Live, updated every 5 minutes."
+        },
+        {
+          "job": "chart",
+          "question": "Show me.",
+          "headline": "Chores per day, by model",
+          "body": "Full-width interactive chart. Hover a day for counts and dollars saved. Toggle: counts or cost. Range: 7 days, 30 days, all."
+        },
+        {
+          "job": "numbers",
+          "question": "What are the totals?",
+          "headline": "Since the switch",
+          "body": "Three stat tiles: chores run on Qwen, dollars not spent on Claude, median seconds per chore."
+        },
+        {
+          "job": "background",
+          "question": "Why did he do this?",
+          "headline": "Background",
+          "body": "I hit session limits and spend caps, and I switch models, accounts and credit cards to keep working. A lot of what I spend on isn't client-facing. It's cleanup, QA, reminders and documentation."
+        },
+        {
+          "job": "method",
+          "question": "Can I trust it?",
+          "headline": "Where the numbers come from",
+          "body": "Counts, dollars and milliseconds from the run log. Never a message, sender or issue. Download the data as CSV."
+        },
+        {
+          "job": "open questions",
+          "question": "What doesn't he know yet?",
+          "headline": "What I'm still watching",
+          "body": "Whether Qwen's labels hold up against ground truth as the volume grows."
+        },
+        {
+          "job": "next",
+          "question": "What else is there?",
+          "headline": "More from Play",
+          "ctas": [
+            {"label": "Read the full write-up", "to": "story"},
+            {"label": "Everything in Play", "to": "story"}
+          ]
+        }
+      ]
+    }
+  ]
+}

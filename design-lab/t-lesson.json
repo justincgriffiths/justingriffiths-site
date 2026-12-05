@@ -1,0 +1,74 @@
+{
+  "title": "Template: Lesson (Marketing 101 shown)",
+  "goal": "Teach one idea in about five minutes, with a worked example and an exercise, and place the lesson in a series",
+  "audience": "Marketers and founders who want to think about spend like an economist, arriving from the Marketing 101 series page in Play",
+  "entry": "The Marketing 101 series card in Play, or a shared link to one lesson",
+  "action": "Try the exercise, then open the next lesson",
+  "screens": [
+    {
+      "id": "lesson",
+      "name": "Lesson  /play/marketing-101/marginal-return/",
+      "sections": [
+        {
+          "job": "nav",
+          "question": "Where am I?",
+          "headline": "Justin Griffiths",
+          "body": "About   Work   Play (current)   Login.  Breadcrumb: Play / Marketing 101 / Lesson 3.  Thin night-sky line under the nav."
+        },
+        {
+          "job": "series position",
+          "question": "Where is this in the series?",
+          "headline": "Marketing 101: marketing, read as an economist",
+          "body": "Lesson 3 of 8 (sample count). Progress bar, three segments filled. Read time: 5 minutes. All lessons listed in a small drawer."
+        },
+        {
+          "job": "idea",
+          "question": "What is the one idea?",
+          "headline": "The next dollar almost never earns what the last one did.",
+          "body": "Average return tells you how a channel has done. Marginal return tells you what the next dollar will do. Budget decisions are made on the second one. Two short paragraphs, then stop."
+        },
+        {
+          "job": "pain",
+          "question": "Why does this matter to me?",
+          "headline": "Most budget mistakes are averages used as forecasts.",
+          "body": "A channel looks great at $10K a month, so someone doubles it. The average barely moves and the new dollars buy much less. I've made this mistake with my own client budgets."
+        },
+        {
+          "job": "worked example",
+          "question": "Show me with numbers.",
+          "headline": "Worked example: one channel, three budgets",
+          "body": "Sample numbers. At $10K: 200 orders, $50 per order. At $20K: 320 orders, $62.50 per order. The second $10K bought 120 orders at about $83 each. Small chart: orders against spend, with the flattening curve drawn from these rows. Photo: none, the chart carries the page."
+        },
+        {
+          "job": "exercise",
+          "question": "How do I try it?",
+          "headline": "Try it on your own account",
+          "body": "Pick one channel. Write down its spend and orders for your last two budget levels. Work out cost per order at each, then the cost of the extra orders only. Compare the two numbers. Download the one-page worksheet."
+        },
+        {
+          "job": "key terms",
+          "question": "What words should I keep?",
+          "headline": "Key terms",
+          "body": "Average cost per order. Marginal cost per order. Diminishing returns. Saturation. One line each, in plain words, linked to the lesson that first used them."
+        },
+        {
+          "job": "open questions",
+          "question": "What doesn't this cover?",
+          "headline": "What this lesson leaves out",
+          "body": "Attribution error and creative fatigue also bend the curve. Lessons 6 and 7 take them one at a time."
+        },
+        {
+          "job": "prev next",
+          "question": "What comes next?",
+          "headline": "Lesson 4: Why the cheapest customer is rarely the best one",
+          "body": "Previous: Lesson 2, Cost is a choice, not a number.",
+          "ctas": [
+            {"label": "Next lesson", "to": "lesson"},
+            {"label": "Previous lesson", "to": "lesson"},
+            {"label": "All of Marketing 101", "to": "lesson"}
+          ]
+        }
+      ]
+    }
+  ]
+}

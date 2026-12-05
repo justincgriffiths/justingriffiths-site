@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Concept C1: Wayfinder (elegant functionality)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0b; --ink-2:#3a3a3a; --ink-3:#6b6b6b; --line:#d9d9d9; --wash:#f3f3f3; --paper:#fff;
+  --sans:"Google Sans","Google Sans Flex","Product Sans",system-ui,sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+  --tap:48px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--serif)}
+a{color:inherit}
+h1,h2,h3,.sans{font-family:var(--sans);font-weight:500;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- top bar: small, uncrowded ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:0 auto;height:52px;display:flex;align-items:center;gap:12px;padding:0 20px}
+.me{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 14px var(--sans)}
+.portrait-sm{width:28px;height:28px;border-radius:50%;background:#9a9a9a;display:grid;place-items:center;font:500 6px var(--sans);color:#fff;letter-spacing:.04em;text-transform:uppercase}
+.nav{margin-left:auto;display:flex;gap:4px}
+.nav a{font:500 12.5px var(--sans);letter-spacing:.02em;text-decoration:none;color:var(--ink-3);padding:8px 10px;position:relative}
+.nav a[aria-current="page"]{color:var(--ink)}
+.nav a[aria-current="page"]::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:var(--ink)}
+.nav a.login{border:1px solid var(--ink);color:var(--ink);margin-left:6px}
+.kbd-hint{font:12px var(--sans);color:var(--ink-3);margin-left:14px}
+@media (max-width:720px){ .nav a:not(.login){display:none} .kbd-hint{display:none} }
+
+/* ---------- bottom tab bar on phones (thumb zone) ---------- */
+.tabs{display:none}
+@media (max-width:720px){
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .tabs a{height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;font:500 11px var(--sans);color:var(--ink-3);position:relative}
+  .tabs a .n{font-size:9px;letter-spacing:.08em}
+  .tabs a[aria-current="page"]{color:var(--ink)}
+  .tabs a[aria-current="page"]::before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:var(--ink)}
+  body{padding-bottom:72px}
+}
+
+/* ---------- pages ---------- */
+.page{display:none;max-width:1240px;margin:0 auto;padding:28px 20px 64px}
+.page.on{display:block}
+.crumb{font:12.5px var(--sans);color:var(--ink-3);margin:0 0 14px}
+.crumb a{color:var(--ink-3)}
+.lede{color:var(--ink-2);max-width:34em}
+
+/* ---------- home: intro + 2x2 above the fold at 1440x900 ---------- */
+.home{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:48px;align-items:start}
+.intro h1{font-size:clamp(28px,3.2vw,40px);line-height:1.12;margin:10px 0 14px}
+.intro .meta{font:12.5px var(--sans);color:var(--ink-3);letter-spacing:.02em}
+.quick{margin:28px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.quick h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px}
+.newest{display:flex;gap:14px;align-items:center;text-decoration:none;padding:10px 0}
+.newest svg{flex:0 0 120px}
+.newest b{font:500 15px var(--sans);display:block}
+.newest span{font-size:14px;color:var(--ink-3)}
+.book{display:inline-flex;align-items:center;height:var(--tap);padding:0 18px;border:1px solid var(--ink);text-decoration:none;font:500 14px var(--sans);margin-top:12px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin-left:auto;width:100%}
+.door{position:relative;aspect-ratio:1/1;overflow:hidden;background:#222;color:#fff;text-decoration:none;display:block}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.78);transition:transform .7s ease,filter .4s}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 42%,rgba(0,0,0,0) 58%,rgba(0,0,0,.5) 100%)}
+.door:hover img,.door:focus-visible img{transform:scale(1.035);filter:grayscale(1) contrast(1.08) brightness(.9)}
+.door .t{position:absolute;inset:0;z-index:2;padding:clamp(12px,2vw,22px);display:flex;flex-direction:column}
+.door .num{font:500 11px var(--sans);letter-spacing:.08em;opacity:.85}
+.door .big{font:500 clamp(26px,4.2vw,52px)/1 var(--sans);letter-spacing:-.02em;margin-top:6px}
+.door .small{margin-top:auto;font:clamp(12px,1.1vw,15px)/1.35 var(--serif);max-width:20em;opacity:.95}
+.door .arrow{position:absolute;top:clamp(12px,2vw,22px);right:clamp(12px,2vw,22px);z-index:3;font:500 18px var(--sans)}
+.door .cap{position:absolute;right:10px;bottom:8px;z-index:3;font:10px var(--sans);opacity:.6;letter-spacing:.03em}
+.door .status{display:inline-block;margin-top:8px;font:500 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.7);padding:3px 6px;align-self:flex-start}
+@media (max-width:900px){ .home{grid-template-columns:1fr;gap:20px} .doors{max-width:none} .quick{margin-top:8px} }
+@media (max-width:720px){ .door .small{display:none} .door .cap{display:none} }
+@media (prefers-reduced-motion:reduce){ .door img{transition:none} .door:hover img{transform:none} }
+
+/* ---------- play index ---------- */
+.room-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:16px}
+.room-head h1{font-size:clamp(30px,4vw,48px);margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px;position:sticky;top:52px;background:#fff;padding:8px 0;z-index:5}
+.chip{height:36px;padding:0 14px;border:1px solid var(--line);background:#fff;font:500 13px var(--sans);cursor:pointer;color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{font:12.5px var(--sans);color:var(--ink-3);margin:6px 0 0}
+.items{list-style:none;margin:0;padding:0}
+.item a{display:grid;grid-template-columns:120px 1fr 140px 24px;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:72px}
+.item a:hover{background:var(--wash)}
+.item .kind{font:500 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.item h3{margin:0 0 4px;font-size:18px;line-height:1.25}
+.item p{margin:0;font-size:15px;color:var(--ink-3)}
+.item .side{font:12px var(--sans);color:var(--ink-3);text-align:right}
+.live{display:inline-flex;align-items:center;gap:6px;font:500 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.live i{width:7px;height:7px;background:var(--ink);display:inline-block;animation:blink 2s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.item .go{font:500 16px var(--sans)}
+@media (max-width:720px){ .item a{grid-template-columns:1fr 20px;gap:6px 12px} .item .kind{grid-column:1/-1} .item .side{display:none} }
+
+/* ---------- data story ---------- */
+.story h1{font-size:clamp(26px,3.4vw,42px);line-height:1.12;max-width:22em;margin:4px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.stat{border:1px solid var(--line);padding:14px 16px}
+.stat .k{font:500 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.stat .v{font:500 clamp(24px,3vw,36px)/1.1 var(--sans);margin-top:6px;font-variant-numeric:tabular-nums}
+.stat .s{font-size:13px;color:var(--ink-3)}
+.chart-card{border:1px solid var(--ink);padding:16px 16px 10px}
+.chart-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.chart-bar h2{font-size:16px;margin:0}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{height:36px;min-width:52px;padding:0 12px;border:0;background:#fff;font:500 12.5px var(--sans);cursor:pointer}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chart-wrap{position:relative;touch-action:pan-y}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font:12.5px/1.4 var(--sans);padding:8px 10px;white-space:nowrap;transform:translate(-50%,-110%);display:none;font-variant-numeric:tabular-nums}
+.sample{font:11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+.two h2{font-size:18px;margin:0 0 6px}
+.two p{margin:0 0 10px;color:var(--ink-2)}
+details.rows{margin-top:10px;font:13px var(--sans)}
+details.rows table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
+details.rows td,details.rows th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right}
+details.rows th:first-child,details.rows td:first-child{text-align:left}
+.next{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px;border-top:1px solid var(--ink);padding-top:18px}
+.btn{display:inline-flex;align-items:center;height:var(--tap);padding:0 18px;border:1px solid var(--ink);text-decoration:none;font:500 14px var(--sans);background:#fff;cursor:pointer}
+.btn.solid{background:var(--ink);color:#fff}
+@media (max-width:720px){ .stats{grid-template-columns:1fr 1fr 1fr;gap:6px} .stat{padding:10px} .stat .s{display:none} .two{grid-template-columns:1fr;gap:20px} }
+
+/* ---------- login + studio ---------- */
+.night{position:relative;margin:-28px -20px -64px;padding:8vh 20px 12vh;min-height:calc(100vh - 52px);background:#000 url(../assets/night-3246-valley-glow.jpg) 50% 70%/cover no-repeat}
+.night::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.night .cap{position:absolute;right:20px;bottom:14px;color:#fff;opacity:.7;font:11px var(--sans);z-index:1}
+.gate{position:relative;z-index:1;max-width:440px;margin:0 auto;border:1px solid var(--ink);padding:32px 28px;background:#fff}
+.gate h1{font-size:28px;margin:0 0 8px}
+.gate ul{padding-left:18px;color:var(--ink-2);margin:12px 0 22px}
+.gate .btn{width:100%;justify-content:center}
+.gate .fine{font:12.5px var(--sans);color:var(--ink-3);margin-top:14px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.room{border:1px solid var(--ink);padding:18px;min-height:150px;display:flex;flex-direction:column;text-decoration:none}
+.room .num{font:500 11px var(--sans);letter-spacing:.08em;color:var(--ink-3)}
+.room b{font:500 24px var(--sans);margin-top:6px}
+.room span{margin-top:auto;font-size:15px;color:var(--ink-2)}
+@media (max-width:720px){ .rooms{grid-template-columns:1fr} }
+
+/* ---------- design notes ---------- */
+.notes{max-width:1240px;margin:0 auto;padding:0 20px}
+.notes details{border:1px dashed var(--ink-3);margin:14px 0;background:var(--wash)}
+.notes summary{cursor:pointer;padding:10px 14px;font:500 13px var(--sans)}
+.notes .body{padding:4px 18px 18px;font-size:15px}
+.notes h3{font-size:14px;margin:16px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+.notes table{border-collapse:collapse;width:100%;font-size:14px}
+.notes td,.notes th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left;background:#fff}
+.notes blockquote{margin:6px 0;padding-left:12px;border-left:2px solid var(--ink);font-style:italic}
+footer.site{max-width:1240px;margin:0 auto;padding:20px;border-top:1px solid var(--line);font:12.5px var(--sans);color:var(--ink-3);display:flex;gap:16px;flex-wrap:wrap}
+
+/* ---------- lines made of photos (Justin: "make all the lines out of photos that are almost all black or white rather than using a white pixel") ---------- */
+:root{--bk:url(../assets/lines/black-night-3246-valley-glow.jpg);--wh:url(../assets/lines/white-co-vail-pond-couple.jpg)}
+.top,.nav a.login,.tabs,.quick,.book,.room-head,.chip,.item a,.stat,.chart-card,.seg,.seg button+button,details.rows td,details.rows th,.next,.btn,.gate,.room,footer.site{border-image:var(--bk) 8 repeat}
+.top,.room-head,.next,.chart-card,.gate{border-image:var(--bk) 8 / 2 / 0 repeat}
+.night .gate{border-image:var(--wh) 8 / 3 / 0 repeat}
+.nav a[aria-current="page"]::after,.tabs a[aria-current="page"]::before{background:var(--bk) center / 2400px 24px repeat-x;height:3px}
+.doors{background:#000 url(../assets/night-3258-milkyway-treeline.jpg) center / cover}
+.portrait-sm{box-shadow:none;padding:2px;background:url(../assets/night-3262-milkyway-pines.jpg) center / cover}
+.portrait-sm::before{content:"";position:absolute}
+.portrait-sm{position:relative}
+.portrait-sm span{display:none}
+</style>
+</head>
+<body>
+
+<div class="notes">
+<details>
+<summary>Design notes: Concept C1, Wayfinder (elegant functionality). Click to open.</summary>
+<div class="body">
+<p><b>One-line idea.</b> Every page answers "where am I, where can I go, how fast" before it does anything pretty: the four doors and the intro share one screen on a laptop, the nav moves to the thumb on a phone, and the chart is a tool before it is a picture.</p>
+
+<h3>What drove it</h3>
+<blockquote>"navigation: fonts feel big and crowded on mobile and desktop. i need/want a login." (justin-verbatim.md, line 5)</blockquote>
+<blockquote>"i want to embed data and visualize it, dynamically. i love dataisbeautiful.com" (line 4)</blockquote>
+<blockquote>"balanced squares. i think a 4 box grid can work ok mobile and desktop" (line 24); "i like the modularity and the balance between the font sizes within each box" (line 27)</blockquote>
+<p>References for the mechanics, not the look: the iOS Human Interface Guidelines tab bar (four destinations, 44pt+ targets, bottom of screen), Steve Krug's "Don't Make Me Think" trunk test (site ID, page name, sections, you-are-here on every page), and the Financial Times Visual Vocabulary for picking a stacked area for "part of a whole over time."</p>
+
+<h3>How it works</h3>
+<ul>
+<li><b>Nav:</b> 12.5px, three words and a boxed Login, 52px bar. Current page = black underline, no color. On phones the words leave the top bar and become a four-tab bottom bar (About, Work, Play, Login) in the thumb zone; Login stays top right too.</li>
+<li><b>Home:</b> at 1440x900 intro on the left, 2x2 doors on the right, both above the fold. Keys 1 to 4 open the doors. Each door carries a status line (Play: "Live", Studio: "Login").</li>
+<li><b>Play index:</b> sticky filter chips that really filter, a result count, full-row tap targets, a live marker on data stories.</li>
+<li><b>Data story:</b> finding first, three totals, then the chart: counts/cost toggle, 7d/30d/all range, hover or drag a finger for a day's numbers, direct labels instead of a legend, a "show the rows" table and a CSV download built from the same rows.</li>
+<li><b>Login:</b> one button, a list of what is behind it, and a promise to return you to where you were. Press it here and the nav swaps Login for Studio (simulated).</li>
+</ul>
+
+<h3>Photo plan</h3>
+<table>
+<tr><th>Slot</th><th>Frame</th><th>Why</th><th>Crop / focal point</th></tr>
+<tr><td>01 About</td><td>nz-lake-mackenzie (New Zealand)</td><td>Strongest skyline of the set: snow peaks and a mirror lake; About gets the truest frame</td><td>object-position 58% 30%: peaks and the top of the reflection; the shrub foreground at lower right is cropped</td></tr>
+<tr><td>02 Work</td><td>co-vail-gore-range (Colorado, real)</td><td>Vertical frame, huge sky over the Gore Range: the type sits in clean sky</td><td>50% 70%: square cut keeps the ridge in the lower third and the sky above; the road and the house are cropped out at the bottom</td></tr>
+<tr><td>03 Play</td><td>nz-earland-falls, captioned "stand-in for upstate NY"</td><td>Cascade texture reads like a Catskills creek; busy frame for the busiest room</td><td>28% 55%: the left cascade carries the frame; the right falls sit at the edge</td></tr>
+<tr><td>04 Studio</td><td>night-3296-snow-ridge-glow (Colorado, Nov 2022, 30s tripod exposure)</td><td>The private side reads as "after dark": the only night tile, so the locked door is visibly different from the three public ones at a glance. Replaces the Park City slot until that frame exists</td><td>55% 60%: the glowing snow ridge on the lower third, the star field above for the type; brightened (1.05) and contrast up (1.15) because night frames run dark</td></tr>
+<tr><td>Login page</td><td>night-3246-valley-glow</td><td>Same "after dark" signal carried through the gate: the V of the valley frames the sign-in card</td><td>50% 70% behind the card, darkened to .55 so the white card and black button hold contrast</td></tr>
+</table>
+<p><b>Treatment:</b> grayscale(1) contrast(1.08) brightness(.78), plus a top and bottom gradient so white type passes contrast on any frame. No grain: speed and legibility first. <b>Type on photo:</b> white, tiny number + label top left, big word under it, small line at the bottom (hidden under 720px so the word stays big), arrow top right. <b>Motion:</b> 3.5% zoom on hover/focus only, off for reduced motion. Images lazy below the fold; the four doors should ship as 900px WebP (about 90 KB each).</p>
+<p><b>Shot list:</b> (1) Colorado is covered by the Gore Range frame; a second Colorado shot (Guanella Pass ridge line) would let the door rotate. (2) Upstate NY, Gunks from New Paltz: the cliff band at sunset, square-croppable. (3) Park City: a winter ridge with a clean sky, no lifts in frame; until then the night frame holds the Studio door. (5) More night frames with a sharp ridge line (like 3246 and 3296) so the Studio side can rotate. (4) A real upstate NY water shot (Kaaterskill Falls or Awosting Falls) to retire the Earland Falls stand-in.</p>
+
+<h3>Lines made of photos</h3>
+<p>Justin: "make all the lines out of photos that are almost all black or white rather than using a white pixel." Every rule, box edge, nav underline and tab marker here is a slice of a night sky strip (black-night-3246-valley-glow) drawn with <code>border-image</code>, so the existing borders kept their widths and only changed material. The gaps between the four doors are windows onto one photo (night-3258, Milky Way over the treeline). The portrait ring is the Milky Way frame. Chart gridlines, the baseline, the switch marker and the hover line are SVG pattern strokes cut from night-3296; the sparkline is cut from night-3246. On the login page the card edge flips to a snow strip (white-co-vail-pond-couple) against the night photo. Kept solid on purpose: area fills in the chart and text, which are shapes, not lines.</p>
+<h3>What it trades away</h3>
+<p>Mood. The photos are darkened and framed as buttons, not shown as photographs; nothing on the home page is allowed to be slow or surprising. The desktop split also means the doors are smaller than in a full-width grid.</p>
+</div>
+</details>
+</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="me" href="#home"><span class="portrait-sm" aria-hidden="true"><i style="display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#9a9a9a;font-style:normal">portrait</i></span>Justin Griffiths</a>
+    <span class="kbd-hint" id="kbdHint">Press 1 to 4 to open a door</span>
+    <nav class="nav" aria-label="Main">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#play" data-nav="play">Play</a>
+      <a href="#login" data-nav="login" class="login" id="loginLink">Login</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main>
+<section class="page" id="p-home" data-page="home">
+  <div class="home">
+    <div class="intro">
+      <div class="meta">New Paltz, NY</div>
+      <h1>I build agent systems for marketing teams.</h1>
+      <p class="lede">GM at Pedal, AI at Pearmill. Some of this site is work. Most of it is play.</p>
+      <div class="quick">
+        <h2>Newest in Play</h2>
+        <a class="newest" href="#story">
+          <svg id="spark" viewBox="0 0 120 36" aria-hidden="true"></svg>
+          <div><b>Qwen rollout</b><span>Chores moved from paid Claude calls to a free local model. <span class="live"><i></i>Live</span></span></div>
+        </a>
+        <a class="book" href="https://cal.com/justin-griffiths" target="_blank" rel="noopener">Book a call</a>
+      </div>
+    </div>
+    <div class="doors">
+      <a class="door" href="#about" data-key="1">
+        <img src="../assets/nz-lake-mackenzie.jpg" alt="Snow peaks mirrored in Lake Mackenzie, New Zealand" style="object-position:58% 30%">
+        <div class="t"><span class="num">01  Who I am</span><span class="big">About</span><span class="small">Every lesson becomes a rule, and every rule gets a check.</span></div>
+        <span class="arrow" aria-hidden="true">&#8599;</span><span class="cap">New Zealand</span>
+      </a>
+      <a class="door" href="#work" data-key="2">
+        <img src="../assets/co-vail-gore-range.jpg" alt="Open sky over the snowy Gore Range, Vail, Colorado" style="object-position:50% 70%">
+        <div class="t"><span class="num">02  What I do</span><span class="big">Work</span><span class="small">GM at Pedal, AI at Pearmill, and every role before that.</span></div>
+        <span class="arrow" aria-hidden="true">&#8599;</span><span class="cap">Colorado</span>
+      </a>
+      <a class="door" href="#play" data-key="3">
+        <img src="../assets/nz-earland-falls.jpg" alt="Cascade over rock and bush" style="object-position:28% 55%">
+        <div class="t"><span class="num">03  Go play</span><span class="big">Play</span><span class="small">Live data, experiments and write-ups.</span><span class="status">Live: Qwen rollout</span></div>
+        <span class="arrow" aria-hidden="true">&#8599;</span><span class="cap">stand-in for upstate NY</span>
+      </a>
+      <a class="door" href="#login" data-key="4" id="studioDoor">
+        <img src="../assets/night-3296-snow-ridge-glow.jpg" alt="Snowy ridge under a night sky with a glowing horizon, Colorado" style="object-position:55% 60%;filter:grayscale(1) contrast(1.15) brightness(1.05)">
+        <div class="t"><span class="num">04  Private</span><span class="big">Studio</span><span class="small">My design space, the cookbook and the fleet.</span><span class="status" id="studioStatus">Login</span></div>
+        <span class="arrow" aria-hidden="true">&#8599;</span><span class="cap">Colorado, after dark</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT (light, so the nav has somewhere to go) ================= -->
+<section class="page" id="p-about" data-page="about">
+  <p class="crumb"><a href="#home">Home</a> / About</p>
+  <div class="room-head"><h1>About</h1></div>
+  <p class="lede" style="margin-top:18px;font-size:19px">Every lesson becomes a rule, and every rule gets a check.</p>
+  <p class="lede">Most of my work is building the agent systems that let a small team do a big team's job. Outside client work I run a self-hosted research newsdesk on topics I want to understand better.</p>
+  <p class="lede"><b class="sans">People I learn from:</b> Ralph Ellison, Wendell Berry, Josh Doss, PolisPandit, Brian Balfour.</p>
+  <div class="next"><a class="btn" href="#work">See my work</a><a class="btn" href="#home">Back home</a></div>
+</section>
+
+<section class="page" id="p-work" data-page="work">
+  <p class="crumb"><a href="#home">Home</a> / Work</p>
+  <div class="room-head"><h1>GM at Pedal. AI at Pearmill.</h1></div>
+  <p class="lede" style="margin-top:18px">Pedal Performance is an AI-native performance marketing agency for medical, DTC and growing businesses. Pearmill is the growth agency behind it, with $500M+ in ad spend managed.</p>
+  <p class="lede"><b class="sans">Resume.</b> Every role, by company, in the words I used on LinkedIn.</p>
+  <div class="next"><a class="btn solid" href="https://cal.com/justin-griffiths" target="_blank" rel="noopener">Book a call</a><a class="btn" href="#home">Back home</a></div>
+</section>
+
+<!-- ================= PLAY INDEX ================= -->
+<section class="page" id="p-play" data-page="play">
+  <p class="crumb"><a href="#home">Home</a> / Play</p>
+  <div class="room-head">
+    <h1>Play</h1>
+    <p class="lede" style="margin:0;max-width:30em">Live data from the systems I run, drawn so you can poke at it. Aggregates only, never a client, message or person.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Show me">
+    <button class="chip" aria-pressed="true" data-f="all">All</button>
+    <button class="chip" aria-pressed="false" data-f="story">Data stories</button>
+    <button class="chip" aria-pressed="false" data-f="write">Write-ups</button>
+    <button class="chip" aria-pressed="false" data-f="lesson">Lessons</button>
+    <button class="chip" aria-pressed="false" data-f="exp">Experiments</button>
+  </div>
+  <p class="count" id="count">4 pieces, newest first</p>
+  <ul class="items" id="items">
+    <li class="item" data-k="story"><a href="#story">
+      <span class="kind">Data story</span>
+      <div><h3>Coding with agents is expensive, so I moved the boring parts to a free model.</h3><p>Chores moved from paid Claude calls to qwen3-coder:30b. Refreshes every 5 minutes.</p></div>
+      <span class="side"><span class="live"><i></i>Live</span><br>Dec 2026</span><span class="go" aria-hidden="true">&#8594;</span></a></li>
+    <li class="item" data-k="write"><a href="#story">
+      <span class="kind">Write-up</span>
+      <div><h3>Inbox triage: Qwen and Haiku on the same messages</h3><p>How a free local model did against a paid one on the same inbox.</p></div>
+      <span class="side">8 min read<br>Nov 2026</span><span class="go" aria-hidden="true">&#8594;</span></a></li>
+    <li class="item" data-k="exp"><a href="#play">
+      <span class="kind">Experiment</span>
+      <div><h3>Ten design systems, side by side</h3><p>Pedal's baseline, six public references and three of my own directions.</p></div>
+      <span class="side">10 systems<br>Nov 2026</span><span class="go" aria-hidden="true">&#8594;</span></a></li>
+    <li class="item" data-k="lesson"><a href="#play">
+      <span class="kind">Lesson</span>
+      <div><h3>Marketing 101: marketing, read as an economist</h3><p>Ten sessions, with diagrams. Start with session one.</p></div>
+      <span class="side">10 sessions<br>Nov 2026</span><span class="go" aria-hidden="true">&#8594;</span></a></li>
+  </ul>
+</section>
+
+<!-- ================= DATA STORY ================= -->
+<section class="page story" id="p-story" data-page="story">
+  <p class="crumb"><a href="#home">Home</a> / <a href="#play">Play</a> / Data story</p>
+  <span class="live"><i></i>Live, updated every 5 minutes</span>
+  <h1>Coding with agents is expensive, so I moved the boring parts to a free model.</h1>
+  <p class="lede">Two chores, sorting my inboxes and labeling GitHub issues, now run on qwen3-coder:30b on my own machine.</p>
+
+  <div class="stats" aria-label="Since the switch">
+    <div class="stat"><div class="k">On Qwen</div><div class="v" id="sQ">0</div><div class="s">chores since the switch</div></div>
+    <div class="stat"><div class="k">Not spent</div><div class="v" id="sD">$0</div><div class="s">on Claude since the switch</div></div>
+    <div class="stat"><div class="k">Median</div><div class="v">7.8s</div><div class="s">per chore on Qwen</div></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-bar">
+      <h2 id="chartTitle">Chores per day, by model</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="seg" role="group" aria-label="Measure"><button aria-pressed="true" data-m="count">Counts</button><button aria-pressed="false" data-m="cost">Cost</button></div>
+        <div class="seg" role="group" aria-label="Range"><button aria-pressed="false" data-r="7">7d</button><button aria-pressed="true" data-r="30">30d</button><button aria-pressed="false" data-r="60">All</button></div>
+      </div>
+    </div>
+    <div class="chart-wrap" id="chartWrap"><svg id="chart" viewBox="0 0 900 340" role="img" aria-label="Stacked area chart of chores per day on Qwen and Claude"></svg><div class="tip" id="tip"></div></div>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:6px">
+      <span class="sample">Sample data: illustrative rows, not the live run log</span>
+      <a class="sample" id="csv" href="#" download="qwen-rollout-sample.csv">Download CSV</a>
+    </div>
+    <details class="rows"><summary>Show the rows</summary><div id="rowsTable"></div></details>
+  </div>
+
+  <div class="two">
+    <div><h2>Background</h2><p>I hit session limits and spend caps, and I switch models, accounts and credit cards to keep working. A lot of what I spend on isn't client-facing. It's cleanup, QA, reminders and documentation.</p></div>
+    <div><h2>Where the numbers come from</h2><p>Counts, dollars and milliseconds from the run log. Never a message, sender or issue.</p>
+      <h2 style="margin-top:18px">What I'm still watching</h2><p>Whether Qwen's labels hold up against ground truth as the volume grows.</p></div>
+  </div>
+  <div class="next"><a class="btn solid" href="#play">Everything in Play</a><a class="btn" href="#play">Read the full write-up</a></div>
+</section>
+
+<!-- ================= LOGIN ================= -->
+<section class="page" id="p-login" data-page="login">
+  <div class="night"><span class="cap">Colorado, after dark</span>
+  <div class="gate">
+    <h1>The Studio is private.</h1>
+    <p>It's where I keep:</p>
+    <ul><li>the family cookbook</li><li>the live fleet views</li><li>my design practice</li></ul>
+    <button class="btn solid" id="googleBtn">Continue with Google</button>
+    <p class="fine">You'll come back to the page you were on. Only invited Google accounts get in.</p>
+    <p class="fine"><a href="#home">Back home</a></p>
+  </div>
+  </div>
+</section>
+
+<section class="page" id="p-studio" data-page="studio">
+  <p class="crumb">Studio</p>
+  <div class="room-head"><h1>Welcome back.</h1><a class="btn" href="#home" id="logout">Log out</a></div>
+  <p class="lede" style="margin-top:14px">Every room in here gets its own look. Nothing here has to be finished.</p>
+  <div class="rooms">
+    <a class="room" href="#studio"><span class="num">01</span><b>Sketchbook</b><span>This week's design experiment.</span></a>
+    <a class="room" href="#studio"><span class="num">02</span><b>Fleet</b><span>What the agents are doing right now.</span></a>
+    <a class="room" href="#studio"><span class="num">03</span><b>Cookbook</b><span>Family recipes.</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site"><span>Want to talk shop?</span><a href="https://cal.com/justin-griffiths">Book a call</a><a href="https://github.com/justincgriffiths">GitHub</a><a href="https://www.linkedin.com/">LinkedIn</a></footer>
+
+<nav class="tabs" aria-label="Main (phone)">
+  <a href="#about" data-nav="about"><span class="n">01</span>About</a>
+  <a href="#work" data-nav="work"><span class="n">02</span>Work</a>
+  <a href="#play" data-nav="play"><span class="n">03</span>Play</a>
+  <a href="#login" data-nav="login" id="tabLogin"><span class="n">04</span>Login</a>
+</nav>
+
+<script>
+/* ---------- sample rows: 60 days, deterministic ---------- */
+const ROWS=(()=>{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const out=[];const end=new Date(2026,11,4);
+  for(let i=59;i>=0;i--){const d=new Date(end);d.setDate(end.getDate()-i);const day=59-i;const base=34+Math.round(r()*12);
+    let q=0,c=base;if(day>=24){const ramp=Math.min(1,(day-24)/6);q=Math.round(base*ramp*0.9);c=base-q;}
+    out.push({date:d.toISOString().slice(0,10),qwen:q,claude:c,claude_usd:+(c*0.058).toFixed(2),saved_usd:+(q*0.058).toFixed(2)});}
+  return out;})();
+
+/* ---------- router ---------- */
+let authed=false, returnTo='home';
+const NAV_OF={home:'',about:'about',work:'work',play:'play',story:'play',login:'login',studio:'login'};
+function show(){let id=(location.hash||'#home').slice(1);
+  if(id==='studio'&&!authed){returnTo='studio';id='login';}
+  if(id==='login'&&authed){id='studio';}
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.dataset.page===id));
+  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===NAV_OF[id])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(id!=='login')returnTo=id; window.scrollTo(0,0); if(id==='story')draw();}
+addEventListener('hashchange',show);
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const d=document.querySelector('.door[data-key="'+e.key+'"]');if(d&&document.getElementById('p-home').classList.contains('on'))location.hash=d.getAttribute('href');});
+document.getElementById('googleBtn').onclick=()=>{authed=true;
+  ['loginLink','tabLogin'].forEach(i=>{const a=document.getElementById(i);a.lastChild.textContent='Studio';a.href='#studio';});
+  document.getElementById('studioDoor').href='#studio';document.getElementById('studioStatus').textContent='Signed in';
+  location.hash=returnTo==='login'||returnTo==='home'?'#studio':'#'+returnTo; if(returnTo==='home')location.hash='#studio';};
+document.getElementById('logout').onclick=()=>{authed=false;['loginLink','tabLogin'].forEach(i=>{const a=document.getElementById(i);a.lastChild.textContent='Login';a.href='#login';});
+  document.getElementById('studioDoor').href='#login';document.getElementById('studioStatus').textContent='Login';};
+
+/* ---------- play filter ---------- */
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;let n=0;document.querySelectorAll('#items .item').forEach(li=>{const on=f==='all'||li.dataset.k===f;li.hidden=!on;n+=on;});
+  document.getElementById('count').textContent=n+(n===1?' piece':' pieces')+', newest first';});
+
+/* ---------- sparkline on home ---------- */
+(function(){const s=document.getElementById('spark');const d=ROWS.slice(-30);const mx=Math.max(...d.map(r=>r.qwen+r.claude));
+  const pts=d.map((r,i)=>[i/(d.length-1)*118+1,35-(r.qwen/mx)*32]);
+  s.innerHTML='<defs><pattern id="sp" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="../assets/lines/black-night-3246-valley-glow.jpg" width="2400" height="24"/></pattern></defs><polyline fill="none" stroke="url(#sp)" stroke-width="2" points="'+pts.map(p=>p.join(',')).join(' ')+'"/><rect x="'+(pts.at(-1)[0]-2)+'" y="'+(pts.at(-1)[1]-2)+'" width="4" height="4" fill="#0b0b0b"/>';})();
+
+/* ---------- stats + csv + table ---------- */
+const after=ROWS.filter(r=>r.qwen>0);
+document.getElementById('sQ').textContent=after.reduce((a,r)=>a+r.qwen,0).toLocaleString();
+document.getElementById('sD').textContent='$'+after.reduce((a,r)=>a+r.saved_usd,0).toFixed(0);
+const head='date,qwen,claude,claude_usd,saved_usd';
+document.getElementById('csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent(head+'\n'+ROWS.map(r=>[r.date,r.qwen,r.claude,r.claude_usd,r.saved_usd].join(',')).join('\n'));
+document.getElementById('rowsTable').innerHTML='<table><tr><th>Date</th><th>Qwen</th><th>Claude</th><th>Claude $</th><th>Saved $</th></tr>'+ROWS.slice().reverse().map(r=>`<tr><td>${r.date}</td><td>${r.qwen}</td><td>${r.claude}</td><td>${r.claude_usd.toFixed(2)}</td><td>${r.saved_usd.toFixed(2)}</td></tr>`).join('')+'</table>';
+
+/* ---------- chart ---------- */
+let mode='count',range=30;
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{range=+b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+const DEFS='<defs><pattern id="bkp" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="../assets/lines/black-night-3296-snow-ridge-glow.jpg" width="2400" height="24"/></pattern><pattern id="whp" patternUnits="userSpaceOnUse" width="2400" height="24"><image href="../assets/lines/white-nz-1125.jpg" width="2400" height="24"/></pattern></defs>';
+function draw(){const svg=document.getElementById('chart');const narrow=document.getElementById('chartWrap').clientWidth<600;const W=narrow?420:900,H=narrow?300:340,L=narrow?34:46,R=narrow?70:96,T=16,B=34;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const d=ROWS.slice(-range);const a=mode==='count'?r=>r.qwen:r=>r.saved_usd;const b=mode==='count'?r=>r.claude:r=>r.claude_usd;
+  document.getElementById('chartTitle').textContent=mode==='count'?'Chores per day, by model':'Dollars per day: spent on Claude vs. saved by Qwen';
+  const mx=Math.max(...d.map(r=>a(r)+b(r)))*1.1;const x=i=>L+(d.length===1?0:i/(d.length-1))*(W-L-R);const y=v=>T+(1-v/mx)*(H-T-B);
+  const ticks=4;let g='';for(let t=0;t<=ticks;t++){const v=mx/ticks*t;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="url(#bkp)" stroke-opacity=".22"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#6b6b6b" font-family="system-ui">${mode==='cost'?'$'+v.toFixed(1):Math.round(v)}</text>`;}
+  const step=Math.ceil(d.length/(narrow?4:6));d.forEach((r,i)=>{if(i%step===0||i===d.length-1)g+=`<text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#6b6b6b" font-family="system-ui">${new Date(r.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</text>`;});
+  const top=d.map((r,i)=>`${x(i)},${y(a(r)+b(r))}`);const mid=d.map((r,i)=>`${x(i)},${y(a(r))}`);const base=d.map((r,i)=>`${x(i)},${y(0)}`);
+  g+=`<rect x="${L}" y="${y(0)}" width="${W-L-R}" height="2" fill="url(#bkp)"/>`;
+  const areaQ=`<polygon fill="#0b0b0b" points="${mid.join(' ')} ${base.slice().reverse().join(' ')}"/>`;
+  const areaC=`<polygon fill="#bdbdbd" points="${top.join(' ')} ${mid.slice().reverse().join(' ')}"/>`;
+  const last=d.at(-1);const ly1=y(a(last)/2),ly2=y(a(last)+b(last)/2);
+  const lab=`<text x="${W-R+8}" y="${Math.min(ly1,H-B-4)+4}" font-size="12" font-family="system-ui" font-weight="600">Qwen ${mode==='cost'?'(saved)':''}</text><text x="${W-R+8}" y="${Math.min(ly2,ly1-16)+4}" font-size="12" font-family="system-ui" fill="#555">Claude ${mode==='cost'?'(spent)':''}</text>`;
+  const sw=d.findIndex(r=>r.qwen>0);const swm=sw>0?`<line x1="${x(sw)}" x2="${x(sw)}" y1="${T}" y2="${H-B}" stroke="url(#bkp)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${x(sw)+6}" y="${T+12}" font-size="11" font-family="system-ui">Switch to Qwen</text>`:'';
+  svg.innerHTML=DEFS+g+areaC+areaQ+swm+lab+`<line id="hov" y1="${T}" y2="${H-B}" stroke="url(#bkp)" stroke-width="2" opacity="0"/><rect id="hit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
+  const wrap=document.getElementById('chartWrap'),tip=document.getElementById('tip'),hov=svg.querySelector('#hov');
+  function at(cx){const rc=svg.getBoundingClientRect();const sx=(cx-rc.left)/rc.width*W;let i=Math.round((sx-L)/(W-L-R)*(d.length-1));i=Math.max(0,Math.min(d.length-1,i));const r=d[i];
+    hov.setAttribute('x1',x(i));hov.setAttribute('x2',x(i));hov.setAttribute('opacity',1);
+    tip.style.display='block';tip.style.left=(x(i)/W*rc.width)+'px';tip.style.top=(y(a(r)+b(r))/H*rc.height)+'px';
+    tip.innerHTML=`<b>${new Date(r.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</b><br>Qwen ${r.qwen} chores, saved $${r.saved_usd.toFixed(2)}<br>Claude ${r.claude} chores, spent $${r.claude_usd.toFixed(2)}`;}
+  const hit=svg.querySelector('#hit');hit.onpointermove=e=>at(e.clientX);hit.onpointerdown=e=>at(e.clientX);hit.onpointerleave=()=>{tip.style.display='none';hov.setAttribute('opacity',0);};}
+show();
+addEventListener('resize',()=>{if(document.getElementById('p-story').classList.contains('on'))draw();});
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Design lab preview: the 2026-12 concept round, served as plain static files.
+# Separate Worker from the production site (../wrangler.jsonc); touches none of its routes.
+# JG Personal account, same pin as the root config.
+name = "jg-design-lab"
+account_id = "6d4a918dd966be7c05f23b2e154b3d1d"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[assets]
+directory = "."

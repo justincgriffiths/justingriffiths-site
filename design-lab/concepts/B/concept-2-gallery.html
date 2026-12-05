@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Justin Griffiths | Concept B2: Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#fff;--wall:#f6f6f5;--g2:#d8d8d8;--g3:#8c8c8c;--g4:#555;
+--sans:"Google Sans","Google Sans Flex","Product Sans",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.cap{font:400 10.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+@media(min-width:820px){.wrap{padding:0 48px}}
+/* header */
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0 0}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;font:400 11px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--g2);display:block}
+nav{display:flex;gap:22px}
+nav a{font:400 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--g4);padding:10px 0}
+nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
+@media(min-width:820px){nav{gap:36px}}
+.page{display:none}.page.on{display:block}
+/* photo base */
+.ph{position:relative;overflow:hidden;background:#222}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(1.02);transition:transform 1.6s cubic-bezier(.2,.5,.2,1)}
+.ph::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.16;mix-blend-mode:multiply;pointer-events:none}
+.plan{display:none;position:absolute;left:8px;bottom:8px;right:8px;z-index:3;background:#fff;color:#000;font:500 10px/1.3 var(--sans);padding:5px 7px}
+body.plan .plan{display:block}
+/* home */
+.hero{padding:clamp(48px,11vw,150px) 0 clamp(40px,8vw,110px);display:grid;gap:26px}
+@media(min-width:900px){.hero{grid-template-columns:2fr 9fr;align-items:start;gap:40px}}
+.hero .side{display:flex;gap:18px;align-items:center}
+@media(min-width:900px){.hero .side{flex-direction:column;align-items:flex-start;gap:16px}}
+.portrait{width:76px;height:76px;border-radius:50%;background:var(--g2);display:grid;place-items:center;font:400 9px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--g4)}
+.hero h1{font:300 clamp(32px,5.6vw,76px)/1.04 var(--serif);letter-spacing:-.015em;max-width:13em}
+.hero h1 em{font-style:italic}
+.hero p{margin-top:24px;font:400 italic clamp(17px,2vw,22px)/1.5 var(--serif);color:var(--g4);max-width:30em}
+.wall{background:var(--wall);padding:clamp(28px,6vw,90px) 0 clamp(40px,8vw,120px)}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;max-width:1000px;margin:0 auto}
+@media(min-width:820px){.plates{gap:80px 72px}.plate:nth-child(even){margin-top:84px}.plates{padding-bottom:84px}}
+.plate{display:block;text-decoration:none}
+.plate .ph{aspect-ratio:1}
+.plate:hover img,.plate:focus-visible img{transform:scale(1.045)}
+.plate .c{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;padding-top:12px;align-items:baseline}
+.plate .c .cap{color:var(--g4)}
+.plate .c .n{color:var(--g3)}
+.plate .c .a{font:300 20px var(--sans);grid-column:3;grid-row:1;transition:transform .4s}
+.plate:hover .a{transform:translateX(5px)}
+.plate .w{grid-column:1/-1;font:300 clamp(22px,3.3vw,44px)/1.1 var(--sans);letter-spacing:-.01em;margin-top:6px}
+.plate .l{grid-column:1/-1;font:italic 400 clamp(12.5px,1.3vw,16px)/1.4 var(--serif);color:var(--g4);margin-top:4px;max-width:26em}
+.plate .where{grid-column:1/-1;font:400 9.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--g3);margin-top:10px;display:none}
+@media(min-width:820px){.plate .where{display:block}}
+footer.f{padding:50px 0 70px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--g2)}
+footer.f b{font:300 clamp(24px,3vw,34px) var(--sans)}
+footer.f .l{display:flex;gap:26px;flex-wrap:wrap}
+.lnk{font:400 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px}
+/* inner pages */
+.ptitle{padding:clamp(40px,8vw,100px) 0 30px}
+.ptitle h1{font:300 clamp(32px,5vw,68px)/1.05 var(--serif);letter-spacing:-.015em;max-width:14em}
+.ptitle .cap{color:var(--g3);margin-bottom:22px}
+.band{height:clamp(150px,26vw,360px)}
+.band img{object-position:50% 38%}
+figcaption{font:400 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--g3);padding-top:10px}
+.two{display:grid;gap:40px;padding:clamp(36px,6vw,90px) 0}
+@media(min-width:900px){.two{grid-template-columns:4fr 7fr;gap:80px}.two .stick{position:sticky;top:40px;align-self:start}}
+.prose p{font-size:clamp(19px,1.8vw,23px);line-height:1.62;margin-bottom:1.1em;max-width:30em}
+.prose p.first::first-letter{font:300 4.2em/.8 var(--serif);float:left;padding:.06em .1em 0 0}
+.stick h2,.sec h2{font:400 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--g3);margin-bottom:12px}
+.roll{list-style:none;padding:0}
+.roll li{padding:13px 0;border-top:1px solid var(--g2);font:300 22px var(--serif)}
+.roll li:last-child{border-bottom:1px solid var(--g2)}
+.pics{display:grid;gap:14px;padding-bottom:70px}
+@media(min-width:820px){.pics{grid-template-columns:7fr 5fr;align-items:end;gap:36px}}
+.pics .ph:first-child{aspect-ratio:4/3}.pics .ph:last-child{aspect-ratio:4/3}
+/* work */
+.entry{display:grid;gap:8px 40px;padding:34px 0;border-top:1px solid var(--g2)}
+@media(min-width:820px){.entry{grid-template-columns:3fr 6fr 2fr}}
+.entry h3{font:300 clamp(26px,3vw,40px)/1.1 var(--sans);letter-spacing:-.01em}
+.entry .cap{color:var(--g3);padding-top:8px}
+.entry p{max-width:32em}
+.ask{background:var(--wall);padding:clamp(36px,6vw,80px) 0;margin-top:50px}
+.ask h2{font:300 clamp(28px,4vw,52px)/1.1 var(--serif);margin-bottom:14px;text-transform:none;letter-spacing:-.01em;color:var(--ink)}
+/* write-up */
+.dek{font:italic 300 clamp(20px,2.4vw,30px)/1.4 var(--serif);color:var(--g4);max-width:24em;margin-top:18px}
+.col{max-width:640px;margin:0 auto;padding:clamp(34px,5vw,70px) 0 10px}
+.col p{margin-bottom:1.1em;font-size:clamp(19px,1.7vw,21px)}
+.col h2{font:400 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--g3);margin:46px 0 12px}
+blockquote{font:italic 300 clamp(26px,3.6vw,42px)/1.2 var(--serif);max-width:15em;margin:50px auto;padding:0 22px;text-align:left}
+@media(min-width:820px){blockquote{margin:70px auto;max-width:900px;padding:0 48px}}
+.fig{max-width:760px;margin:30px auto 10px}
+.fig .tag{display:inline-block;font:500 9.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 7px;margin-bottom:10px}
+svg text{font-family:var(--sans);fill:var(--g4)}
+/* notes */
+.notes{border-top:1px solid var(--ink);margin-top:60px;font:15px/1.5 var(--serif)}
+.notes summary{cursor:pointer;font:400 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:18px 0}
+.notes .in{display:grid;gap:18px;max-width:880px;padding-bottom:50px}
+.notes h4{font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.notes blockquote{font:italic 400 15px/1.5 var(--serif);border-left:2px solid var(--ink);padding:0 0 0 12px;margin:4px 0;max-width:none;color:var(--g4)}
+.notes table{border-collapse:collapse;font:12.5px/1.4 var(--sans);width:100%}
+.notes td,.notes th{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-bottom:1px solid var(--g2)}
+.notes label{display:flex;gap:8px;align-items:center;font:500 13px var(--sans);min-height:44px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#home"><i role="img" aria-label="portrait"></i>Justin Griffiths</a>
+  <nav aria-label="Main"><a href="#about" data-p="about">About</a><a href="#work" data-p="work">Work</a><a href="#play" data-p="play">Play</a><a href="#login" data-p="login">Login</a></nav>
+</header>
+</div>
+
+<!-- HOME -->
+<section class="page on" id="home">
+  <div class="wrap hero">
+    <div class="side"><div class="portrait" role="img" aria-label="portrait placeholder">portrait</div><span class="cap" style="color:var(--g3)">New Paltz, New York</span></div>
+    <div><h1>I build <em>agent systems</em> for marketing teams.</h1><p>GM at Pedal, AI at Pearmill, based in New Paltz, NY. Some of this site is work. Most of it is play.</p></div>
+  </div>
+  <div class="wall"><div class="wrap">
+    <div class="plates">
+      <a class="plate" href="#about"><div class="ph"><img src="../assets/nz-harris-lake.jpg" alt="" style="object-position:55% 40%"><span class="plan">nz-harris-lake &middot; 55% 40% &middot; trail at lower left cropped; ridge and lake kept</span></div><div class="c"><span class="cap n">01</span><span class="cap">Who I am</span><span class="a">&#8599;</span><span class="w">About</span><span class="l">Every lesson becomes a rule, and every rule gets a check.</span><span class="where">New Zealand</span></div></a>
+      <a class="plate" href="#work"><div class="ph"><img src="../assets/co-vail-gore-range.jpg" alt="" style="object-position:50% 42%"><span class="plan">co-vail-gore-range &middot; 50% 42% &middot; Colorado &middot; road and lodge cropped</span></div><div class="c"><span class="cap n">02</span><span class="cap">What I do</span><span class="a">&#8599;</span><span class="w">Work</span><span class="l">GM at Pedal, AI at Pearmill, and every role before that.</span><span class="where">Vail, Colorado</span></div></a>
+      <a class="plate" href="#play"><div class="ph"><img src="../assets/nz-earland-falls.jpg" alt="" style="object-position:8% 40%"><span class="plan">nz-earland-falls &middot; stand-in for upstate NY &middot; 8% 40% &middot; left cascade, sky trimmed</span></div><div class="c"><span class="cap n">03</span><span class="cap">Live data</span><span class="a">&#8599;</span><span class="w">Play</span><span class="l">Live data, experiments and write-ups. Newest: Qwen rollout.</span><span class="where">Stand-in for upstate New York</span></div></a>
+      <a class="plate" href="#login"><div class="ph"><img src="../assets/night-3246-valley-glow.jpg" alt="" style="object-position:68% 50%"><span class="plan">night-3246-valley-glow &middot; Colorado at night &middot; 68% 50%</span></div><div class="c"><span class="cap n">04</span><span class="cap">Private</span><span class="a">&#8599;</span><span class="w">Studio</span><span class="l">My private design space, the cookbook and the fleet.</span><span class="where">Colorado, at night</span></div></a>
+    </div>
+  </div></div>
+  <div class="wrap"><footer class="f"><b>Want to talk shop?</b><div class="l"><a class="lnk" href="#work">Book a call</a><a class="lnk" href="#home">GitHub</a><a class="lnk" href="#home">LinkedIn</a></div></footer></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+  <div class="wrap">
+    <div class="ptitle"><div class="cap">01 About</div><h1>Every lesson becomes a rule, and every rule gets a check.</h1></div>
+  </div>
+  <div class="wrap"><figure><div class="ph band"><img src="../assets/nz-queenstown-pano.jpg" alt="" style="object-position:50% 32%"><span class="plan">nz-queenstown-pano &middot; 50% 32% &middot; houses at both edges clipped by the band</span></div><figcaption>New Zealand</figcaption></figure></div>
+  <div class="wrap two">
+    <div class="stick"><div class="portrait" style="width:150px;height:150px;font-size:10px;margin-bottom:26px" role="img" aria-label="portrait placeholder">portrait</div><h2>People I learn from</h2>
+      <ul class="roll"><li>Ralph Ellison</li><li>Wendell Berry</li><li>Josh Doss</li><li>PolisPandit</li><li>Brian Balfour</li></ul></div>
+    <div class="prose"><p class="first">Most of my work is building the agent systems that let a small team do a big team's job.</p><p>Outside client work I run a self-hosted research newsdesk on topics I want to understand better.</p><p>Some of this site is work. Most of it is play. Both start the same way: a lesson, written down as a rule, with a check that makes it hold.</p><p><a class="lnk" href="#work">See my work</a></p></div>
+  </div>
+  <div class="wrap pics"><figure><div class="ph"><img src="../assets/co-vail-pond-couple.jpg" alt="" style="object-position:50% 50%"><span class="plan">co-vail-pond-couple &middot; uncropped, couple kept small by the 4:3 frame</span></div><figcaption>Vail, Colorado</figcaption></figure><figure><div class="ph"><img src="../assets/nz-lake-mackenzie.jpg" alt="" style="object-position:60% 40%"><span class="plan">nz-lake-mackenzie &middot; 60% 40%</span></div><figcaption>New Zealand</figcaption></figure></div>
+</section>
+
+<!-- WORK -->
+<section class="page" id="work">
+  <div class="wrap"><div class="ptitle"><div class="cap">02 Work</div><h1>GM at Pedal. AI at Pearmill.</h1></div></div>
+  <div class="wrap"><figure><div class="ph band"><img src="../assets/co-vail-gore-range.jpg" alt="" style="object-position:50% 56%"><span class="plan">co-vail-gore-range &middot; 50% 56% &middot; band shows the snow line only</span></div><figcaption>Gore Range, Colorado</figcaption></figure></div>
+  <div class="wrap sec" style="padding-top:44px">
+    <div class="entry"><div class="cap">Now</div><div><h3>Pedal Performance</h3><p>An AI-native performance marketing agency for medical, DTC and growing businesses. I am general manager.</p></div><div class="cap">GM</div></div>
+    <div class="entry"><div class="cap">Now</div><div><h3>Pearmill</h3><p>The growth agency behind Pedal, with $500M+ in ad spend managed. I lead AI.</p></div><div class="cap">AI</div></div>
+    <div class="entry" style="border-bottom:1px solid var(--g2)"><div class="cap">Resume</div><div><h3>Every role, by company</h3><p>In the words I used on LinkedIn.</p></div><div><a class="lnk" href="#work">LinkedIn</a></div></div>
+  </div>
+  <div class="ask"><div class="wrap"><h2>Hiring, or have a project?</h2><p style="margin-bottom:22px">I keep a few calls open each week for founders and marketing leads.</p><a class="lnk" href="#work" onclick="alert('Prototype: opens cal.com/justin-griffiths in a new tab');return false">Book a call</a> &nbsp; <a class="lnk" href="#home" style="border-color:var(--g3);color:var(--g4)">Back home</a></div></div>
+</section>
+
+<!-- WRITE-UP (Play) -->
+<section class="page" id="play">
+  <div class="wrap"><div class="ptitle"><div class="cap">Play / Write-up</div><h1>Inbox triage: Qwen and Haiku on the same messages</h1><p class="dek">How a free local model did against a paid one on the same inbox.</p></div></div>
+  <div class="wrap"><figure><div class="ph band"><img src="../assets/nz-milford-sound.jpg" alt="" style="object-position:50% 70%"><span class="plan">nz-milford-sound &middot; 50% 70% &middot; sky cropped to a thin strip, fiord V centered</span></div><figcaption>New Zealand</figcaption></figure></div>
+  <div class="col">
+    <p>One inbox, two models, the same messages. Each message got a label: needs a reply, scheduling, receipt, newsletter, FYI or cold pitch. I checked every label myself afterward, so each score is against what I would have chosen.</p>
+    <h2>What I compared</h2>
+    <p>Qwen runs on my own machine and costs nothing per message. Haiku is the paid model I had been using for the same chore. Same prompt, same labels, same messages.</p>
+  </div>
+  <blockquote>Same messages. Same labels. One costs nothing per run.</blockquote>
+  <div class="col" style="padding-top:0"><h2>Agreement with my labels, by category</h2></div>
+  <div class="fig"><span class="tag">Sample figures</span><div id="dumb"></div><p class="cap" style="color:var(--g3);margin-top:8px;font-size:10px">Sample data for layout. Counts only, never a message or sender.</p></div>
+  <div class="col"><h2>What I'm still watching</h2><p>Whether Qwen's labels hold up against ground truth as the volume grows.</p><p><a class="lnk" href="#home">Back home</a></p></div>
+</section>
+
+<!-- LOGIN stub -->
+<section class="page" id="login"><div class="wrap"><div class="ptitle"><div class="cap">04 Studio</div><h1>The Studio is private.</h1><p class="dek">It's where I keep the family cookbook, the live fleet views and my design practice. Log in with Google.</p><p style="margin-top:30px"><a class="lnk" href="#login" onclick="alert('Prototype: no real sign-in');return false">Continue with Google</a> &nbsp; <a class="lnk" href="#home" style="border-color:var(--g3);color:var(--g4)">Back home</a></p></div></div><div class="wrap"><figure><div class="ph band" style="background:#000"><img src="../assets/night-3296-snow-ridge-glow.jpg" alt="" style="object-position:50% 78%"><span class="plan">night-3296-snow-ridge-glow &middot; 50% 78% &middot; ridge and glow kept, stars above trimmed</span></div><figcaption>Colorado, at night</figcaption></figure></div></section>
+
+<div class="wrap">
+<details class="notes"><summary>Design notes</summary><div class="in">
+<div><h4>The idea</h4><p><b>A gallery wall.</b> The site is a quiet white room and the photographs are the prints. Four plates hang as equal squares with their captions underneath, never over the image, and the right-hand column is hung slightly lower so the wall has rhythm. Words are set large and light; everything else is whitespace.</p></div>
+<div><h4>What drove it</h4>
+<blockquote>"i want the website to feel more like a photography portfolio showcasing different black and white nature photos." (justin-verbatim.md, line 29)</blockquote>
+<blockquote>"i don't like the aggressive modern style." (line 29)</blockquote>
+<blockquote>"i don't feel any of my own vibes from it." (line 6)</blockquote>
+<p>Craft borrowed from the print-gallery convention: a pale wall behind the work, generous mats, captions in small tracked capitals (place, plate number) under the image. Type pairing is the locked one: Google Sans light for titles and numbers, Newsreader light and italic for sentences. Nav is four 11px words with 0.18em tracking.</p></div>
+<div><h4>Photo plan</h4>
+<label><input type="checkbox" id="pl"> Show the photo plan on the page</label>
+<table><tr><th>Slot</th><th>Frame</th><th>Crop</th><th>Why</th></tr>
+<tr><td>About plate</td><td>nz-harris-lake</td><td>55% 40%</td><td>Snow ridges ring the water; trail at lower left is cropped. Calm, "who I am".</td></tr>
+<tr><td>Work plate</td><td>co-vail-gore-range (Colorado)</td><td>50% 42%</td><td>Real Gore Range skyline over open sky; road and lodge trimmed out.</td></tr>
+<tr><td>Play plate</td><td>nz-earland-falls (stand-in for upstate NY)</td><td>8% 40%</td><td>Moving water and rock texture say "live data" without a screenshot.</td></tr>
+<tr><td>Studio plate</td><td>night-3246-valley-glow (Colorado, night)</td><td>68% 50%</td><td>One black print among three pale ones: the private room is literally after dark. The glowing horizon notch gives the plate a single bright point, like a lit window on a gallery wall.</td></tr>
+<tr><td>About band</td><td>nz-queenstown-pano</td><td>50% 32%</td><td>Native panorama, moody clouds as a ceiling.</td></tr>
+<tr><td>About pair</td><td>co-vail-pond-couple + nz-lake-mackenzie</td><td>center / 60% 40%</td><td>Couple stays small in the frame; mirror lake as the second print.</td></tr>
+<tr><td>Work band</td><td>co-vail-gore-range</td><td>50% 56%</td><td>A 4.5:1 band shows only the snow line.</td></tr>
+<tr><td>Write-up hero</td><td>nz-milford-sound</td><td>50% 70%</td><td>The V of the fiord centered; empty sky cropped to a strip.</td></tr></table>
+<p><b>Treatment:</b> grayscale(1) contrast(1.08) brightness(1.02), plus a fine film-grain overlay (SVG noise, 16% multiply). No gradients and no text on photos, so every image is seen clean. <b>Type:</b> number and label above, big light word, one italic line, arrow at right, all below the print. <b>Motion:</b> a 1.6s slow zoom to 104.5% on hover or focus; none under reduced-motion.</p>
+<p><b>Shot list:</b> upstate NY: a Shawangunk Ridge cliff line at low sun and a Catskills ridge in winter; Park City: a ridge at first light with no lifts (the Studio plate no longer needs a stand-in, but the Park City door still would); night-3296-snow-ridge-glow is now used as the Login page band; one more Colorado frame with a foreground (Guanella Pass lake); a tall vertical of a single peak for the About column. A true square-friendly frame for each place helps, since squares crop most gracefully from compositions with the subject in the center third.</p></div>
+<div><h4>What it trades away</h4><p>Speed and dashboards. Play shows one long-form write-up, not an index, and the login is a stub. The staggered wall costs about 84px of height on desktop and the whitespace means more scrolling on a phone. Nothing on the page is interactive except links, which suits the feel and under-serves the data love; the chart here is small and quiet.</p></div>
+</div></details>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PAGES=['home','about','work','play','login'];
+function route(){let h=(location.hash||'#home').slice(1);if(!PAGES.includes(h))h='home';
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id===h));
+  $$('[data-p]').forEach(a=>a.getAttribute('data-p')===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);if(h==='play')dumb();}
+addEventListener('hashchange',route);
+$('#pl').onchange=e=>document.body.classList.toggle('plan',e.target.checked);
+const D=[['Needs a reply',91,94],['Scheduling',89,92],['Receipts',97,98],['Newsletters',96,97],['FYI',84,90],['Cold pitch',88,93]];
+function dumb(){const el=$('#dumb'),W=Math.max(280,el.clientWidth),m={l:W<520?96:120,r:16,t:26,b:30},rh=34,H=m.t+m.b+rh*D.length,x=v=>m.l+(v-80)/(100-80)*(W-m.l-m.r);
+ let o=`<svg width="${W}" height="${H}" role="img" aria-label="Dumbbell chart: agreement with my labels, Qwen versus Haiku, by category. Sample data.">`;
+ [80,85,90,95,100].forEach(v=>o+=`<line x1="${x(v)}" x2="${x(v)}" y1="${m.t-6}" y2="${H-m.b+4}" stroke="#e6e6e6"/><text x="${x(v)}" y="${H-10}" text-anchor="middle" font-size="11">${v}%</text>`);
+ D.forEach((r,i)=>{const y=m.t+i*rh+rh/2;
+  o+=`<text x="${m.l-12}" y="${y+4}" text-anchor="end" font-size="12.5" style="fill:#111">${r[0]}</text><line x1="${x(r[1])}" x2="${x(r[2])}" y1="${y}" y2="${y}" stroke="#8c8c8c" stroke-width="2"/><rect x="${x(r[1])-5}" y="${y-5}" width="10" height="10" fill="#111"/><rect x="${x(r[2])-5}" y="${y-5}" width="10" height="10" fill="#fff" stroke="#111" stroke-width="1.6" transform="rotate(45 ${x(r[2])} ${y})"/>`});
+ o+=`<rect x="${m.l}" y="2" width="9" height="9" fill="#111"/><text x="${m.l+14}" y="11" font-size="11.5" style="fill:#111">Qwen (free, local)</text><rect x="${m.l+134}" y="2" width="9" height="9" fill="#fff" stroke="#111" stroke-width="1.5" transform="rotate(45 ${m.l+138.5} 6.5)"/><text x="${m.l+148}" y="11" font-size="11.5" style="fill:#111">Haiku (paid)</text></svg>`;
+ el.innerHTML=o}
+addEventListener('resize',()=>{if($('#play').classList.contains('on'))dumb()});
+route();
+</script>
+</body>
+</html>
