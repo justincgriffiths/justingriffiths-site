@@ -1,0 +1,22 @@
+# Staging: the next layout of justingriffiths.com (design-lab C02 for now), behind Cloudflare Access.
+# Separate Worker from production (../wrangler.jsonc); claims only staging.justingriffiths.com.
+# Build: node staging/build.mjs. Deploy: CLOUDFLARE_ACCOUNT_ID=6d4a… npx wrangler deploy -c staging/wrangler.toml
+name = "jg-staging"
+account_id = "6d4a918dd966be7c05f23b2e154b3d1d"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+# No workers.dev URL: the custom domain is the only way in, and the Worker fails closed anyway.
+workers_dev = false
+routes = [
+  { pattern = "staging.justingriffiths.com", custom_domain = true },
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+ACCESS_TEAM_DOMAIN = "tempoadv.cloudflareaccess.com"
+# STAGING_AUD = Access app "Staging" (staging.justingriffiths.com). Empty means 404 to everyone.
+STAGING_AUD = ""
