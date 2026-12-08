@@ -24,8 +24,11 @@ APPS=("Marketing 101|justingriffiths.com/marketing-101" "Fleet visualizations|ju
 # The family cookbook has its own app and allowlist (family must never get /fleet), so it is only ever set up
 # alone: ACCESS_ONLY=cookbook ACCESS_LOGIN=otp bin/access-login.sh <emails>. Its AUD goes in COOKBOOK_AUD.
 [ "${ACCESS_ONLY:-}" = cookbook ] && APPS=("Family cookbook|justingriffiths.com/cookbook")
+# Staging is a whole host, not a path, so it is set up alone too: ACCESS_ONLY=staging bin/access-login.sh <emails>.
+# Its AUD goes in STAGING_AUD in staging/wrangler.toml.
+[ "${ACCESS_ONLY:-}" = staging ] && APPS=("Staging|staging.justingriffiths.com")
 # ACCESS_ONLY=fleet locks one app and leaves the rest as they are (2026-11-07: /marketing-101 stays public).
-if [ -n "${ACCESS_ONLY:-}" ]; then
+if [ -n "${ACCESS_ONLY:-}" ] && [ "${ACCESS_ONLY}" != staging ]; then
   KEEP=(); for a in "${APPS[@]}"; do case "${a#*|}" in *"/${ACCESS_ONLY}") KEEP+=("$a");; esac; done; APPS=("${KEEP[@]}")
 fi
 # ACCESS_LOGIN=otp signs in with Cloudflare's emailed one-time code instead of Google (no OAuth client needed).
@@ -44,10 +47,11 @@ if [ "$DRY" = 1 ]; then
   log 0 "dry run for $# email(s)"
 fi
 : "${CLOUDFLARE_API_TOKEN:?}"
-[ "$LOGIN" = otp ] || : "${GOOGLE_CLIENT_ID:?}" "${GOOGLE_CLIENT_SECRET:?}"
 cf() { curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" "$@"; }
 
-ORG=$(cf "$API/organizations" | jq -r '.result.auth_domain // empty')
+ORGRES=$(cf "$API/organizations"); ORG=$(echo "$ORGRES" | jq -r '.result.auth_domain // empty')
+# Error 10000 means the token lacks Access rights, not that the org is missing.
+echo "$ORGRES" | jq -e '.errors[]? | select(.code==10000)' >/dev/null && log 1 "token cannot read Zero Trust (10000): it needs Access: Apps and Policies edit + Organizations edit"
 [ -n "$ORG" ] || log 1 "no Zero Trust org on JG Personal: create one in the dashboard (Zero Trust > Settings), then rerun"
 [ "$LOGIN" = otp ] || echo "Google OAuth redirect URI must be: https://$ORG/cdn-cgi/access/callback"
 echo "ACCESS_TEAM_DOMAIN=$ORG"
@@ -60,6 +64,8 @@ else
 IDP=$(cf "$API/identity_providers" | jq -r '.result[] | select(.type=="google") | .id' | head -1)
 fi
 if [ -z "$IDP" ]; then
+  # Google credentials are only needed to create the login method; reusing an existing one skips them.
+  : "${GOOGLE_CLIENT_ID:?}" "${GOOGLE_CLIENT_SECRET:?}"
   IDP=$(cf -X POST "$API/identity_providers" -d "$(jq -n --arg id "$GOOGLE_CLIENT_ID" --arg s "$GOOGLE_CLIENT_SECRET" \
     '{name:"Google", type:"google", config:{client_id:$id, client_secret:$s}}')" | jq -r '.result.id // empty')
   [ -n "$IDP" ] || log 1 "creating the Google login method failed"

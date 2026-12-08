@@ -149,3 +149,11 @@ A second page beside `/qwen/`, which it leaves alone: a model-performance dashbo
 - **Data**: `content/qwen/data.json` (as for `/qwen/`) plus `content/qwen/tests.json`, written by `bin/qwen-tests.py` from the completion-test result files and the triage audit rows. Counts only; `tests.json` goes through `bin/qwen-leakcheck.py` like `data.json`. Refresh: `python3 -I bin/qwen-tests.py --out content/qwen/tests.json`, then `node build.mjs`.
 - **Writeups**: `content/qwen/writeups/*.md`. Numbers are `{{placeholders}}` filled from the two data files at build time (`{{tests.triage_shadow.total}}`, `{{pct:a/b}}`, `{{cell:archive,fyi}}`, `{{table:shadow_matrix}}`); an unknown placeholder stops the build. Observations are plain sentences. Every writeup ends in an unwritten `## Recommendation`, and `test/qwen-dashboard.test.mjs` fails if one is filled in.
 - **Worker**: `src/worker.js` serves the `/qwen/dashboard/` prefix from assets (the other `/qwen/` paths still go to the archive redirect).
+
+## Staging (staging.justingriffiths.com)
+
+The next layout of the site, behind Cloudflare Access, before it goes live. Today it serves the design-lab Concept 2 (black-ground photo book, C02) as its home page.
+
+- **Build**: `node staging/build.mjs` writes `staging/public/` (C02 minus its design notes, its six photos, a disallow-all robots.txt).
+- **Deploy**: `CLOUDFLARE_ACCOUNT_ID=6d4a918dd966be7c05f23b2e154b3d1d npx wrangler deploy -c staging/wrangler.toml`. Separate Worker (`jg-staging`); it claims only `staging.justingriffiths.com` and has no workers.dev URL.
+- **Gate**: Access app "Staging" (whole host, Google sign-in). Set up once with `ACCESS_ONLY=staging op run … -- bin/access-login.sh <emails>`, put the printed AUD in `STAGING_AUD` in `staging/wrangler.toml`, redeploy. The Worker checks the token itself and answers 404 without it, so an empty `STAGING_AUD` means nobody gets in.
